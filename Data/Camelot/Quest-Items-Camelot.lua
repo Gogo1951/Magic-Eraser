@@ -411,22 +411,35 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	-- 02. WoW Forever
 	--------------------------------------------------------------------------------
 
+	[262818] = { 93831 }, -- Bear Berries
+	[267091] = { 94975 }, -- Cultist Ear
 	[286214] = { 99131 }, -- Duskweed Petal
 	[277936] = { 86576 }, -- Glittering Sunstone
+	[274979] = { 96616 }, -- Hyjal Silphium
 	[268580] = { 92421 }, -- Intact Limbs
+	[279822] = { 98197 }, -- Khaz Modan Iron
+	[268520] = { 95124 }, -- Lamora's Key
+	[15851] = { 6125 }, -- Lunar Fungus
+	[274077] = { 96337 }, -- Mason's Note
 	[278201] = { 97538 }, -- Mirkweed Pods
+	[262802] = { 93825 }, -- Moonveil Moss
 	[265140] = { 94486 }, -- Pristine Shriekling Feather
 	[268344] = { 95121 }, -- Saltwater Murloc Eye
 	[265358] = { 94535 }, -- Stolen Ore
+	[275927] = { 96957 }, -- Sun-Bleached Bone
+	[263227] = { 93547 }, -- Thorn Seed
+	[266425] = { 94881 }, -- Twilight Charm
 	[267073] = { 94963 }, -- Twilight Finger Bone
+	[271823] = { 95975 }, -- Wildflower
 	[258772] = { 93552 }, -- Windstone Cluster
+	[268997] = { 92147 }, -- Wormwing Pinfeather
 }
 
 --[[
 How We Got the Data
 
 Last Validated
-	2026-11-18, WoW Forever 1.60.1.70959
+	2026-12-01, wago.tools, WoW Forever 1.60.1.71139
 
 Notes
 	- Quest items the player can still be holding once the quest is done, each keyed to the quest whose completion makes it safe to erase. The row fires on the first listed quest flagged complete (Features/Junk-Rules.lua); Features/Quest-Item-Alerts.lua reads it too.
@@ -452,8 +465,10 @@ Notes
 	- Check every row from the second query on Wowhead before adding it. Nothing there proves the item is spent: use_quests is the only evidence, present for a minority of rows, and the rest are keyed to their lone granting quest as a guess. A row with more than one granting quest is never keyed without reading it.
 	- 02. WoW Forever holds items new to Forever, which the CMaNGOS queries can't see. Added 2026-11-18, surplus only: a quest-bound Quest item whose turn-in takes 12 or more while EG Link's loot counts show it dropping more than one at a time (quantity above drops), with no unique cap in ItemSparse. Objective counts come from EG Link's server quest data, chains from QuestieDB's Forever nextQuestInChain, so Duskweed Petal waits for 99131 Baited for Success and Twilight Finger Bone for 94963, the second Biting the Hand.
 		- Stratholme Holy Water (13180) matched too and stays out: it's an old item with a Use: in Stratholme, not Forever clutter.
+		- Rerun 2026-12-01 on EG Link's build 1.60.1.71139 quest data and every build's loot, which added eleven: Bear Berries, Cultist Ear, Hyjal Silphium, Khaz Modan Iron, Lunar Fungus, Moonveil Moss, Sun-Bleached Bone, Thorn Seed, Twilight Charm, Wildflower and Wormwing Pinfeather. Each is the objective of one quest only. Thorn Seed waits for 93547 A Thorny Solution, next in its chain. Lunar Fungus (15851) is an old item with no Use:, and waits for 6125 Power over Poison, the end of its chain from 6123 Gathering the Cure.
+		- Added 2026-12-01 from fyllemyran's report (Discord) that each stays in the bag after its quest; the next release notes' Special Thanks reads: **fyllemyran** // Fixing Admiral Lamora and More Valuable Than Gold. The two rows: Lamora's Key (268520), which drops from Admiral Lamora and opens his stash while the stash's loot (268506) is the turn-in, keyed to 95124 Admiral Lamora; and Mason's Note (274077), the item 96337 More Valuable Than Gold hands out to find a treasure, which no objective takes back.
 		- Not added yet: about a hundred Forever items a quest hands out that no objective takes back. Server cores destroy a quest's start and provided items at turn-in, so each needs an in-game check that it's still in the bag after the turn-in. ForeverCore's world database (TDB 2026-10-14) covers too few Forever quests to answer that.
-	- EG Link: Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Facts only: objective counts and loot drop counts, unchanged. Source: https://github.com/JIVESCORP/eg-link-output-wowf/tree/main/data/wowf/1.60.1.70938 (quests.enUS.json, loot.json, plus loot.json from every earlier build).
+	- EG Link: Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Facts only: objective counts and loot drop counts, unchanged. Source: https://github.com/JIVESCORP/eg-link-output-wowf/tree/main/data/wowf/1.60.1.71139 (quests.enUS.json, loot.json, plus loot.json from every earlier build).
 
 SQL (CMaNGOS)
 	CMaNGOS WotLK world DB (wotlk-db), MySQL 8. Two queries that find candidates; they never produce rows to paste.
@@ -653,10 +668,12 @@ Wowhead
 	None.
 
 wago.tools
-	https://wago.tools/db2/ItemSparse?build=1.60.1.70938
+	https://wago.tools/db2/ItemSparse?build=1.60.1.71139
 	https://wago.tools/db2/QuestV2?build=1.60.1.70938
+	https://wago.tools/db2/Item?build=1.60.1.71139
 
 QuestieDB
+	https://raw.githubusercontent.com/Questie/QuestieDB/master/data/Classic/classicQuestDB.lua
 	https://raw.githubusercontent.com/Questie/QuestieDB/master/src/corrections/Forever/generated/foreverBaseItem.lua
 	https://raw.githubusercontent.com/Questie/QuestieDB/master/src/corrections/Forever/generated/foreverBaseQuest.lua
 	https://raw.githubusercontent.com/Questie/QuestieDB/master/src/corrections/Forever/foreverQuestFixes.lua

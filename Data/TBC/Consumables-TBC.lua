@@ -263,7 +263,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 How We Got the Data
 
 Last Validated
-	2026-11-18, TBC Anniversary 2.5.6.70577
+	2026-12-01, wago.tools, TBC Anniversary 2.5.6.70577
 
 Notes
 	- Food, water, food-and-water, and alcohol, one section each: items whose use only restores health or mana, or makes you drunk, so outgrowing one costs nothing. Test and placeholder items are left out.
@@ -274,6 +274,7 @@ Notes
 	- A consumable becomes junk ten levels past its use level, or at level 5 for anything under level 5 (GetConsumableEraseLevel in Features/Junk-Rules.lua).
 	- Rows outside the query were added from wago.tools build 2.5.6.69795.
 	- Found in the wago.tools tables below: Item class 0 whose first use spell (ItemEffect, SpellEffect) only applies the eating or drinking aura (84 or 85), directly or through a spell it triggers, or makes you drunk (effect 100).
+		- Raw Spinefin Halibut (8959) and Giant Sunfish (35285) are item class 7 (Trade Goods) subclass 8 on this client, which the SQL's class test takes and the class 0 test misses. No cooking recipe here uses either, so they stay in this file.
 	- Elixirs, flasks and scrolls the same test finds, because their buff restores mana (the Mageblood line, Flask of Mighty Restoration), are left out: they're bought for their buff, not to eat or drink.
 	- Deprecated Cask of Merlot, Deprecated Bottle of Moonshine, Jessen's Special Slop OLD and zzOld - Brewfest Drink A are left out too: no player can get one.
 

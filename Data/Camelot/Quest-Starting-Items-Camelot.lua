@@ -54,6 +54,7 @@ ns.ALLOWED_DELETE_QUEST_STARTING_ITEMS = {
 	[268548] = { 95213 }, -- Empty Powder Keg
 	[278049] = { 86613 }, -- Excavation Tools
 	[277190] = { 97236 }, -- Fang of Githyiss
+	[249698] = { 92070 }, -- Feathered Charm Necklace
 	[266427] = { 94885, 1101, 0 }, -- Field Marshal's Log
 	[274800] = { 96561 }, -- Fishing Trip
 	[23184] = { 9332, 690, 0 }, -- Flame of Darnassus
@@ -67,6 +68,8 @@ ns.ALLOWED_DELETE_QUEST_STARTING_ITEMS = {
 	[275723] = { 96877 }, -- Halikor's Hoof
 	[13920] = { 5582 }, -- Healthy Dragon Scale
 	[281143] = { 96137 }, -- Ira's Dagger
+	[266889] = { 94926, 1101, 0 }, -- Komuk's Warmaul
+	[267137] = { 94973, 690, 0 }, -- Krol'dok Moulding
 	[267138] = { 94980, 1101, 0 }, -- Krol'dok Moulding
 	[251520] = { 92415 }, -- Last Scrawlings of Edward Heartweaver
 	[6172] = { 1423 }, -- Lost Supplies
@@ -148,7 +151,7 @@ ns.ALLOWED_DELETE_QUEST_STARTING_ITEMS = {
 How We Got the Data
 
 Last Validated
-	2026-11-18, WoW Forever 1.60.1.70959
+	2026-12-01, wago.tools, WoW Forever 1.60.1.71139
 
 Notes
 	- Items that hand you a quest when you right-click them. Unlike Quest-Items, which a turn-in consumes, these create the quest, so they're safe to erase for two separate reasons:
@@ -165,7 +168,8 @@ Notes
 	- Rows outside the query were added from wago.tools builds 1.60.1.70205 and 1.60.1.70938.
 	- Eleven Forever starters came from build 1.60.1.70938: Bloody Missive, Busted Gizmo, Field Marshal's Log, Fishing Trip, Krol'dok Moulding, Mysterious 'Darnassian' Scroll, Orders from the Grand Crusader, Partial Mystical Notes, Partially Digested Collar, Tattered Journal and Torn Mystical Scroll. Each has an ItemSparse.StartQuestID, poor or common quality and a Bonding of 1 or 4, and QuestieDB lists a drop or the client has a spell that creates it. Their race and class limits come from QuestieDB's Forever quest data, since the client's tables don't carry them. QuestieDB doesn't know the quests behind Busted Gizmo and the Mysterious 'Darnassian' Scroll, so those rows have none. It doesn't record whether any of these quests repeat either, and a repeatable quest's row can only fire on race or class.
 	- Old Key (221497) came from build 1.60.1.70959: it starts 95599 The Old Key, is poor or common and bound, and QuestieDB's Forever items list an object it drops from. That quest has no race or class limit.
-	- Left out as likely unobtainable, because QuestieDB lists no source and no spell in the client's tables creates them: Humongous Crystal (243203, 246888), Forgotten Ashes (247684), Feathered Charm Necklace (249698), Fel-Tainted Remains (254695), Heart of the Obliterator (257126), Corpsefeeder's Carapace (259893), Forlorn Necklace (260247), Farholde Scouting Report (263930), Komuk's Warmaul (266889), Krol'dok Moulding (267137), Bottle of Whispers (268825), Ashen Infused Crystal (269233), Quicklatch Sparker (269777), Head of Scaldaron (271612, 271613), Lump of Coal (271870), Neutralizing Concoction (272314), Uninfected Root Sample (274776), Corrupted Gemstone (277154), Carved Stone Trinket (280390), Crystal Infused Scale (280459), Windshaper Ritual Dagger (281331), Patrol Orders (281629) and Mote of Corruption (285963). Also left out: Simple Parchment (6497), which starts dev quest 1, and Book of Deathstones: Mask of Death (191550), Mud-covered notebook (202641) and Head of Rend Blackhand (227911), which QuestieDB has no source or quest for.
+	- Three came on 2026-12-01 (build 1.60.1.71139), once QuestieDB's Forever items listed an NPC each drops from: Feathered Charm Necklace (249698) starts 92070 A Lost Memento, with no race limit (QuestieDB's Forever fixes); Komuk's Warmaul (266889) starts 94926 Drop the Hammer, Alliance only; and Krol'dok Moulding (267137) starts 94973 Krol'dok Moulding, Horde only, the twin of 267138's Alliance quest.
+	- Left out as likely unobtainable, because QuestieDB lists no source and no spell in the client's tables creates them: Humongous Crystal (243203, 246888), Forgotten Ashes (247684), Fel-Tainted Remains (254695), Heart of the Obliterator (257126), Corpsefeeder's Carapace (259893), Forlorn Necklace (260247), Farholde Scouting Report (263930), Bottle of Whispers (268825), Ashen Infused Crystal (269233), Quicklatch Sparker (269777), Head of Scaldaron (271612, 271613), Lump of Coal (271870), Neutralizing Concoction (272314), Uninfected Root Sample (274776), Corrupted Gemstone (277154), Carved Stone Trinket (280390), Crystal Infused Scale (280459), Windshaper Ritual Dagger (281331), Patrol Orders (281629) and Mote of Corruption (285963). Also left out: Simple Parchment (6497), which starts dev quest 1, and Book of Deathstones: Mask of Death (191550), Mud-covered notebook (202641) and Head of Rend Blackhand (227911), which QuestieDB has no source or quest for.
 	- Read by Features/Junk-Rules.lua and Features/Quest-Item-Alerts.lua.
 
 SQL (CMaNGOS)
@@ -255,9 +259,10 @@ Wowhead
 	None.
 
 wago.tools
-	https://wago.tools/db2/ItemSparse?build=1.60.1.70959
+	https://wago.tools/db2/ItemSparse?build=1.60.1.71139
 	https://wago.tools/db2/QuestV2?build=1.60.1.70938
 	https://wago.tools/db2/SpellEffect?build=1.60.1.70938
+	https://wago.tools/db2/Item?build=1.60.1.71139
 
 QuestieDB
 	https://raw.githubusercontent.com/Questie/QuestieDB/master/data/Forever/foreverQuestDB.lua
