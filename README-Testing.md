@@ -22,5 +22,5 @@ Magic Eraser spots the junk in your bags and erases it a click at a time, or sel
 11. Turn in the last quest that needs an item still in your bags: chat tells you it's now safe to erase.
 12. Drag a Rare item no merchant will buy onto the ground: you get a plain Yes or No.
 13. Bind **Erase Lowest-Value Item**, **Add Hovered Item to Protect List** and **Add Hovered Item to Erase List** under Key Bindings and try each one.
-14. Type `/eraser`, then click Magic Eraser Options at the bottom of the menu: both open the options inside the game's Options window, and TBC Anniversary is where this breaks.
+14. Type `/eraser`, then click Magic Eraser Options at the bottom of the menu: both open the options inside the game's Options window.
 15. In combat, try `/eraser`, and Magic Eraser Options and Erase in the menu: all three refuse.
