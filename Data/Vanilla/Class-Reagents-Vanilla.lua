@@ -50,7 +50,7 @@ ns.CLASS_REAGENTS = {
 How We Got the Data
 
 Last Validated
-	2026-11-18, Classic Era 1.15.9.70576
+	2026-12-01, wago.tools, Classic Era 1.15.9.70576
 
 Notes
 	- Items one class needs and every other class can throw away, listed under the class token UnitClass returns.
@@ -74,6 +74,7 @@ wago.tools
 	https://wago.tools/db2/SpellReagents?build=1.15.9.70576
 	https://wago.tools/db2/SkillLine?build=1.15.9.70576
 	https://wago.tools/db2/ItemSparse?build=1.15.9.70576
+	https://wago.tools/db2/Item?build=1.15.9.70576
 
 QuestieDB
 	https://raw.githubusercontent.com/Questie/QuestieDB/master/data/Classic/classicItemDB.lua

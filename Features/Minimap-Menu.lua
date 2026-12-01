@@ -361,32 +361,6 @@ end
 -- Drawing & Placement
 --------------------------------------------------------------------------------
 
--- Repeats on the main menu's pooled rows what Menu-Kit v2 already does for rightOnHover entries.
-local function ShowHoverText(row)
-	if row.entry and row.entry.rightOnHover then
-		row.right:Show()
-	end
-end
-
-local function HideHoverText(row)
-	if row.entry and row.entry.rightOnHover then
-		row.right:Hide()
-	end
-end
-
-local function ApplyHoverIcons()
-	for _, row in ipairs(menu.rows) do
-		if not row.hoverTextHooked then
-			row:HookScript("OnEnter", ShowHoverText)
-			row:HookScript("OnLeave", HideHoverText)
-			row.hoverTextHooked = true
-		end
-		if row.entry and row.entry.rightOnHover then
-			row.right:SetShown(Kit.IsCursorOver(row))
-		end
-	end
-end
-
 local function PositionFlyout(row)
 	flyout:ClearAllPoints()
 	if state.openLeft then
@@ -425,7 +399,6 @@ function Render()
 	end
 	local entries, isLoading = BuildMainEntries()
 	menu:Render(entries)
-	ApplyHoverIcons()
 	RenderFlyout()
 	if isLoading and not state.retryPending then
 		state.retryPending = true

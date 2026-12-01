@@ -7,7 +7,6 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[16166] = { 1 }, -- Bean Soup
 	[18635] = { 35 }, -- Bellara's Nutterbar
 	[13546] = { 25 }, -- Bloodbelly Fish
-	[5525] = { 1 }, -- Boiled Clams
 	[1119] = { 15 }, -- Bottled Spirits
 	[278119] = { 1 }, -- Bread with Butter
 	[21031] = { 45 }, -- Cabbage Kimchi
@@ -15,8 +14,6 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[17344] = { 1 }, -- Candy Cane
 	[278122] = { 45 }, -- Carrot Salad
 	[2679] = { 1 }, -- Charred Wolf Meat
-	[5526] = { 5 }, -- Clam Chowder
-	[250081] = { 45 }, -- Clam Linguine
 	[1113] = { 5 }, -- Conjured Bread
 	[22895] = { 55 }, -- Conjured Cinnamon Roll
 	[5349] = { 1 }, -- Conjured Muffin
@@ -114,7 +111,6 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[4540] = { 1 }, -- Tough Hunk of Bread
 	[117] = { 1 }, -- Tough Jerky
 	[12763] = { 45 }, -- Un'Goro Etherfruit
-	[16766] = { 35 }, -- Undermine Clam Chowder
 	[8543] = { 25 }, -- Underwater Mushroom Cap
 	[16167] = { 5 }, -- Versicolor Treat
 	[3771] = { 25 }, -- Wild Hog Shank
@@ -209,11 +205,12 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 How We Got the Data
 
 Last Validated
-	2026-11-18, WoW Forever 1.60.1.70959
+	2026-12-01, wago.tools, WoW Forever 1.60.1.71139
 
 Notes
 	- Food, water, food-and-water, and alcohol, one section each: items whose use only restores health or mana, or makes you drunk, so outgrowing one costs nothing. Test and placeholder items are left out.
 	- Forever's cooked food gives a Well Fed buff and bonus XP from kills, so it's left out: buff food stays worth eating.
+		- Boiled Clams (5525), Clam Chowder (5526), Undermine Clam Chowder (16766) and Clam Linguine (250081) left on 2026-12-01: build 1.60.1.71139 moved them to the Nutritious Food spells, which add Well Fed.
 	- Item Use Level is the item level minus 10, never below 1. Where the game sets a required level, the row holds that instead.
 	- Raw fish a cooking recipe uses are in Meat-Fish-Camelot.lua instead, even though this query finds them: they go with the Outgrown Meat & Fish kind.
 	- A consumable becomes junk ten levels past its use level, or at level 5 for anything under level 5 (GetConsumableEraseLevel in Features/Junk-Rules.lua).
@@ -287,11 +284,11 @@ Wowhead
 	None.
 
 wago.tools
-	https://wago.tools/db2/Item?build=1.60.1.70959
-	https://wago.tools/db2/ItemSparse?build=1.60.1.70959
-	https://wago.tools/db2/ItemEffect?build=1.60.1.70959
-	https://wago.tools/db2/ItemXItemEffect?build=1.60.1.70959
-	https://wago.tools/db2/SpellEffect?build=1.60.1.70959
+	https://wago.tools/db2/Item?build=1.60.1.71139
+	https://wago.tools/db2/ItemSparse?build=1.60.1.71139
+	https://wago.tools/db2/ItemEffect?build=1.60.1.71139
+	https://wago.tools/db2/ItemXItemEffect?build=1.60.1.71139
+	https://wago.tools/db2/SpellEffect?build=1.60.1.71139
 
 QuestieDB
 	None.

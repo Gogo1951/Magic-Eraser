@@ -119,7 +119,7 @@ ns.ALLOWED_DELETE_QUEST_STARTING_ITEMS = {
 How We Got the Data
 
 Last Validated
-	2026-11-18, Season of Discovery 1.15.9.70576
+	2026-12-01, wago.tools, Season of Discovery 1.15.9.70576
 
 Notes
 	- Items that hand you a quest when you right-click them. Unlike Quest-Items, which a turn-in consumes, these create the quest, so they're safe to erase for two separate reasons:
@@ -226,6 +226,7 @@ Wowhead
 wago.tools
 	Build 1.15.9.70003; the file never recorded which tables.
 	https://wago.tools/db2/ItemSparse?build=1.15.9.70576
+	https://wago.tools/db2/Item?build=1.15.9.70576
 
 QuestieDB
 	https://raw.githubusercontent.com/Questie/QuestieDB/master/src/corrections/Sod/sodBaseItems.lua
