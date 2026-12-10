@@ -37,7 +37,7 @@ end
 local function DataNote(counts)
 	local parts = {}
 	if counts[STATUS_OK] then
-		parts[1] = ns:FormatCommaNumber(counts[STATUS_OK]) .. " " .. STATUS_OK
+		parts[1] = ns.FormatDiagnosticNumber(counts[STATUS_OK]) .. " " .. STATUS_OK
 	end
 	local others = {}
 	for status in pairs(counts) do
@@ -47,7 +47,7 @@ local function DataNote(counts)
 	end
 	table.sort(others)
 	for _, status in ipairs(others) do
-		parts[#parts + 1] = ns:FormatCommaNumber(counts[status]) .. " " .. tostring(status)
+		parts[#parts + 1] = ns.FormatDiagnosticNumber(counts[status]) .. " " .. tostring(status)
 	end
 	return parts[1] and table.concat(parts, ", ") or nil
 end
@@ -193,7 +193,7 @@ function ns:GetDiagnosticReportStatus(id)
 		local resolved, total = ns:GetDataValidationProgress(report.dataIndex)
 		if resolved then
 			return status.state,
-				string.format(D.VALIDATE_PROGRESS, ns:FormatCommaNumber(resolved), ns:FormatCommaNumber(total))
+				string.format(D.VALIDATE_PROGRESS, ns.FormatDiagnosticNumber(resolved), ns.FormatDiagnosticNumber(total))
 		end
 	end
 	return status.state, status.note

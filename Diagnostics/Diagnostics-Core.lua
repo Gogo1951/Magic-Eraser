@@ -221,8 +221,13 @@ local function CountKeys(value)
 	return count
 end
 
+local function FormatNumber(number)
+	return (tostring(number):reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", ""))
+end
+
 ns.GetDiagnosticClientHeader = GetClientHeader
 ns.CountDiagnosticKeys = CountKeys
+ns.FormatDiagnosticNumber = FormatNumber
 
 --------------------------------------------------------------------------------
 -- Tooltip Lines

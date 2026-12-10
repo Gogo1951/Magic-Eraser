@@ -142,7 +142,7 @@ local function EventLogState()
 		return GetColor("TITLE") .. D.EVENT_LOG_CAPTURING .. "|r"
 	end
 	if ns.diagnostics.log then
-		return GetColor("HELP") .. string.format(D.EVENT_LOG_STOPPED, ns:FormatCommaNumber(#ns.diagnostics.log)) .. "|r"
+		return GetColor("HELP") .. string.format(D.EVENT_LOG_STOPPED, ns.FormatDiagnosticNumber(#ns.diagnostics.log)) .. "|r"
 	end
 	return GetColor("HELP") .. D.EVENT_LOG_IDLE .. "|r"
 end
