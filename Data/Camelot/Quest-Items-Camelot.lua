@@ -232,6 +232,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[5838] = { 1136 }, -- Kodo Skin Scroll
 	[12472] = { 974 }, -- Krakle's Thermometer
 	[14542] = { 5762 }, -- Kravel's Crate
+	[268520] = { 95124 }, -- Lamora's Key
 	[21984] = { 8989, 8990, 8991, 8992 }, -- Left Piece of Lord Valthalak's Amulet
 	[3898] = { 578 }, -- Library Scrip
 	[14544] = { 5727 }, -- Lieutenant's Insignia
