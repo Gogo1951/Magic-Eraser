@@ -303,6 +303,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[6284] = { 1471 }, -- Runes of Summoning
 	[19883] = { 8201 }, -- Sacred Cord
 	[12733] = { 5056 }, -- Sacred Frostsaber Meat
+	[268344] = { 95121 }, -- Saltwater Murloc Eye
 	[11147] = { 3924 }, -- Samophlange Manual Cover
 	[11148] = { 3924 }, -- Samophlange Manual Page
 	[5866] = { 1194 }, -- Sample of Indurium Ore
