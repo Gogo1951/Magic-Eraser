@@ -32,15 +32,16 @@ L["BAGS_FULL_NUDGE"] = "가방이 거의 찼습니다. %d칸 남았습니다."
 L["BAGS_FULL_NUDGE_ONE"] = "가방이 거의 찼습니다. 1칸 남았습니다."
 L["BAGS_FULL_JUNK"] = "가방이 가득 찼지만, 잡동사니가 %d칸을 차지하고 있습니다."
 L["BAGS_FULL_JUNK_ONE"] = "가방이 가득 찼지만, 잡동사니가 1칸을 차지하고 있습니다."
+L["LOOT_ERASE_BUTTON"] = "%s 삭제"
 L["CURSOR_TOO_FAST"] =
 	"천천히 하세요! 게임이 아이템을 삭제하는 속도보다 빠르게 클릭하고 있습니다."
 L["ERASE_CANDIDATE_CHANGED"] =
 	"삭제하기 전에 아이템이 바뀌어 아무것도 삭제하지 않았습니다. 미니맵 버튼을 확인하고 다시 시도하세요."
 L["ERASED_ITEM"] = "%s%s 삭제됨."
 L["QUEST_ITEM_READY"] =
-	"%s%s: 이제 안전하게 삭제할 수 있습니다. 완료한 퀘스트에서 남은 아이템입니다."
+	"%s%s 아이템은 이제 안전하게 삭제할 수 있습니다. 완료한 퀘스트에서 남은 아이템입니다."
 L["QUEST_STARTER_UNAVAILABLE"] =
-	"%s%s: 이제 안전하게 삭제할 수 있습니다. 내 종족이나 직업으로는 절대 수락할 수 없는 퀘스트를 시작하는 아이템입니다."
+	"%s%s 아이템은 이제 안전하게 삭제할 수 있습니다. 내 종족이나 직업으로는 절대 수락할 수 없는 퀘스트를 시작하는 아이템입니다."
 
 -- Auto-Vend
 L["SOLD_ITEM"] = "%s%s 판매됨, 가치 %s."
@@ -59,14 +60,14 @@ L["BANK_RETRIEVED_ONE_SLOT"] = "은행에서 %s개 아이템 (가방 1칸) 꺼�
 L["BANK_RETRIEVED_ONE_ITEM"] = "은행에서 1개 아이템 (가방 1칸) 꺼냄, 가치 %s."
 
 -- Protect List & Erase List
-L["PROTECT_LIST_ADDED"] = "보호 목록에 추가했습니다: %s"
-L["PROTECT_LIST_MOVED"] = "삭제 목록에서 보호 목록으로 옮겼습니다: %s"
-L["PROTECT_LIST_ALREADY"] = "이미 보호 목록에 있습니다: %s"
-L["PROTECT_LIST_REMOVED"] = "보호 목록에서 제거했습니다: %s"
-L["ERASE_LIST_ADDED"] = "삭제 목록에 추가했습니다: %s"
-L["ERASE_LIST_ALREADY"] = "이미 삭제 목록에 있습니다: %s"
+L["PROTECT_LIST_ADDED"] = "%s 아이템을 보호 목록에 추가했습니다."
+L["PROTECT_LIST_MOVED"] = "%s 아이템을 삭제 목록에서 보호 목록으로 옮겼습니다."
+L["PROTECT_LIST_ALREADY"] = "%s 아이템은 이미 보호 목록에 있습니다."
+L["PROTECT_LIST_REMOVED"] = "%s 아이템을 보호 목록에서 제거했습니다."
+L["ERASE_LIST_ADDED"] = "%s 아이템을 삭제 목록에 추가했습니다."
+L["ERASE_LIST_ALREADY"] = "%s 아이템은 이미 삭제 목록에 있습니다."
 L["ERASE_LIST_PROTECTED"] =
-	"%s: 보호 목록에 있으며, 보호 목록이 항상 우선합니다. 먼저 보호 목록에서 제거하세요."
+	"%s 아이템은 보호 목록에 있으며, 보호 목록이 항상 우선합니다. 먼저 보호 목록에서 제거하세요."
 L["NO_HOVERED_ITEM"] = "아이템 위에 마우스를 올린 다음 키를 다시 누르세요."
 
 --------------------------------------------------------------------------------
@@ -91,7 +92,8 @@ L["MENU_MORE"] = "외 %d개"
 L["MENU_MORE_FEATURES"] = "추가 기능"
 L["MENU_FEATURE_COUNT_ON"] = "%d개 켜짐"
 L["MENU_FEATURE_COUNT_OFF"] = "%d개 꺼짐"
-L["MENU_UNPROTECT_HINT"] = "클릭하면 보호 목록에서 제거합니다."
+L["MENU_CLICK_RIGHT"] = "오른쪽 클릭"
+L["MENU_UNPROTECT_NOTE"] = "아이템을 클릭하면 보호 목록에서 제거합니다."
 
 --------------------------------------------------------------------------------
 -- Item Tooltips
@@ -100,6 +102,7 @@ L["MENU_UNPROTECT_HINT"] = "클릭하면 보호 목록에서 제거합니다."
 L["TOOLTIP_JUNK"] = "잡동사니"
 L["TOOLTIP_PROTECTED"] = "보호됨"
 L["TOOLTIP_ERASED_NEXT"] = "다음 삭제 대상"
+L["TOOLTIP_SOLD_NOT_ERASED"] = "판매, 삭제 안 함"
 L["TOOLTIP_PROTECTED_CHARACTER"] = "이 캐릭터의 목록"
 L["TOOLTIP_PROTECTED_GLOBAL"] = "모든 캐릭터 목록"
 
@@ -140,7 +143,7 @@ L["OPTIONS_ENABLE_WELCOME_DESCRIPTION"] =
 	"접속할 때마다 버전이 담긴 한 줄짜리 환영 메시지를 대화창에 표시합니다."
 L["OPTIONS_ENABLE_MINIMAP"] = "미니맵 버튼 활성화"
 L["OPTIONS_ENABLE_MINIMAP_DESCRIPTION"] =
-	"미니맵에 Magic Eraser 버튼을 표시합니다. 버튼 아이콘은 최저가 아이템이며, 마우스를 올리면 버튼의 모든 기능이 담긴 메뉴가 열립니다."
+	"미니맵에 Magic Eraser 버튼을 표시합니다. 버튼 아이콘은 최저가 아이템입니다. 오른쪽 클릭하면 그 아이템을 삭제합니다. 왼쪽 클릭하거나 커서를 잠시 올려 두면 나머지 모든 기능이 담긴 메뉴가 열립니다."
 
 -- Features
 L["OPTIONS_FEATURES_HEADER"] = "기능"
@@ -153,7 +156,7 @@ L["OPTIONS_KEY_SET_DESCRIPTION"] =
 L["OPTIONS_KEY_BINDING_ERASE_DESCRIPTION"] =
 	"미니맵 메뉴의 삭제 줄과 똑같이 최저가 아이템을 삭제합니다. 키를 누르기 전에는 미리 보기가 없으니, 실수로 누르지 않을 키에 지정하세요."
 L["OPTIONS_KEY_BINDING_PROTECT_DESCRIPTION"] =
-	"마우스를 올린 아이템을 이 캐릭터에서 보호합니다. 가방, 은행, 상인, 전리품 창 어디서든 사용할 수 있습니다. 이 캐릭터의 삭제 목록에 있었다면 거기서 빠집니다."
+	"마우스를 올린 아이템을 어디서 보든 이 캐릭터에서 보호합니다. 가방, 은행, 상인, 전리품 창 모두 됩니다. 이 캐릭터의 삭제 목록에 있었다면 거기서 빠집니다."
 L["OPTIONS_KEY_BINDING_ERASE_LIST_DESCRIPTION"] =
 	"마우스를 올린 아이템을 가치와 상관없이 이 캐릭터의 삭제 목록에 추가합니다. 보호 목록이 여전히 우선합니다."
 
@@ -228,7 +231,7 @@ L["OPTIONS_KIND_MEAT_FISH"] = "저레벨 고기 및 생선"
 L["OPTIONS_KIND_MEAT_FISH_DESCRIPTION"] =
 	"요리법에 쓰이는 고기와 생선입니다. 날로 먹을 수 있는 생선도 포함되며, 10레벨 이상 높아지면 삭제됩니다. 요리법에 쓰이지 않는 먹을 수 있는 생선은 저레벨 음식 및 음료로 취급됩니다."
 L["OPTIONS_KIND_UNCHECKED_DESCRIPTION"] =
-	"체크하지 않으면 잡동사니가 아니므로, 삭제하거나 판매하거나 은행에서 꺼내지 않습니다."
+	"체크하지 않으면 잡동사니가 아닙니다. 삭제하거나 판매하거나 은행에서 꺼내지 않습니다."
 L["OPTIONS_KINDS_NONE_CHECKED"] =
 	"체크한 종류가 없어 삭제 목록에 있는 아이템만 삭제하거나 판매합니다."
 
@@ -243,7 +246,7 @@ L["OPTIONS_VALUE_CAP_LIMIT_DESCRIPTION"] =
 	"묶음 전체의 판매 가치로 따져 이 금액보다 비싼 묶음은 삭제하지 않습니다."
 
 -- Skip Typing DELETE
--- %s in the next three is the word the game's own delete prompt asks for, filled from DELETE_ITEM_CONFIRM_STRING.
+-- %s in the next four is the word the game's own delete prompt asks for, filled from DELETE_ITEM_CONFIRM_STRING.
 L["OPTIONS_MANUAL_DELETE_HEADER"] = "%s 입력 생략"
 -- The first %s is that word, the second the game's name for Rare quality.
 L["OPTIONS_MANUAL_DELETE_PROMPT_DESCRIPTION"] =
@@ -277,6 +280,9 @@ L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 L["OPTIONS_AUTO_VEND_SUMMARY"] = "대화창에 요약"
 L["OPTIONS_AUTO_VEND_LINE_ITEM"] = "대화창에 모든 판매"
 L["OPTIONS_AUTO_VEND_REPORT_OFF"] = "대화창 보고 없음"
+L["OPTIONS_AUTO_VEND_BUYBACK_SAFE"] = "재구매 안전 판매"
+L["OPTIONS_AUTO_VEND_BUYBACK_SAFE_DESCRIPTION"] =
+	"상인 방문마다 12번 판매하면 멈춰서, 자동 판매가 판 물건을 모두 다시 살 수 있게 합니다. 나머지는 다음 상인에게서 판매합니다."
 L["OPTIONS_AUTO_VEND_MESSAGE_MODE_DESCRIPTION"] =
 	"자동 판매가 대화창에 표시할 내용입니다. 대화창에 요약은 방문할 때마다 합계를 한 번 표시합니다. 대화창에 모든 판매는 합계를 표시한 뒤 판매 내역을 하나씩 표시합니다. 대화창 보고 없음은 아무것도 표시하지 않습니다."
 
@@ -348,9 +354,9 @@ L["OPTIONS_LIST_ADD_FROM_BAGS_DESCRIPTION"] =
 	"가지고 있는 아이템 중 하나를 고르세요. 설정 창이 열리면 가방이 닫히므로, 아이템을 여기로 끌어다 놓는 대신 사용합니다."
 L["OPTIONS_LIST_ADD_ID"] = "아이템 ID로 추가"
 L["OPTIONS_LIST_ADD_ID_DESCRIPTION"] =
-	"아이템 ID를 입력하고 Enter 키를 누르세요. 대화창의 아이템 링크를 Shift+클릭해 여기에 넣을 수도 있습니다."
+	"아이템 ID를 입력하고 Enter 키를 누르세요. 대화창의 아이템 링크를 Shift + 왼쪽 클릭해 여기에 넣을 수도 있습니다."
 L["OPTIONS_LIST_ADD_ID_INVALID"] =
-	"아이템 ID를 입력하거나, 대화창의 아이템 링크를 Shift+클릭하세요."
+	"아이템 ID를 입력하거나, 대화창의 아이템 링크를 Shift + 왼쪽 클릭하세요."
 L["OPTIONS_LIST_REMOVE"] = "제거"
 L["OPTIONS_LIST_EMPTY"] = "이 목록은 비어 있습니다."
 L["OPTIONS_LIST_CLEAR"] = "목록 비우기"
@@ -372,7 +378,7 @@ L["OPTIONS_PROTECT_PROMOTE_DESCRIPTION"] =
 --------------------------------------------------------------------------------
 
 L["OPTIONS_ERASE_DESCRIPTION"] =
-	"삭제 목록에 있는 아이템은 가치와 상관없이 항상 잡동사니로 취급되어, 미니맵 버튼으로 삭제되고 상인에게 판매됩니다. 보호 목록이 여전히 우선하며, 보호 목록에 밀린 줄에는 보호됨이라고 표시됩니다."
+	"삭제 목록에 있는 아이템은 가치와 상관없이 항상 잡동사니입니다. 미니맵 버튼으로 삭제되고 상인에게 판매됩니다. 보호 목록이 여전히 우선하며, 보호 목록에 밀린 줄에는 보호됨이라고 표시됩니다."
 L["OPTIONS_ERASE_PROMOTE_DESCRIPTION"] =
 	"이 아이템을 모든 캐릭터 목록으로 옮겨, 추가한 적 없는 캐릭터를 포함해 모든 캐릭터에서 삭제합니다."
 L["OPTIONS_LIST_PROTECTED_TAG"] = "보호됨"

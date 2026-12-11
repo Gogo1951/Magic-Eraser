@@ -55,6 +55,7 @@ read_globals = {
 	"KeyBindingFrame",
 	"KeyBindingFrame_LoadUI",
 	"LibStub",
+	"LootFrame",
 	"MailFrame",
 	"MerchantFrame",
 	"NO",

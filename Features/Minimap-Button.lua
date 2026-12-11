@@ -51,7 +51,7 @@ ns.dataBrokerObject = LibDataBroker:NewDataObject(ADDON_NAME, {
 	end,
 
 	OnEnter = function(self)
-		ns.ShowMenu(self, "hover")
+		ns.ShowMenu(self, nil, "hover")
 	end,
 
 	OnLeave = function() end,

@@ -42,6 +42,7 @@ ns.DATABASE_DEFAULTS = {
 		autoVendEnabled = true,
 		autoVendMessagesEnabled = true,
 		autoVendSummaryEnabled = true,
+		autoVendBuybackSafeEnabled = false,
 		valueCapEnabled = false,
 		valueCapGold = 5,
 		bagsFullNudgeEnabled = false,

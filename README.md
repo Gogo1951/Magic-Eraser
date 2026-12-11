@@ -9,6 +9,7 @@ Delete and auto-sell junk to free up bag space. Erase completed quest items, out
 <img width="800" alt="README-Infographic-Erasing" src="https://github.com/user-attachments/assets/5f6b57bf-deb4-40f5-9b9a-b8246c59c4af" />
 
 * **One Click, One Free Slot** // The mini-map button wears the icon of your cheapest junk. Hover it and pick Erase, or press your key, and it's gone.
+* **Room for That Drop** // Bags full at the loot window? A button right under it erases your cheapest junk so the loot fits.
 * **Knows What's Junk** // Completed quest items, quest starters you can never take, outgrown food, drink and ammo, white gear, and grays.
 * **Your Lists Win** // Anything on your Erase List always goes, and anything on your Protect List always stays. Pick which kinds of junk count, too.
 * **Safety First** // Never touches green-or-better gear or quest items you still need, and nothing is erased in combat.
@@ -30,6 +31,7 @@ Delete and auto-sell junk to free up bag space. Erase completed quest items, out
 * **Junk Sells Itself** // Open any merchant and your junk is sold, with one line in chat saying what it made.
 * **Bank Junk Comes Home** // Junk hiding in your bank hops back into your bags to sell with the rest.
 * **Repairs Too, If You Like** // Auto-Repair starts off. Turn it on and any merchant who can fixes your gear with your own gold.
+* **No Sale Is Final** // Turn on Buyback-Safe Selling and everything sold can still be bought back.
 * **Skip a Visit** // Hold Shift as you open a merchant to skip it all that time, or switch any of them off for good.
 
 ### Skip Typing DELETE
@@ -53,7 +55,8 @@ Delete and auto-sell junk to free up bag space. Erase completed quest items, out
 
 | Action | Effect |
 | --- | --- |
-| Hover or Left-Click | Opens the mini-map menu |
+| Left-Click, or rest your cursor on it | Opens the mini-map menu |
+| Right-Click | Erases your Lowest-Value Item, the one the icon shows |
 
 The menu shows your cheapest junk with Erase and Protect beside it, a Clutter Report of the bag slots still tied up in junk, your Protect List, and a quick switch for every feature.
 
@@ -65,7 +68,7 @@ The menu shows your cheapest junk with Erase and Protect beside it, a Clutter Re
 
 ## Testing & Localization Status
 
-🔴 World of Warcraft // 12.1.0
+🔴 World of Warcraft // 12.1.7
 
 🔴 Mists of Pandaria Classic // 5.5.4
 

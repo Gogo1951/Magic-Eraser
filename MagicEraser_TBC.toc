@@ -67,8 +67,6 @@ Data/Default-Settings.lua
 
 # Magic Eraser
 Features/Core.lua
-# MIGRATION (remove after 2026-11-30)
-Features/Migrations.lua
 Features/Utilities.lua
 Features/Tooltip-Kit.lua
 Features/Announcements.lua
@@ -82,6 +80,7 @@ Features/Bag-Warnings.lua
 Features/Bank-Retrieval.lua
 Features/Auto-Vend.lua
 Features/Auto-Repair.lua
+Features/Loot-Make-Room.lua
 Features/Tint-Junk.lua
 Features/Item-Tooltips.lua
 Features/Key-Bindings.lua
@@ -90,14 +89,8 @@ Features/Minimap-Menu.lua
 Features/Minimap-Button.lua
 
 # Diagnostics
-Diagnostics/Diagnostics-Core.lua
+Diagnostics/Diagnostics-Kit.lua
 Diagnostics/Manifests.lua
-Diagnostics/Event-Log.lua
-Diagnostics/Code-Reports.lua
-Diagnostics/Settings-Reports.lua
-Diagnostics/Validate-Data.lua
-Diagnostics/Localization-Reports.lua
-Diagnostics/Report-Runner.lua
 
 # Options
 Options/Options-Kit.lua
@@ -119,7 +112,6 @@ Options/Options-Ignore-List.lua
 Options/Options-Erase-List.lua
 Options/Options-Profiles.lua
 Options/Options-Feedback-Support.lua
-Diagnostics/Options-Diagnostics.lua
 Options/Options.lua
 
 # Feedback Welcome! (=

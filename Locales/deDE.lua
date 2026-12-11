@@ -32,6 +32,7 @@ L["BAGS_FULL_NUDGE"] = "Deine Taschen sind fast voll. Du hast noch %d freie Plä
 L["BAGS_FULL_NUDGE_ONE"] = "Deine Taschen sind fast voll. Du hast noch 1 freien Platz."
 L["BAGS_FULL_JUNK"] = "Deine Taschen sind voll, aber %d Plätze sind mit Ramsch belegt."
 L["BAGS_FULL_JUNK_ONE"] = "Deine Taschen sind voll, aber 1 Platz ist mit Ramsch belegt."
+L["LOOT_ERASE_BUTTON"] = "%s löschen"
 L["CURSOR_TOO_FAST"] = "Langsamer! Du klickst schneller, als das Spiel Gegenstände löschen kann."
 L["ERASE_CANDIDATE_CHANGED"] =
 	"Dieser Gegenstand hat sich vor dem Löschen verändert, daher wurde nichts gelöscht. Sieh dir die Minikarten-Schaltfläche an und versuche es erneut."
@@ -91,7 +92,8 @@ L["MENU_MORE"] = "%d weitere"
 L["MENU_MORE_FEATURES"] = "Weitere Funktionen"
 L["MENU_FEATURE_COUNT_ON"] = "%d an"
 L["MENU_FEATURE_COUNT_OFF"] = "%d aus"
-L["MENU_UNPROTECT_HINT"] = "Klicke, um den Gegenstand von deiner Schutzliste zu entfernen."
+L["MENU_CLICK_RIGHT"] = "Rechtsklick"
+L["MENU_UNPROTECT_NOTE"] = "Klicke auf einen Gegenstand, um ihn von deiner Schutzliste zu entfernen."
 
 --------------------------------------------------------------------------------
 -- Item Tooltips
@@ -100,6 +102,7 @@ L["MENU_UNPROTECT_HINT"] = "Klicke, um den Gegenstand von deiner Schutzliste zu 
 L["TOOLTIP_JUNK"] = "Ramsch"
 L["TOOLTIP_PROTECTED"] = "Geschützt"
 L["TOOLTIP_ERASED_NEXT"] = "Wird als Nächstes gelöscht"
+L["TOOLTIP_SOLD_NOT_ERASED"] = "Verkauft, nicht gelöscht"
 L["TOOLTIP_PROTECTED_CHARACTER"] = "Liste dieses Charakters"
 L["TOOLTIP_PROTECTED_GLOBAL"] = "Liste für alle Charaktere"
 
@@ -141,7 +144,7 @@ L["OPTIONS_ENABLE_WELCOME_DESCRIPTION"] =
 	"Zeigt bei jedem Einloggen eine einzeilige Begrüßung mit der Versionsnummer im Chat."
 L["OPTIONS_ENABLE_MINIMAP"] = "Minikarten-Schaltfläche aktivieren"
 L["OPTIONS_ENABLE_MINIMAP_DESCRIPTION"] =
-	"Zeigt die Schaltfläche von Magic Eraser an deiner Minikarte. Ihr Symbol ist dein Gegenstand mit geringstem Wert, und wenn du mit der Maus darüberfährst, öffnet sich ein Menü mit allem, was die Schaltfläche kann."
+	"Zeigt die Schaltfläche von Magic Eraser an deiner Minikarte. Ihr Symbol ist dein Gegenstand mit geringstem Wert. Rechtsklicke darauf, um diesen Gegenstand zu löschen. Linksklicke darauf oder lass den Mauszeiger darauf ruhen, um ein Menü mit allem anderen zu öffnen."
 
 -- Features
 L["OPTIONS_FEATURES_HEADER"] = "Funktionen"
@@ -154,7 +157,7 @@ L["OPTIONS_KEY_SET_DESCRIPTION"] =
 L["OPTIONS_KEY_BINDING_ERASE_DESCRIPTION"] =
 	"Löscht deinen Gegenstand mit geringstem Wert, genau wie die Zeile Löschen im Minikarten-Menü. Vor einem Tastendruck gibt es keine Vorschau, also leg die Taste irgendwohin, wo du sie nicht versehentlich drückst."
 L["OPTIONS_KEY_BINDING_PROTECT_DESCRIPTION"] =
-	"Schützt den Gegenstand unter deiner Maus auf diesem Charakter, wo immer du ihn siehst: Taschen, Bank, Händler oder Beutefenster. Stand er auf der Löschliste dieses Charakters, wird er dort entfernt."
+	"Schützt den Gegenstand unter deiner Maus auf diesem Charakter, wo immer du ihn siehst. Taschen, Bank, Händler und Beutefenster funktionieren alle. Stand er auf der Löschliste dieses Charakters, wird er dort entfernt."
 L["OPTIONS_KEY_BINDING_ERASE_LIST_DESCRIPTION"] =
 	"Fügt den Gegenstand unter deiner Maus zur Löschliste dieses Charakters hinzu, egal was er wert ist. Deine Schutzliste hat trotzdem Vorrang."
 
@@ -229,7 +232,7 @@ L["OPTIONS_KIND_MEAT_FISH"] = "Ausgedientes Fleisch und Fisch"
 L["OPTIONS_KIND_MEAT_FISH_DESCRIPTION"] =
 	"Fleisch und Fisch, die ein Kochrezept verwendet, auch essbarer roher Fisch, sobald du zehn Stufen darüber bist. Essbarer Fisch, den kein Rezept verwendet, zählt zu Ausgediente Speisen und Getränke."
 L["OPTIONS_KIND_UNCHECKED_DESCRIPTION"] =
-	"Nicht angehakt ist es kein Ramsch: Es wird nie gelöscht, verkauft oder aus der Bank geholt."
+	"Nicht angehakt ist es kein Ramsch. Es wird nie gelöscht, verkauft oder aus der Bank geholt."
 L["OPTIONS_KINDS_NONE_CHECKED"] =
 	"Keine Art ist angehakt, daher werden nur Gegenstände deiner Löschliste gelöscht oder verkauft."
 
@@ -243,7 +246,7 @@ L["OPTIONS_ENABLE_VALUE_CAP_DESCRIPTION"] =
 L["OPTIONS_VALUE_CAP_LIMIT_DESCRIPTION"] = "Stapel, deren gesamter Verkaufswert darüber liegt, werden nie gelöscht."
 
 -- Skip Typing DELETE
--- %s in the next three is the word the game's own delete prompt asks for, filled from DELETE_ITEM_CONFIRM_STRING.
+-- %s in the next four is the word the game's own delete prompt asks for, filled from DELETE_ITEM_CONFIRM_STRING.
 L["OPTIONS_MANUAL_DELETE_HEADER"] = "%s-Eingabe überspringen"
 -- The first %s is that word, the second the game's name for Rare quality.
 L["OPTIONS_MANUAL_DELETE_PROMPT_DESCRIPTION"] =
@@ -277,6 +280,9 @@ L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 L["OPTIONS_AUTO_VEND_SUMMARY"] = "Zusammenfassung im Chat"
 L["OPTIONS_AUTO_VEND_LINE_ITEM"] = "Jeder Verkauf im Chat"
 L["OPTIONS_AUTO_VEND_REPORT_OFF"] = "Kein Chatbericht"
+L["OPTIONS_AUTO_VEND_BUYBACK_SAFE"] = "Rückkaufsicheres Verkaufen"
+L["OPTIONS_AUTO_VEND_BUYBACK_SAFE_DESCRIPTION"] =
+	"Beendet jeden Händlerbesuch nach 12 Verkäufen, damit du alles, was der Auto-Verkauf verkauft hat, noch zurückkaufen kannst. Der Rest wird beim nächsten Händler verkauft."
 L["OPTIONS_AUTO_VEND_MESSAGE_MODE_DESCRIPTION"] =
 	"Was der Auto-Verkauf im Chat ausgibt. Zusammenfassung im Chat gibt eine Summe pro Besuch aus. Jeder Verkauf im Chat gibt die Summe und dann jeden Verkauf aus. Kein Chatbericht gibt nichts aus."
 
@@ -348,9 +354,9 @@ L["OPTIONS_LIST_ADD_FROM_BAGS_DESCRIPTION"] =
 	"Wähle etwas aus, das du bei dir trägst. Die Taschen schließen sich, wenn das Optionsfenster geöffnet wird, daher ersetzt das hier das Hineinziehen eines Gegenstands."
 L["OPTIONS_LIST_ADD_ID"] = "Über Gegenstands-ID hinzufügen"
 L["OPTIONS_LIST_ADD_ID_DESCRIPTION"] =
-	"Gib eine Gegenstands-ID ein und drücke die Eingabetaste. Du kannst auch mit Umschalt auf einen Gegenstandslink im Chat klicken, um ihn hier einzufügen."
+	"Gib eine Gegenstands-ID ein und drücke die Eingabetaste. Du kannst auch einen Gegenstandslink im Chat mit Umschalt + Linksklick hier einfügen."
 L["OPTIONS_LIST_ADD_ID_INVALID"] =
-	"Gib eine Gegenstands-ID ein oder klicke mit Umschalt auf einen Gegenstandslink im Chat."
+	"Gib eine Gegenstands-ID ein oder füge einen Gegenstandslink aus dem Chat mit Umschalt + Linksklick ein."
 L["OPTIONS_LIST_REMOVE"] = "Entfernen"
 L["OPTIONS_LIST_EMPTY"] = "Diese Liste ist leer."
 L["OPTIONS_LIST_CLEAR"] = "Liste leeren"
@@ -373,7 +379,7 @@ L["OPTIONS_PROTECT_PROMOTE_DESCRIPTION"] =
 --------------------------------------------------------------------------------
 
 L["OPTIONS_ERASE_DESCRIPTION"] =
-	"Gegenstände auf einer Löschliste gelten immer als Ramsch, egal was sie wert sind: Sie werden über die Minikarten-Schaltfläche gelöscht und bei Händlern verkauft. Deine Schutzliste hat trotzdem Vorrang, und eine Zeile, die sie überstimmt, zeigt Geschützt an."
+	"Gegenstände auf einer Löschliste gelten immer als Ramsch, egal was sie wert sind. Sie werden über die Minikarten-Schaltfläche gelöscht und bei Händlern verkauft. Deine Schutzliste hat trotzdem Vorrang, und eine Zeile, die sie überstimmt, zeigt Geschützt an."
 L["OPTIONS_ERASE_PROMOTE_DESCRIPTION"] =
 	"Verschiebt diesen Gegenstand auf die Liste für Alle Charaktere, damit er auf jedem Charakter gelöscht wird, auch auf denen, für die er nie hinzugefügt wurde."
 L["OPTIONS_LIST_PROTECTED_TAG"] = "Geschützt"

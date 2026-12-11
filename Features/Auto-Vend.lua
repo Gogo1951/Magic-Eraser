@@ -45,6 +45,26 @@ local pendingSales = {}
 
 local saleLines = {}
 
+--[[
+    Buyback-Safe Selling: the merchant's buyback tab holds the last 12 sales, so
+    with the switch on a visit stops there and the rest sells at the next
+    merchant. Counted by distinct slot and item, so a retry re-selling a slot the
+    server dropped doesn't count twice.
+]]
+local BUYBACK_SAFE_SALES = 12
+local visitSaleKeys = {}
+local visitSaleCount = 0
+
+local function BuybackFull(saleKey)
+	return ns.db.profile.autoVendBuybackSafeEnabled
+		and visitSaleCount >= BUYBACK_SAFE_SALES
+		and not visitSaleKeys[saleKey]
+end
+
+function ns:GetBuybackSafeState()
+	return visitSaleCount, BUYBACK_SAFE_SALES
+end
+
 local summaryCount = 0
 local summarySlots = 0
 local summaryValue = 0
@@ -138,10 +158,20 @@ local function ProcessSellQueue(generation)
 	local currentItemInfo = GetContainerItemInfo(item.bag, item.slot)
 
 	if currentItemInfo and currentItemInfo.itemID == item.itemId and not ns:IsIgnored(item.itemId) then
+		local saleKey = string.format("%d:%d:%d", item.bag, item.slot, item.itemId)
+		if BuybackFull(saleKey) then
+			isSelling = false
+			wipe(sellQueue)
+			return
+		end
+
 		UseContainerItem(item.bag, item.slot)
+		if not visitSaleKeys[saleKey] then
+			visitSaleKeys[saleKey] = true
+			visitSaleCount = visitSaleCount + 1
+		end
 
 		-- Recorded, not announced: ConfirmSales counts it once the slot empties.
-		local saleKey = string.format("%d:%d:%d", item.bag, item.slot, item.itemId)
 		if not announcedSales[saleKey] then
 			pendingSales[saleKey] = {
 				bag = item.bag,
@@ -236,6 +266,8 @@ local function BeginVisit()
 	wipe(announcedSales)
 	wipe(pendingSales)
 	wipe(saleLines)
+	wipe(visitSaleKeys)
+	visitSaleCount = 0
 	summaryCount = 0
 	summarySlots = 0
 	summaryValue = 0
