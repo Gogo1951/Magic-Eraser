@@ -17,7 +17,11 @@ local REPORT_VALUES = {
 }
 local REPORT_SORTING = { "summary", "verbose", "off" }
 
-local function GetReportMode()
+-- Shared with the mini-map menu's Auto-Vend flyout, so menu and panel can't drift.
+ns.AUTO_VEND_REPORT_VALUES = REPORT_VALUES
+ns.AUTO_VEND_REPORT_SORTING = REPORT_SORTING
+
+function ns:GetAutoVendReportMode()
 	local settings = ns.db and ns.db.profile
 	if not (settings and settings.autoVendMessagesEnabled) then
 		return "off"
@@ -25,11 +29,15 @@ local function GetReportMode()
 	return settings.autoVendSummaryEnabled and "summary" or "verbose"
 end
 
-local function SetReportMode(mode)
+function ns:SetAutoVendReportMode(mode)
 	ns.db.profile.autoVendMessagesEnabled = (mode ~= "off")
 	if mode ~= "off" then
 		ns.db.profile.autoVendSummaryEnabled = (mode == "summary")
 	end
+end
+
+local function GetReportMode()
+	return ns:GetAutoVendReportMode()
 end
 
 local EXAMPLE_SALE_VALUE = 18
@@ -51,13 +59,25 @@ function ns.BuildAutoVendOptions(args)
 			sorting = REPORT_SORTING,
 			get = GetReportMode,
 			set = function(_, value)
-				SetReportMode(value)
+				ns:SetAutoVendReportMode(value)
 				ns.RefreshSettings()
 			end,
 		},
 	})
 
-	args.exampleAutoVend = Kit.Example(16, function()
+	-- Stops each visit at the buyback tab's 12 sales (Features/Auto-Vend.lua).
+	args.toggleBuybackSafe = {
+		type = "toggle",
+		name = L["OPTIONS_AUTO_VEND_BUYBACK_SAFE"],
+		desc = L["OPTIONS_AUTO_VEND_BUYBACK_SAFE_DESCRIPTION"],
+		width = "full",
+		order = 16,
+		disabled = AutoVendOff,
+		get = Kit.Get("profile", "autoVendBuybackSafeEnabled"),
+		set = Kit.Set("profile", "autoVendBuybackSafeEnabled"),
+	}
+
+	args.exampleAutoVend = Kit.Example(17, function()
 		return AutoVendOff() or GetReportMode() == "off"
 	end, function()
 		local summary = ns.ExampleLine(

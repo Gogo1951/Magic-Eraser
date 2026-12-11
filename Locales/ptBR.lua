@@ -32,6 +32,7 @@ L["BAGS_FULL_NUDGE"] = "Suas bolsas estão quase cheias. Você tem %d espaços r
 L["BAGS_FULL_NUDGE_ONE"] = "Suas bolsas estão quase cheias. Você tem 1 espaço restante."
 L["BAGS_FULL_JUNK"] = "Suas bolsas estão cheias, mas você tem %d espaços ocupados por lixo."
 L["BAGS_FULL_JUNK_ONE"] = "Suas bolsas estão cheias, mas você tem 1 espaço ocupado por lixo."
+L["LOOT_ERASE_BUTTON"] = "Excluir %s"
 L["CURSOR_TOO_FAST"] = "Devagar! Você está clicando mais rápido do que o jogo consegue excluir itens."
 L["ERASE_CANDIDATE_CHANGED"] =
 	"Esse item mudou antes de poder ser excluído, então nada foi excluído. Confira o botão do minimapa e tente de novo."
@@ -88,7 +89,8 @@ L["MENU_MORE"] = "Mais %d"
 L["MENU_MORE_FEATURES"] = "Mais recursos"
 L["MENU_FEATURE_COUNT_ON"] = "%d ligados"
 L["MENU_FEATURE_COUNT_OFF"] = "%d desligados"
-L["MENU_UNPROTECT_HINT"] = "Clique para removê-lo da sua Lista de proteção."
+L["MENU_CLICK_RIGHT"] = "Clique direito"
+L["MENU_UNPROTECT_NOTE"] = "Clique em um item para removê-lo da sua Lista de proteção."
 
 --------------------------------------------------------------------------------
 -- Item Tooltips
@@ -97,6 +99,7 @@ L["MENU_UNPROTECT_HINT"] = "Clique para removê-lo da sua Lista de proteção."
 L["TOOLTIP_JUNK"] = "Lixo"
 L["TOOLTIP_PROTECTED"] = "Protegido"
 L["TOOLTIP_ERASED_NEXT"] = "Próximo a ser excluído"
+L["TOOLTIP_SOLD_NOT_ERASED"] = "Vendido, não excluído"
 L["TOOLTIP_PROTECTED_CHARACTER"] = "Lista deste personagem"
 L["TOOLTIP_PROTECTED_GLOBAL"] = "Lista de todos os personagens"
 
@@ -138,7 +141,7 @@ L["OPTIONS_ENABLE_WELCOME_DESCRIPTION"] =
 	"Mostra no chat uma mensagem de boas-vindas de uma linha, com a versão, sempre que você entra no jogo."
 L["OPTIONS_ENABLE_MINIMAP"] = "Ativar botão do minimapa"
 L["OPTIONS_ENABLE_MINIMAP_DESCRIPTION"] =
-	"Mostra o botão do Magic Eraser no seu minimapa. O ícone dele é o seu Item de menor valor, e passar o mouse sobre ele abre um menu com tudo o que o botão faz."
+	"Mostra o botão do Magic Eraser no seu minimapa. O ícone dele é o seu Item de menor valor. Clique com o botão direito para excluir esse item. Clique com o botão esquerdo, ou deixe o cursor parado sobre ele, para abrir um menu com todo o resto."
 
 -- Features
 L["OPTIONS_FEATURES_HEADER"] = "Recursos"
@@ -151,7 +154,7 @@ L["OPTIONS_KEY_SET_DESCRIPTION"] =
 L["OPTIONS_KEY_BINDING_ERASE_DESCRIPTION"] =
 	"Exclui o seu Item de menor valor, igual à linha Excluir no menu do minimapa. Não há prévia antes de apertar a tecla, então escolha uma tecla que você não vá apertar sem querer."
 L["OPTIONS_KEY_BINDING_PROTECT_DESCRIPTION"] =
-	"Protege o item sob o mouse neste personagem, onde quer que você o veja: bolsas, banco, comerciante ou janela de saque. Se ele estava na Lista de exclusão deste personagem, sai dela."
+	"Protege o item sob o mouse neste personagem, onde quer que você o veja. Funciona em bolsas, banco, comerciante e janela de saque. Se ele estava na Lista de exclusão deste personagem, sai dela."
 L["OPTIONS_KEY_BINDING_ERASE_LIST_DESCRIPTION"] =
 	"Adiciona o item sob o mouse à Lista de exclusão deste personagem, seja qual for o valor. Sua Lista de proteção continua tendo prioridade."
 
@@ -222,7 +225,7 @@ L["OPTIONS_KIND_GRAY_DESCRIPTION"] = "Qualquer item cinza que um comerciante com
 L["OPTIONS_KIND_MEAT_FISH"] = "Carne e peixe superados"
 L["OPTIONS_KIND_MEAT_FISH_DESCRIPTION"] =
 	"Carne e peixe usados em alguma receita de culinária, incluindo peixe cru comestível, quando você está dez níveis acima deles. Peixe comestível que nenhuma receita usa conta como Comida e bebida superadas."
-L["OPTIONS_KIND_UNCHECKED_DESCRIPTION"] = "Desmarcado, não é lixo: nunca é excluído, vendido nem retirado do banco."
+L["OPTIONS_KIND_UNCHECKED_DESCRIPTION"] = "Desmarcado, não é lixo. Nunca é excluído, vendido nem retirado do banco."
 L["OPTIONS_KINDS_NONE_CHECKED"] =
 	"Nenhum tipo está marcado, então só os itens da sua Lista de exclusão são excluídos ou vendidos."
 
@@ -236,7 +239,7 @@ L["OPTIONS_VALUE_CAP_LIMIT_DESCRIPTION"] =
 	"Pilhas que valem mais que isto, contando o valor de venda da pilha inteira, nunca são excluídas."
 
 -- Skip Typing DELETE
--- %s in the next three is the word the game's own delete prompt asks for, filled from DELETE_ITEM_CONFIRM_STRING.
+-- %s in the next four is the word the game's own delete prompt asks for, filled from DELETE_ITEM_CONFIRM_STRING.
 L["OPTIONS_MANUAL_DELETE_HEADER"] = "Sem digitar %s"
 -- The first %s is that word, the second the game's name for Rare quality.
 L["OPTIONS_MANUAL_DELETE_PROMPT_DESCRIPTION"] =
@@ -270,6 +273,9 @@ L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 L["OPTIONS_AUTO_VEND_SUMMARY"] = "Resumo no chat"
 L["OPTIONS_AUTO_VEND_LINE_ITEM"] = "Cada venda no chat"
 L["OPTIONS_AUTO_VEND_REPORT_OFF"] = "Sem relatório no chat"
+L["OPTIONS_AUTO_VEND_BUYBACK_SAFE"] = "Venda segura para recompra"
+L["OPTIONS_AUTO_VEND_BUYBACK_SAFE_DESCRIPTION"] =
+	"Encerra cada visita ao mercador ao chegar a 12 vendas, para que tudo o que a Venda automática vendeu ainda possa ser recomprado. O resto é vendido no próximo mercador."
 L["OPTIONS_AUTO_VEND_MESSAGE_MODE_DESCRIPTION"] =
 	"O que a Venda automática mostra no chat. Resumo no chat mostra um total por visita. Cada venda no chat mostra o total e depois cada venda. Sem relatório no chat não mostra nada."
 
@@ -343,8 +349,8 @@ L["OPTIONS_LIST_ADD_FROM_BAGS_DESCRIPTION"] =
 	"Escolha qualquer coisa que você carrega. As bolsas se fecham quando o painel de opções abre, então isto substitui arrastar um item para cá."
 L["OPTIONS_LIST_ADD_ID"] = "Adicionar por ID do item"
 L["OPTIONS_LIST_ADD_ID_DESCRIPTION"] =
-	"Digite um ID de item e pressione Enter. Você também pode dar Shift+clique em um link de item no chat para inseri-lo aqui."
-L["OPTIONS_LIST_ADD_ID_INVALID"] = "Digite um ID de item, ou dê Shift+clique em um link de item no chat."
+	"Digite um ID de item e pressione Enter. Você também pode usar Shift + clique esquerdo em um link de item no chat para inseri-lo aqui."
+L["OPTIONS_LIST_ADD_ID_INVALID"] = "Digite um ID de item, ou use Shift + clique esquerdo em um link de item no chat."
 L["OPTIONS_LIST_REMOVE"] = "Remover"
 L["OPTIONS_LIST_EMPTY"] = "Esta lista está vazia."
 L["OPTIONS_LIST_CLEAR"] = "Limpar lista"
@@ -366,7 +372,7 @@ L["OPTIONS_PROTECT_PROMOTE_DESCRIPTION"] =
 --------------------------------------------------------------------------------
 
 L["OPTIONS_ERASE_DESCRIPTION"] =
-	"Itens em uma Lista de exclusão são sempre lixo, seja qual for o valor: excluídos pelo botão do minimapa e vendidos em comerciantes. Sua Lista de proteção continua tendo prioridade, e uma linha anulada por ela mostra Protegido."
+	"Itens em uma Lista de exclusão são sempre lixo, seja qual for o valor. Eles são excluídos pelo botão do minimapa e vendidos em comerciantes. Sua Lista de proteção continua tendo prioridade, e uma linha anulada por ela mostra Protegido."
 L["OPTIONS_ERASE_PROMOTE_DESCRIPTION"] =
 	"Move este item para a lista de Todos os personagens, para que ele seja excluído em todos os personagens, inclusive naqueles em que nunca foi adicionado."
 L["OPTIONS_LIST_PROTECTED_TAG"] = "Protegido"

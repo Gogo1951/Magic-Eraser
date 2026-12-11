@@ -44,7 +44,6 @@ Magic-Eraser/
 │   └── Mainline/                             Forward-prep, no TOC, not packaged; ammo and meat-fish tables empty
 ├── Features/
 │   ├── Core.lua                              Version, ns.EVENT_NAMES, dispatcher, merchant-open order, AceDB init, other-client prune, mini-map move, login sequence, ns:ApplyProfile, combat-held repaint
-│   ├── Migrations.lua                        Tagged MIGRATION; storage-version stamp and the version 2 reshape
 │   ├── Utilities.lua                         Colors, displayed-item, stat and tooltip reads, formatting (chat and icon money), free slots, carried and bank containers, list storage, character keys and names
 │   ├── Tooltip-Kit.lua                       Shared tooltip kit, copied unchanged: hooks on the game's tooltips, blocks
 │   ├── Announcements.lua                     Branded player-only print: ns.BRAND_PREFIX, ns:PrintMessage; no cross-player chat
@@ -58,13 +57,16 @@ Magic-Eraser/
 │   ├── Bank-Retrieval.lua                    Moves bank junk into the bags within a slot budget; owns ns:IsBankOpen and ns:IsBankJunk
 │   ├── Auto-Vend.lua                         Merchant sell queue with confirmed-sale accounting
 │   ├── Auto-Repair.lua                       Repairs everything at a repairing merchant: own gold, full cost or nothing
+│   ├── Loot-Make-Room.lua                    The loot window's Erase button while the bags are full
 │   ├── Tint-Junk.lua                         Junk tint on bag and bank buttons, one adapter per bag window
 │   ├── Item-Tooltips.lua                     Junk or Protected block on carried items' tooltips, through Tooltip-Kit
 │   ├── Key-Bindings.lua                      Binding globals and handlers, hovered-item read, ns:OpenKeyBindings, Protect List chat keys
 │   ├── Menu-Kit.lua                          Shared menu kit v2, copied unchanged: plates, rows, entry kinds, cursor test
-│   ├── Minimap-Menu.lua                      What the mini-map menu shows, the button's one click, the More Features flyout, open and close
+│   ├── Minimap-Menu.lua                      What the mini-map menu shows, its flyouts, the button's clicks, on Menu-Kit's Kit.CreateMenu
 │   └── Minimap-Button.lua                    LDB launcher, icon, ns:RefreshDisplay, LibDBIcon registration and ns:ApplyMinimapButton
-├── Diagnostics/                              Diagnostic Tools framework, copied whole; Manifests.lua is this add-on's part
+├── Diagnostics/
+│   ├── Diagnostics-Kit.lua                   Shared Diagnostics kit, copied unchanged: panel, runner, Event Log, Taint Log, shared reports, Validate Data
+│   └── Manifests.lua                         This add-on's part: the three context reports and the API, name and data manifests
 ├── Includes/
 │   ├── Images/
 │   │   ├── Magic-Eraser.tga                  IconTexture
@@ -108,22 +110,22 @@ Magic-Eraser/
 - Load order, by file-scope reads:
   - Locales before `Data/Data.lua` (`GetLocale` and `ns.L` at load); `Data/Flavor.lua` before the data folders (`ns.IS_DISCOVERY`); `Data/Default-Settings.lua` after them.
   - `Features/` after all of `Data/`: `Junk-Rules.lua` reads `ns.DATABASE_DEFAULTS`, `Utilities.lua` reads `ns.PALETTE` and `ns.LAST_BAG_INDEX`.
-  - `Utilities.lua` before `Announcements.lua` (`ns.GetColor`) and `Junk-Rules.lua` (`ns.GetItemStats`). `Core.lua` loads before both and before `Migrations.lua`; safe only because it calls them at `PLAYER_LOGIN`, never at file scope.
+  - `Utilities.lua` before `Announcements.lua` (`ns.GetColor`) and `Junk-Rules.lua` (`ns.GetItemStats`). `Core.lua` loads before both; safe only because it calls them at `PLAYER_LOGIN`, never at file scope.
   - `Menu-Kit.lua` before `Minimap-Menu.lua` before `Minimap-Button.lua`: each takes the previous one's table or functions at file scope.
   - `Tooltip-Kit.lua` before `Item-Tooltips.lua`, which takes `ns.TooltipKit` and walks `ns.ERASE_KINDS` at file scope.
-- Inside `Options/`, `Options-Kit.lua` loads first (every other file takes `ns.OptionsKit` at file scope), then `Options-Utilities.lua`, then fragments before the panels that call their builders. `ns.FEATURES`' `apply` closures look up `ns.OnValueCapToggled` and `ns.OnTintJunkChanged` when called, so their files' order does not matter. `Diagnostics/Options-Diagnostics.lua` loads inside the Options block, just before `Options/Options.lua` registers it.
+- Inside `Options/`, `Options-Kit.lua` loads first (every other file takes `ns.OptionsKit` at file scope), then `Options-Utilities.lua`, then fragments before the panels that call their builders. `ns.FEATURES`' `apply` closures look up `ns.OnValueCapToggled` and `ns.OnTintJunkChanged` when called, so their files' order does not matter. `Diagnostics/Diagnostics-Kit.lua` then `Diagnostics/Manifests.lua` load after `Features/` and before `Options/`; the kit reads the manifests only when a report runs or its panel draws, and `Options/Options.lua` registers its panel (`ns.BuildDiagnosticsOptions`) last.
 - `ns.EXPANSION` is unread here; `Data/Flavor.lua` is the Style Guide's canonical copy, so it stays.
-- **Expiring code:** everything tagged `MIGRATION (remove after …)`: `Features/Migrations.lua`, its TOC line and its calls in `Features/Core.lua`, plus `MoveMinimapToProfiles` and its call in `Core.lua`. Dates are on the tags; see *Migration Chain*. Nothing else is deprecated or dead.
+- **Expiring code:** everything tagged `MIGRATION (remove after …)`: `MoveMinimapToProfiles` and its call in `Features/Core.lua`. Dates are on the tags; see *Migration Chain*. Nothing else is deprecated or dead.
 
 ## Architecture
 
 ### Event Loop
 
 - One frame in `Features/Core.lua`. `ns.EVENT_NAMES` is the full event surface; `EVENT_HANDLERS` maps each to an `ns:OnXxx` name, resolved on `ns` **at fire time**, so feature files loaded after Core define their own handlers.
-- No feature file creates an event frame. The dispatcher taps `ns:LogEvent` first, behind `ns.diagnostics.logging`, so the Event Log sees every event. The shared kits keep their own, outside the Event Log: Tooltip-Kit's `PLAYER_LOGIN` frame installs its hooks, and Menu-Kit creates a `GET_ITEM_INFO_RECEIVED` watcher when it requests a cold item.
-- Handler owners: Core (`ADDON_LOADED`, `PLAYER_LOGIN`, `BAG_UPDATE_DELAYED`, `PLAYERBANKSLOTS_CHANGED`, `PLAYER_REGEN_ENABLED`, `MERCHANT_SHOW`), Bag-Warnings (`PLAYER_ENTERING_WORLD`, `MAIL_CLOSED`), Junk-Rules (`PLAYER_LEVEL_UP`), Quest-Item-Alerts (`QUEST_TURNED_IN`), Manual-Delete (`DELETE_ITEM_CONFIRM`), Auto-Vend (`MERCHANT_CLOSED`), Bank-Retrieval (bank pair, which also sets the bank-open flag), Key-Bindings (`UPDATE_BINDINGS`).
+- No feature file creates an event frame. The dispatcher taps `ns:LogEvent` (Diagnostics-Kit) first, behind `ns.diagnostics.logging`, so the Event Log sees every event; the kit builds `ns.diagnostics` at load, so the dispatcher reads it unguarded. The shared kits keep their own, outside the Event Log: Tooltip-Kit's `PLAYER_LOGIN` frame installs its hooks, and Menu-Kit creates a `GET_ITEM_INFO_RECEIVED` watcher when it requests a cold item.
+- Handler owners: Core (`ADDON_LOADED`, `PLAYER_LOGIN`, `BAG_UPDATE_DELAYED`, `PLAYERBANKSLOTS_CHANGED`, `PLAYER_REGEN_ENABLED`, `MERCHANT_SHOW`), Bag-Warnings (`PLAYER_ENTERING_WORLD`, `MAIL_CLOSED`), Junk-Rules (`PLAYER_LEVEL_UP`), Quest-Item-Alerts (`QUEST_TURNED_IN`), Manual-Delete (`DELETE_ITEM_CONFIRM`), Auto-Vend (`MERCHANT_CLOSED`), Bank-Retrieval (bank pair, which also sets the bank-open flag), Key-Bindings (`UPDATE_BINDINGS`), Loot-Make-Room (`LOOT_OPENED`, `LOOT_CLOSED`, `PLAYER_REGEN_DISABLED`).
 - `MERCHANT_SHOW` → Core's `ns:OnMerchantShow`, which runs `ns:RepairAtMerchant` then `ns:VendAtMerchant`: repair first, then sell.
-- `ns:OnPlayerLogin` order matters: raw-table migrations (`ns:MigrateSavedVariables`, `MoveMinimapToProfiles` while `global.minimap` exists) → `AceDB:New` → `PruneOtherClientCharacters` → `char.classToken` (`false` when `UnitClass` answers nil) → `ns:RegisterOptionsPanels` → profile callbacks → `ns:RegisterMinimapButton` → welcome → `ns:SeedEraseList` → bag-space and quest-starter baselines → `ns:RefreshDisplay` → `C_Timer.After(0, ns.SetupTintHooks)`.
+- `ns:OnPlayerLogin` order matters: raw-table migration (`MoveMinimapToProfiles`, while `global.minimap` exists) → `AceDB:New` → `PruneOtherClientCharacters` → `char.classToken` (`false` when `UnitClass` answers nil) → `ns:RegisterOptionsPanels` → profile callbacks → `ns:RegisterMinimapButton` → welcome → `ns:SeedEraseList` → bag-space and quest-starter baselines → `ns:RefreshDisplay` → `C_Timer.After(0, ns.SetupTintHooks)`.
 - `ADDON_LOADED` fires for every add-on, before login too; `ns:OnAddonLoaded` only retries the tint hooks once `ns.db` exists. `UPDATE_BINDINGS` can also land before login, so everything `ns.RefreshSettings` reaches guards on `ns.db`.
 - `BAG_UPDATE_DELAYED` is debounced behind `updatePending` into one `ProcessBagUpdate`; `PLAYERBANKSLOTS_CHANGED` joins the same debounce so bank tints repaint.
 - `QUEST_TURNED_IN` work waits a moment so the server has flagged the quest before `C_QuestLog.IsQuestFlaggedCompleted` is read.
@@ -136,6 +138,7 @@ Magic-Eraser/
 - **Auto-Vend defers and resumes:** `ns:VendAtMerchant` and each `ProcessSellQueue` tick stop in combat, set `vendPending`, announce once through `PrintVendMessage`. `ns:ResumeDeferredVend` (every combat end) starts a new *pass* if Auto-Vend is on and `MerchantFrame` is shown.
 - **Bank Retrieval ends:** `StartPass` and each `ProcessMoveQueue` tick call `FinishPass` in combat or with the bank closed; nothing resumes.
 - **Allowed in combat:** the two list key bindings, the menu's Protect, Clear and toggle rows, and quest-turn-in alerts, starter check included; nothing they call is protected.
+- **Loot window's Erase button hides:** `ns:OnPlayerRegenDisabled` hides it as combat starts, `ItemToErase` answers nil in combat, and `ns:OnPlayerRegenEnabled` calls `ns:RefreshLootMakeRoom` so it comes back if the window is still open and the bags still full. Its click goes through `ns:RunEraser`, which refuses in combat anyway.
 - **No combat check:** `ns:RepairAtMerchant`, the item tooltips, and the full-bags line. The last two call `ns:FindItemToDelete`, so in combat, where every bag update drops the cache, the first read after one walks the bags.
 
 ### Main Pipeline: Scan → Evaluate → Rank → Erase
@@ -157,7 +160,7 @@ Magic-Eraser/
 - **Why apart:** a `NotifyChange` redraws an open list page and clears the item ID half-typed into its add box; loot landing mid-typing must not do that.
 - Every settings writer ends in `ns.RefreshSettings`: `Kit.FeatureSwitch`'s `set`, every other options `set`, `Kit.ItemList` after each add, remove, restore or clear, every menu row click (`AfterChange`), the out-of-panel list writers, `ns:OnUpdateBindings`, `ns:ApplyProfile`.
 - A writer that changes the verdict calls `ns:InvalidateCache()` and `ns:RefreshDisplay()` first (junk kinds, value cap and its toggle's `ns.OnValueCapToggled`, every list write), since `ns.UpdateMinimapIcon` reads the cache as it stands.
-- Other `NotifyChange` callers repaint only their own panel: `Kit.WarmItems` as cold item rows load, and the Diagnostics framework on its panel.
+- Other `NotifyChange` callers repaint only their own panel: `Kit.WarmItems` as cold item rows load, and Diagnostics-Kit on its panel.
 
 ### Caching
 
@@ -230,9 +233,10 @@ Magic-Eraser/
 - **Every timer carries `visitGeneration`** and drops out when stale; `ns:OnMerchantClosed` bumps it before scheduling its own flush. So reopening a merchant within `CLOSE_CONFIRM_SECONDS` drops the last visit's summary and unconfirmed sales (a Shift-skipped reopen doesn't bump, so that flush still prints).
 - **Confirmed sales:** `UseContainerItem` is optimistic (a dead vendor accepts silently). Attempts go to `pendingSales` (`"bag:slot:itemId"`); `ConfirmSales` counts one only when the slot no longer holds it. Runs at the top of every `ScanAndVend` and once more `CLOSE_CONFIRM_SECONDS` after close. `announcedSales` stops double counts.
 - **Multi-pass:** the server drops bulk sells, so it re-scans from live bags up to `MAX_VEND_PASSES`.
+- **Buyback-Safe Selling** (`autoVendBuybackSafeEnabled`, off by default): `ProcessSellQueue` counts distinct `"bag:slot:itemId"` keys per visit (`visitSaleKeys`, cleared in `BeginVisit`) and, at `BUYBACK_SAFE_SALES` (12, the buyback tab), ends the visit's selling before a new key; a retry of a key already sold still goes. The rest sells at the next merchant.
 - **Switch off mid-visit** (panel, or the menu's Toggle row): `ScanAndVend` and `ProcessSellQueue` re-read `autoVendEnabled` each tick and stop; attempted sales still confirm, and the close flush still prints, since it never re-reads the switch. **Switching on mid-visit sells nothing**: only `MERCHANT_SHOW` starts a pass.
 - **Merchant close also runs the bag-space re-check**, inside the flush, whether or not Auto-Vend is on (`ns:OnMerchantClosed` has no enabled guard).
-- **Chat:** all output through file-local `PrintVendMessage` (no-op unless `autoVendMessagesEnabled`). The dropdown maps No Chat / Summary / Every Sale onto `autoVendMessagesEnabled` + `autoVendSummaryEnabled`. Totals and sale lines accrue whatever the mode; at the close flush the summary prints first, then, under Every Sale, the held sale lines (`saleLines`), so the visit reads total on top.
+- **Chat:** all output through file-local `PrintVendMessage` (no-op unless `autoVendMessagesEnabled`). The dropdown and the mini-map menu's Auto-Vend flyout share `ns:GetAutoVendReportMode` / `ns:SetAutoVendReportMode` (`Options-Auto-Vend.lua`), which map No Chat / Summary / Every Sale onto `autoVendMessagesEnabled` + `autoVendSummaryEnabled`. Totals and sale lines accrue whatever the mode; at the close flush the summary prints first, then, under Every Sale, the held sale lines (`saleLines`), so the visit reads total on top.
 
 ### Auto-Repair
 
@@ -280,7 +284,8 @@ Magic-Eraser/
 - `Features/Item-Tooltips.lua`: one `Tip.OnItem(fn, { bagsOnly = true })` registration on Tooltip-Kit; `tooltipsEnabled` is read at each show (a kit hook can't be removed).
 - Protected first: `ns:IsIgnored` → `TOOLTIP_PROTECTED` with the list that protects it, this character's checked first, as `ns:IsIgnored` does.
 - Otherwise `ns:GetJunkReason(itemId)` → its label through `KIND_LABELS` (each `ns.ERASE_KINDS` reason to its checkbox label, `"manual"` to `TAB_ERASE_LIST`); no reason, no block. `TOOLTIP_ERASED_NEXT` on the right when `ns:FindItemToDelete`'s candidate has the same id.
-- **Per item id, not per stack:** the reason is whichever junk stack of that id the scan saw, so every carried stack of the id shows it (a crafted white beside a plain one of the same id, say). An over-cap stack is never a candidate, so it shows nothing.
+- **Per item id, not per stack:** the reason is whichever junk stack of that id the scan saw, so every carried stack of the id shows it (a crafted white beside a plain one of the same id, say). An over-cap stack is never a candidate, so it has no scan reason.
+- **Sold, Not Erased:** with no scan reason, Auto-Vend on and Maximum Value to Erase on, `SoldNotErasedLabel` reads Auto-Vend's uncapped rule (`ns:GetItemDeleteReason` without bag and slot, so white weapons and armor get nothing) and shows its kind with `TOOLTIP_SOLD_NOT_ERASED` on the right. Erase List entries are never capped, so they never land here.
 - Route (the kit's, picked at `PLAYER_LOGIN`, after other add-ons' hooks): the tooltip-data post-call where `GameTooltip` has no `OnTooltipSetItem` script (WoW Forever), bag-checked by the owner's `GetBagID`; else a `hooksecurefunc` on `GameTooltip:SetBagItem` (Classic Era, TBC). The kit's carried range is its own (`NUM_BAG_SLOTS + NUM_REAGENTBAG_SLOTS`), not `ns.CARRIED_BAGS`.
 - The Eraser Context prints the route through `ItemTooltipRoute` (`Manifests.lua`), which mirrors the kit's `UsesTooltipData`.
 
@@ -292,6 +297,14 @@ Magic-Eraser/
 - Warns only on a **drop** below `lastSeenFree` at or under the threshold. Baseline updated before the other guards; seeded at login (`ns:SeedBagSpaceBaseline`). `BAG_SETTLE_SECONDS` hold after each `PLAYER_ENTERING_WORLD`.
 - Held while merchant, mail or bank is open (`ns:IsBagWindowOpen`): `MerchantFrame` and `MailFrame` read live, the bank through `ns:IsBankOpen`. Each close re-checks once: mail and bank at once, the merchant inside Auto-Vend's close flush, skipped if a new visit began meanwhile.
 
+### Loot Window Erase Button
+
+- `Features/Loot-Make-Room.lua`, always on (no setting). While `LootFrame` is shown and `ns:CountFreeBagSlots()` is exactly 0, a button under the loot window names `ns:FindItemToDelete`'s candidate (`LOOT_ERASE_BUTTON`, brackets stripped, `" xN"` for a stack); a click runs `ns:RunEraser` (combat lockout, Erase Confirmation, the chat line) then re-checks.
+- `ItemToErase` is the one gate: `ns.db`, the window shown, out of combat, no free slot, a candidate. A nil free count (no container answered) hides it.
+- Refreshed from `ns:OnLootOpened`, every `ProcessBagUpdate` (combat branch included, where the gate hides it) and `ns:OnPlayerRegenEnabled`; hidden by `ns:OnLootClosed` and `ns:OnPlayerRegenDisabled`.
+- Built lazily on first need, parented to `UIParent` and anchored under `LootFrame`, with `LootFrame`'s strata. A loot add-on that replaces the window gets nothing.
+- The Eraser Context prints the same gates in the same order as a "would show" verdict (`Manifests.lua`).
+
 ### Quest Item Alerts
 
 - `Features/Quest-Item-Alerts.lua`. Prints only while `questAlertsEnabled` and the kind is checked; items are still marked while off, so re-enabling doesn't replay. Protected items never announce and stay unmarked.
@@ -301,22 +314,19 @@ Magic-Eraser/
 
 ### Mini-map Button and Menu
 
-- **Button** (`Features/Minimap-Button.lua`): `ns.dataBrokerObject` is an LDB `"launcher"` built at file scope. `OnEnter` → `ns.ShowMenu(self, "hover")`; `OnClick` → `ns.RunButtonClick(button, self)`. `OnLeave` is empty: the menu closes itself.
-- **One click:** `ns.RunButtonClick` (`Minimap-Menu.lua`) answers Left-Click only, through `ns.ToggleMenu`: opens and holds the menu (`state.held`), or closes it when this launcher already holds it. A hover-opened menu isn't held, so the click after a hover holds it rather than closing it. Every other click, Shift or not, does nothing; their jobs live on the rows, and no row names a click. **Why:** players' hands know Right-Click as Protect, so it never gets another job.
+- **Button** (`Features/Minimap-Button.lua`): `ns.dataBrokerObject` is an LDB `"launcher"` built at file scope. `OnEnter` → `ns.ShowMenu(self, nil, "hover")`, which only starts the kit's rest; `OnClick` → `ns.RunButtonClick(button, self)`. `OnLeave` is empty: the menu closes itself.
+- **Clicks:** `ns.RunButtonClick` (`Minimap-Menu.lua`) hands every click to the kit's `menu:HandleClick`. Left-Click toggles the menu at once. Right-Click runs the Erase row (`click = "RightButton"`, named `MENU_CLICK_RIGHT` gray on the row's right), so it takes the row's path: `ns:RunEraser`, with its combat lockout and confirmation. With clean bags there's no Erase row; the menu's `fallback` (`RightButton = RunEraser`) runs the eraser itself, which prints the clean-bags lines. The name `ns.RunButtonClick` stays because the Display Context (`ns:BuildDisplayContextReport`, `Manifests.lua`) checks it.
 - `ns:RegisterMinimapButton` registers with LibDBIcon under `ADDON_NAME` against `ns.db.profile.minimap` at login; `ns:ApplyMinimapButton` (`LibDBIcon:Refresh`) re-places and shows or hides it, from the Enable Mini-map Button switch and `ns:ApplyProfile`.
 - On Camelot and Mainline it sizes, anchors and masks the icon directly (mask added once, at registration), never via `SetButtonIcon` (its `ResetButtonIcon` calls `icon:UpdateCoord()`, which errors if another add-on replaced the icon).
 - `ns.UpdateMinimapIcon` sets only `ns.dataBrokerObject.icon` (the candidate's, else `ns.DEFAULT_ICON`), so LibDBIcon and every LDB display follow.
-- **Renderer** (`Features/Menu-Kit.lua`, `ns.MenuKit`): the shared kit v2 (Style Guide → MINIMAP MENU), copied unchanged; its header comment names other add-ons because it is the same file everywhere. This menu still drives it through v1's `Kit.CreatePanel` + `Panel:Render(entries)`, which v2 keeps; the entry kinds are documented at the top of the file. The kit inserts a spacer before every heading itself; the menu file adds none.
-- **Contents** (`Features/Minimap-Menu.lua`, `BuildMainEntries`): header and version; Lowest-Value Item (value through `ns:FormatCoins`) with Erase and Protect rows, or `BAGS_CLEAN_CONGRATS` with `BAGS_CLEAN_HINT` as a note under it; Auto-Vend block (status, description, Toggle); Clutter Report, only while there is clutter; this character's Protect List (sorted, `LIST_MAX` rows then `MENU_MORE`, Clear row), omitted while empty; More Features label with on and off counts; Options row. The Protect List sits last of the reports because it is the only one whose length varies.
+- **Menu** (`Features/Menu-Kit.lua`, `ns.MenuKit`): the shared kit v2, copied unchanged. `Kit.CreateMenu({ name, build = BuildMainEntries, flyouts = FLYOUTS, afterChange })` owns opening, placing and closing (the rest before a hover opens it, `CLOSE_DELAY`, the combat close, the safe triangle, Escape through `UISpecialFrames`) and publishes `ns.ShowMenu(anchor, flyoutKey, how)`, `ns.HideMenu`, `ns.RefreshMenu`, `ns.IsMenuShown`, `ns.IsMenuFrame` and `ns.OpenFlyout`. Every row click and button click ends in `afterChange` (`ns.RefreshSettings`). Strings go to the kit once through `Kit.SetText`.
+- **Contents** (`BuildMainEntries`): header and version; Lowest-Value Item (kit item row, value through `ns:FormatCoins`) with Erase and Protect rows, or `BAGS_CLEAN_CONGRATS` with `BAGS_CLEAN_HINT` as a note; Auto-Vend (`Kit.FeatureBlock`: status, description, Toggle); Clutter Report, only while there is clutter; this character's Protect List (`MENU_UNPROTECT_NOTE`, then `Kit.List` to `Kit.LIST_MAX` rows, Clear row), omitted while empty; `Kit.MoreFeatures`; `Kit.OptionsRow`. The Protect List sits last of the reports because it is the only one whose length varies.
 - `AddClutterReport` relies on `ns:FindItemToDelete` having run earlier in `BuildMainEntries`: the totals are that scan's side effect.
-- **Action rows** (`ActionRow(label, run, tooltip)`): blue, nothing on the right; the click runs the job, then `AfterChange` (`ns.RefreshSettings`). Erase `ns:RunEraser`; Protect adds the candidate via `ns:AddToIgnoreList` (add-only, one chat line from `ns.IGNORE_LIST_MESSAGE_KEYS`); Toggle flips `autoVendEnabled`; Clear Protect List `ns:ConfirmClearIgnoreList`; Options hides the menu and opens the panel.
-  - Before `ns.db` exists `ns.ShowMenu` draws nothing, so the button does nothing.
-- **Protect List rows:** a click removes the item (`ns:RemoveFromIgnoreList`, prints `PROTECT_LIST_REMOVED`). Their remove icon shows only on hover (`rightOnHover`): Menu-Kit v2 hides a marked row's right side off hover after each draw and on leave, in every panel, having measured it first, so the width never shifts. `ApplyHoverIcons` repeats the same on the main menu's pooled rows.
+- **No row tooltips** (Style Guide → MENUS → Rows): v2 draws none, and the Protect List's note says what a click does.
+- **Protect List rows:** kit item rows by `itemID` (icon, quality color, `LOADING_ITEM` until the data arrives, then a redraw), loaded names first A to Z. A click removes the item (`ns:RemoveFromIgnoreList`, prints `PROTECT_LIST_REMOVED`); the remove icon shows only on hover (`rightOnHover`).
 - **Clear Protect List** (the row) asks first through `MAGICERASER_CLEAR_PROTECT_LIST` (the panel's `OPTIONS_LIST_CLEAR_CONFIRM` text, `preferredIndex = 3`), and does nothing on an empty list.
-- **More Features flyout** (`FLYOUTS.features`): every `ns.FEATURES` entry without `block`, one toggle row each, its page heading as the label, caption and description as the tooltip; its `apply` writes the value where it has one, else the row writes it. A child of the menu, so it hides with it; entering any other row closes it (`menu.onEnterRow`).
-- **Open and close:** `ns.ShowMenu(anchor, how)` positions away from the screen edges (`PositionMenu`, which also picks the flyout side and tooltip anchor); a launcher already showing it keeps its place. An `OnUpdate` closes it `HOVER_CLOSE_DELAY` (or `CLICK_CLOSE_DELAY` after a click, which sticks for later hovers on that anchor until it closes) once the cursor is off the button, menu and flyout, or as soon as the anchor hides. Escape closes it through `UISpecialFrames` (frame name `ADDON_NAME .. "Menu"`).
-- `Kit.IsCursorOver` reads `GetCursorPosition` rather than `IsMouseOver`, so a controller's virtual cursor keeps the menu open; every row is a plain left click for the same reason.
-- `ns.RefreshMenu` redraws in place and is a no-op while hidden; `ns.IsMenuShown`, `ns.IsMenuFrame` and `ns.HideMenu` round out the API.
+- **Auto-Vend's flyout** (`FLYOUTS.autoVendReport`): only while Auto-Vend is on, the title opens the three chat report choices; a pick keeps the menu open.
+- **More Features** (`Kit.MoreFeatures`): "3 Off | 6 On" (Off gray, bar white, On green; one count when all match), its flyout one switch per `ns.FEATURES` entry without `block`, written through `apply` where there is one.
 
 ### Key Bindings
 
@@ -360,11 +370,12 @@ Magic-Eraser/
 
 ### Diagnostic Tools (`Diagnostics/Manifests.lua`)
 
-- The framework is shared and copied whole; only `Manifests.lua` is this add-on's. The framework's Display Context report (`Diagnostics/Settings-Reports.lua`) reads this add-on's mini-map wiring by name: `ns.dataBrokerObject` (and its `OnClick`), `LibDBIcon:GetMinimapButton(ADDON_NAME)` and that its `db` is `ns.db.profile.minimap`, the raw `_G[ns.SAVED_VARIABLES_NAME]` profile and `global.minimap`, `ns.ShowMenu`, `ns.RunButtonClick`, `ns.IsMenuShown`, `ns.FEATURES` (its "More Features rows" count includes Auto-Vend), and the menu frame name in `UISpecialFrames`.
+- `Diagnostics/Diagnostics-Kit.lua` is the shared kit, copied unchanged: panel, runner, Event Log, Taint Log and the shared reports, Validate Data included. Only `Manifests.lua` is this add-on's: `ns.DIAGNOSTIC_REPORTS_OWN` puts the Eraser Context, Merchant & Bank Context and Display Context on the Settings tab, plus the manifests below.
+- The Display Context (`ns:BuildDisplayContextReport`) reads this add-on's mini-map wiring by name: `ns.dataBrokerObject` (and its `OnClick`), `LibDBIcon:GetMinimapButton(ADDON_NAME)` and that its `db` is `ns.db.profile.minimap`, the raw `_G[ns.SAVED_VARIABLES_NAME]` profile and `global.minimap`, `ns.ShowMenu`, `ns.RunButtonClick`, `ns.IsMenuShown`, `ns.FEATURES` (its "More Features rows" count includes Auto-Vend), and the menu frame name in `UISpecialFrames`.
 - `ns.DIAGNOSTIC_API_CHECKS`: a row per API called or guarded, the menu's reads included. Modern/legacy pairs list **both halves**; a `[FAIL]` on one half shows which branch the client took. The item tooltips' two routes are listed the same way, Tooltip-Kit's reads included. No `BankFrame` row: nothing reads it.
-- `ns:BuildEraserContextReport` and `ns:BuildMerchantBankContextReport`: probes; bag counts come from file-local `TallyContainers`, which applies `ns:IsIgnored` then `ns:GetItemDeleteReason` and requests nothing. The Eraser Context also calls `ns:FindItemToDelete`, which on an invalid cache rebuilds it and may request item data and schedule a retry. Quest gates print the race, class and (for a bitless race) side bits. The Eraser Context names the item tooltips' route (`ItemTooltipRoute`); the Merchant & Bank Context has an Auto-Repair block ending in a "Would repair now" verdict that copies `ns:RepairAtMerchant`'s gates. `TINT_BAG_ADDONS` mirrors `TINT_ADAPTERS` by folder to flag loaded-but-unhooked bag add-ons; `BINDING_NAMES` mirrors `Bindings.xml`.
+- `ns:BuildEraserContextReport` and `ns:BuildMerchantBankContextReport`: probes; bag counts come from file-local `TallyContainers`, which applies `ns:IsIgnored` then `ns:GetItemDeleteReason` and requests nothing. The Eraser Context also calls `ns:FindItemToDelete`, which on an invalid cache rebuilds it and may request item data and schedule a retry. Quest gates print the race, class and (for a bitless race) side bits. The Eraser Context names the item tooltips' route (`ItemTooltipRoute`) and the loot window button's verdict; the Merchant & Bank Context has an Auto-Repair block ending in a "Would repair now" verdict that copies `ns:RepairAtMerchant`'s gates. `TINT_BAG_ADDONS` mirrors `TINT_ADAPTERS` by folder to flag loaded-but-unhooked bag add-ons; `BINDING_NAMES` mirrors `Bindings.xml`.
 - `ns.DIAGNOSTIC_NAME_LOOKUPS`: every GlobalStrings label shown or matched (`UiLabel` rows, `GOLD_AMOUNT` included), the built crafted and Skip Typing DELETE patterns, and `ns.EXAMPLE_JUNK_ITEM_ID`.
-- `ns.DIAGNOSTIC_DATA_SOURCES`: one Validate Data report per data file; `label` is the file's table-name part. Each entry holds a `sources` list (`table`, `kind` `"item"` or `"quest"`, `rowId` or `collect`, `dataColumns`); Quest-Items and Quest-Starting-Items carry an item source and a quest source. The `Game-IDs` entry names a single constant: the framework's validator reads a number as a one-row table keyed by its own name (`RowValue` gives the id).
+- `ns.DIAGNOSTIC_DATA_SOURCES`: one Validate Data report per data file; `label` is the file's table-name part. Each entry holds a `sources` list (`table`, `kind` `"item"` or `"quest"`, `rowId` or `collect`, `dataColumns`); Quest-Items and Quest-Starting-Items carry an item source and a quest source. The `Game-IDs` entry names a single constant: the kit's validator reads a number as a one-row table keyed by its own name (`RowValue` gives the id).
 - Probes read state through accessors the features expose for this (`ns:GetScanRetryState`, `ns:GetAutoVendState`, `ns:GetBankMoveBudget`, `ns:IsBankRetrieving`, `ns:IsBankOpen`, `ns:GetBagWarningState`, `ns:GetPlayerQuestBits`, `ns:GetCraftedLinePattern`, `ns:GetManualDeleteInstructionPattern`, `ns:CountAnnouncedQuestStarters`).
 
 ### Localization
@@ -387,11 +398,12 @@ Magic-Eraser/
 - **New junk kind:** a reason from `GetRuleDeleteReason` + `ns.DELETE_PRIORITY` + `ns.ERASE_KINDS` + `junkKinds` default + two locale keys.
 - **New data table or constant:** a file in all seven `Data/{Game}/` folders (empty where it has no rows, with the `ns.IS_DISCOVERY` guard in Vanilla and Discovery) + each TOC's folder lines + `ns.DIAGNOSTIC_DATA_SOURCES` + the Eraser Context `Databases:` line for a table.
 - **Changed data row:** the same id in every folder where it's true; Validate Data on each client.
-- **New menu action:** an `ActionRow(label, run)` in `BuildMainEntries` + its label key; never a button click.
+- **New menu action:** an `ActionRow(label, run, click)` in `BuildMainEntries` + its label key. A button click goes on the row (`click`, labeled through `Kit.SetText`'s `clicks`), with a `fallback` entry when the row can be absent; never straight on the button.
 - **Changing Auto-Repair's gates:** `ns:RepairAtMerchant` + the Merchant & Bank Context's "Would repair now" verdict (`Manifests.lua`), same order.
 - **New junk kind or Protect List scope, for the tooltips:** `KIND_LABELS` reads `ns.ERASE_KINDS` itself; a new list scope needs a `ProtectedBy` line and its `TOOLTIP_PROTECTED_*` key.
 - **Tooltip-Kit refresh that changes its route pick:** `ItemTooltipRoute` and the tooltip API rows in `Manifests.lua`.
-- **Renaming a mini-map symbol** (`ns.dataBrokerObject`, `ns.ShowMenu`, `ns.RunButtonClick`, `ns.IsMenuShown`, `ns.FEATURES`, the menu's frame name, the LibDBIcon name): `Diagnostics/Settings-Reports.lua`'s Display Context reads each.
+- **Renaming a mini-map symbol** (`ns.dataBrokerObject`, `ns.ShowMenu`, `ns.RunButtonClick`, `ns.IsMenuShown`, `ns.FEATURES`, the menu's frame name, the LibDBIcon name): the Display Context (`ns:BuildDisplayContextReport`, `Manifests.lua`) reads each.
+- **Changing the loot window button's gates:** `ItemToErase` (`Features/Loot-Make-Room.lua`) + the Eraser Context's loot verdict (`Manifests.lua`), same order; its frame name (`ADDON_NAME .. "LootMakeRoom"`) is read there too.
 - **New bag add-on for the tint:** `TINT_ADAPTERS` + `TINT_BAG_ADDONS` + `.luacheckrc` `read_globals` + `OPTIONS_ENABLE_TINT_DESCRIPTION`.
 - **New GlobalStrings label:** its read + a `UiLabel` row in `ns.DIAGNOSTIC_NAME_LOOKUPS` + `.luacheckrc` `read_globals`.
 - **New API call or guard:** an `ns.DIAGNOSTIC_API_CHECKS` row (both halves for a modern/legacy pair) + `.luacheckrc` `read_globals`.
@@ -403,7 +415,7 @@ Magic-Eraser/
 - **Model: Simple, by a `README-Notes.md` exception.** The rule would say Per-Character (each character keeps its own lists); instead `AceDB:New(..., true)` puts everyone on Default and the lists live in `char`.
   - `profile`: every setting, `minimap` (button position and its Enable switch) included.
   - `char`: that character's `ignoreList`, `eraseList`, `eraseListSeeded`, `classToken`.
-  - `global`: the All Characters lists and `storageVersion`.
+  - `global`: the All Characters lists. Older tables still carry a `storageVersion` stamp; nothing writes or reads it now.
   - **Reset Profile clears every setting, tint color and mini-map position included; never the lists, seed marker or saved class.** A new setting goes in `profile`; per-character state in `char`; reset-proof state in `global`.
 - All three profile callbacks → `ns:ApplyProfile` (invalidate, `ns:ApplyMinimapButton`, repaint, `ns.RefreshSettings`).
 - **Other-client characters:** `PruneOtherClientCharacters` (`Core.lua`) runs right after `AceDB:New`, per Style Guide → SAVED VARIABLES → Other-Client Characters. Not a migration.
@@ -412,12 +424,11 @@ Magic-Eraser/
 
 ### Migration Chain
 
-Both run on the raw table in `ns:OnPlayerLogin`, before `AceDB:New`, in this order:
+One step, on the raw table in `ns:OnPlayerLogin`, before `AceDB:New`:
 
-1. `ns:MigrateSavedVariables` (`Migrations.lua`): `MigrateToVersion2` if `global.storageVersion` is below 2: per-character profiles collapse onto Default, lists move to `char`, every `global` key `DATABASE_DEFAULTS.profile` names moves into Default, old `safetyEnabled` becomes `eraseConfirmEnabled`. Stamps `STORAGE_VERSION` (a table at any version below it is restamped); a fresh install is created stamped, without migrating. `storageVersion` is stored, not inferred, because an all-defaults one-off profile is stored empty.
-2. `MoveMinimapToProfiles` (`Core.lua`), only while `global.minimap` exists: copies it into Default and every profile `profiles` or `profileKeys` names (creating empty ones as needed; a profile with its own is left alone), then clears it from `global`. Keys on `global.minimap`, not `storageVersion`, and sits in `Core.lua` so it outlives `Migrations.lua`'s date. On a pre-version-2 table step 1 has already moved `global.minimap` into Default only (`minimap` is a profile default), so this step finds nothing.
+1. `MoveMinimapToProfiles` (`Core.lua`), only while `global.minimap` exists: copies it into Default and every profile `profiles` or `profileKeys` names (creating empty ones as needed; a profile with its own is left alone), then clears it from `global`.
 
-Each step's `MIGRATION (remove after …)` date is on its code and its call; `Migrations.lua`'s TOC line carries the file's latest date.
+Its `MIGRATION (remove after …)` date is on its code and its call.
 
 ## Pitfalls & Why
 
@@ -455,18 +466,19 @@ Each step's `MIGRATION (remove after …)` date is on its code and its call; `Mi
 - **Requesting a Baganator redraw on every repaint**: it rebuilds every button. Only after bag updates, tint on, out of combat.
 - **Writing fields onto bag-window buttons**: taints them. Use a weak-keyed table (`paintedButtons`, `baganatorButtons`).
 - **Editing `Features/Menu-Kit.lua` for a Magic Eraser need**: it is the shared kit, copied unchanged into every add-on with a menu. Work around it in `Minimap-Menu.lua`.
-- **Giving the mini-map button Right-Click, or any click but Left**: deliberate. Players' hands know Right-Click as Protect; every job lives on a menu row, and the button only opens, holds and closes the menu.
+- **Wiring a button click straight to a function**: it skips the row's path and the row stops naming it. Right-Click is the Erase row's `click`, with the menu's `fallback` for clean bags, so it gets the combat lockout and Erase Confirmation.
 - **Moving the Clutter Report above the Lowest-Value Item**: its totals come from that scan; drawn first it reads zeros.
 - **Testing menu hover with `IsMouseOver`**: a controller's virtual cursor doesn't report there, so the menu closes under it. Use `Kit.IsCursorOver`.
 - **Calling `ns:ClearIgnoreList` from a click**: skips the confirmation that guards a stray click under the item rows. Clicks go through `ns:ConfirmClearIgnoreList`.
 - **Reading or registering the button against `ns.db.global.minimap`**: the position lives in `ns.db.profile.minimap`, and a profile change must reach `ns:ApplyMinimapButton` or the button stays where the old profile had it.
-- **Moving `MoveMinimapToProfiles` into `Migrations.lua` or keying it on `storageVersion`**: it would be deleted with that file's earlier date, or skip tables already stamped current.
+- **Keying `MoveMinimapToProfiles` on `storageVersion`**: nothing stamps it any more. It keys on `global.minimap` being there.
 - **Opening the options panel by name**: nil on TBC Anniversary. Use `ns:OpenOptionsPanel`, which opens by captured category ID.
 - **Registering a list panel as a built table**: it shows login-time lists forever. Every panel stays a builder.
 - **Registering a top-level panel before General, or renaming the root**: later panels attach by `L["ADDON_TITLE"]` and land nowhere.
 - **A list edit outside its panel without `ns.RefreshSettings`**: an open panel and the menu won't redraw. Only the login seed skips it.
 - **Mutating the AceDBOptions table**: its `args` are shared with every Ace3 add-on's Profiles panel.
 - **A feature with its own event frame**: escapes the Event Log.
+- **Parenting the loot window's button to `LootFrame`**: a child of a Blizzard panel stays protected for good. It is parented to `UIParent` and only anchored to `LootFrame`; `LOOT_CLOSED` hides it.
 - **Calling `ns:PrintMessage` from the vend path**: ignores the chat-report setting. Use `PrintVendMessage`.
 - **Reading the tooltip's verdict as the hovered stack's**: `cachedJunkReasons` is keyed by item id, so one junk stack marks every stack of it. Per-stack checks (crafted, cap) aren't re-run for the hovered copy.
 - **Letting Auto-Repair spend guild funds or repair what it can afford**: `RepairAllItems(false)` and the full-cost gate are deliberate; it never leaves the player broke or half repaired.

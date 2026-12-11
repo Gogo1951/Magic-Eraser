@@ -26,6 +26,28 @@ local function ProtectedBy(itemId)
 	return L["TOOLTIP_PROTECTED_GLOBAL"]
 end
 
+--[[
+    Junk the eraser's scan skips because the stack is over Maximum Value to
+    Erase still sells at the next merchant: Auto-Vend's rule has no cap. Read
+    without bag and slot, so white weapons and armor (the crafted check) get no
+    line. Erase List entries are never capped, so they show above already.
+]]
+local function SoldNotErasedLabel(itemId)
+	local profile = ns.db.profile
+	if not (profile.autoVendEnabled and profile.valueCapEnabled) then
+		return nil
+	end
+	local name, _, rarity, _, _, _, _, _, _, _, sellPrice = C_Item.GetItemInfo(itemId)
+	if not name or not sellPrice or sellPrice <= 0 then
+		return nil
+	end
+	local reason = ns:GetItemDeleteReason(itemId, rarity, sellPrice)
+	if reason == "manual" then
+		return nil
+	end
+	return reason and KIND_LABELS[reason]
+end
+
 Tip.OnItem(function(block, itemId)
 	if not TooltipsOn() then
 		return
@@ -39,6 +61,10 @@ Tip.OnItem(function(block, itemId)
 	local reason = ns:GetJunkReason(itemId)
 	local label = reason and KIND_LABELS[reason]
 	if not label then
+		local soldLabel = SoldNotErasedLabel(itemId)
+		if soldLabel then
+			block:Header(L["TOOLTIP_JUNK"]):Row(L[soldLabel], L["TOOLTIP_SOLD_NOT_ERASED"])
+		end
 		return
 	end
 	local nextItem = ns:FindItemToDelete()

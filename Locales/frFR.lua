@@ -33,6 +33,7 @@ L["BAGS_FULL_NUDGE"] = "Vos sacs sont presque pleins. Il vous reste %d emplaceme
 L["BAGS_FULL_NUDGE_ONE"] = "Vos sacs sont presque pleins. Il vous reste 1 emplacement."
 L["BAGS_FULL_JUNK"] = "Vos sacs sont pleins, mais %d emplacements sont occupés par du rebut."
 L["BAGS_FULL_JUNK_ONE"] = "Vos sacs sont pleins, mais 1 emplacement est occupé par du rebut."
+L["LOOT_ERASE_BUTTON"] = "Supprimer %s"
 L["CURSOR_TOO_FAST"] = "Doucement ! Vous cliquez plus vite que le jeu ne peut supprimer les objets."
 L["ERASE_CANDIDATE_CHANGED"] =
 	"Cet objet a changé avant de pouvoir être supprimé, rien n'a donc été supprimé. Vérifiez le bouton de la minicarte et réessayez."
@@ -91,7 +92,8 @@ L["MENU_MORE"] = "%d autres"
 L["MENU_MORE_FEATURES"] = "Autres fonctionnalités"
 L["MENU_FEATURE_COUNT_ON"] = "%d activées"
 L["MENU_FEATURE_COUNT_OFF"] = "%d désactivées"
-L["MENU_UNPROTECT_HINT"] = "Cliquez pour le retirer de votre Liste de protection."
+L["MENU_CLICK_RIGHT"] = "Clic droit"
+L["MENU_UNPROTECT_NOTE"] = "Cliquez sur un objet pour le retirer de votre Liste de protection."
 
 --------------------------------------------------------------------------------
 -- Item Tooltips
@@ -100,6 +102,7 @@ L["MENU_UNPROTECT_HINT"] = "Cliquez pour le retirer de votre Liste de protection
 L["TOOLTIP_JUNK"] = "Rebut"
 L["TOOLTIP_PROTECTED"] = "Protégé"
 L["TOOLTIP_ERASED_NEXT"] = "Prochain à supprimer"
+L["TOOLTIP_SOLD_NOT_ERASED"] = "Vendu, non supprimé"
 L["TOOLTIP_PROTECTED_CHARACTER"] = "Liste de ce personnage"
 L["TOOLTIP_PROTECTED_GLOBAL"] = "Liste de tous les personnages"
 
@@ -141,7 +144,7 @@ L["OPTIONS_ENABLE_WELCOME_DESCRIPTION"] =
 	"Affiche dans la discussion un message de bienvenue d'une ligne, avec la version, à chaque connexion."
 L["OPTIONS_ENABLE_MINIMAP"] = "Activer le bouton de la minicarte"
 L["OPTIONS_ENABLE_MINIMAP_DESCRIPTION"] =
-	"Affiche le bouton Magic Eraser sur votre minicarte. Son icône montre votre Objet de plus faible valeur, et le survoler ouvre un menu avec tout ce que fait le bouton."
+	"Affiche le bouton Magic Eraser sur votre minicarte. Son icône montre votre Objet de plus faible valeur. Faites un clic droit dessus pour supprimer cet objet. Faites un clic gauche, ou laissez le curseur posé dessus, pour ouvrir un menu avec tout le reste."
 
 -- Features
 L["OPTIONS_FEATURES_HEADER"] = "Fonctionnalités"
@@ -153,7 +156,7 @@ L["OPTIONS_KEY_SET_DESCRIPTION"] = "Ouvre la liste des raccourcis clavier du jeu
 L["OPTIONS_KEY_BINDING_ERASE_DESCRIPTION"] =
 	"Supprime votre Objet de plus faible valeur, comme la ligne Supprimer du menu de la minicarte. Il n'y a aucun aperçu avant d'appuyer sur la touche, alors choisissez-en une que vous ne toucherez pas par accident."
 L["OPTIONS_KEY_BINDING_PROTECT_DESCRIPTION"] =
-	"Protège l'objet sous votre souris sur ce personnage, où que vous le voyiez : sacs, banque, marchand ou fenêtre de butin. S'il était sur la Liste de suppression de ce personnage, il en est retiré."
+	"Protège l'objet sous votre souris sur ce personnage, où que vous le voyiez. Sacs, banque, marchand et fenêtre de butin fonctionnent tous. S'il était sur la Liste de suppression de ce personnage, il en est retiré."
 L["OPTIONS_KEY_BINDING_ERASE_LIST_DESCRIPTION"] =
 	"Ajoute l'objet sous votre souris à la Liste de suppression de ce personnage, quelle que soit sa valeur. Votre Liste de protection l'emporte toujours."
 
@@ -227,7 +230,7 @@ L["OPTIONS_KIND_MEAT_FISH"] = "Viande et poisson dépassés"
 L["OPTIONS_KIND_MEAT_FISH_DESCRIPTION"] =
 	"Viande et poisson utilisés par une recette de cuisine, poisson cru comestible compris, une fois que vous les dépassez de dix niveaux. Le poisson comestible qu'aucune recette n'utilise compte comme Nourriture et boissons dépassées."
 L["OPTIONS_KIND_UNCHECKED_DESCRIPTION"] =
-	"Décoché, ce n'est pas du rebut : jamais supprimé, vendu ni retiré de la banque."
+	"Décoché, ce n'est pas du rebut. Ce n'est jamais supprimé, vendu ni retiré de la banque."
 L["OPTIONS_KINDS_NONE_CHECKED"] =
 	"Aucun type n'est coché, seule votre Liste de suppression est donc supprimée ou vendue."
 
@@ -242,7 +245,7 @@ L["OPTIONS_VALUE_CAP_LIMIT_DESCRIPTION"] =
 	"Les piles valant plus que ce montant, en comptant la valeur de vente de toute la pile, ne sont jamais supprimées."
 
 -- Skip Typing DELETE
--- %s in the next three is the word the game's own delete prompt asks for, filled from DELETE_ITEM_CONFIRM_STRING.
+-- %s in the next four is the word the game's own delete prompt asks for, filled from DELETE_ITEM_CONFIRM_STRING.
 L["OPTIONS_MANUAL_DELETE_HEADER"] = "Ne plus taper %s"
 -- The first %s is that word, the second the game's name for Rare quality.
 L["OPTIONS_MANUAL_DELETE_PROMPT_DESCRIPTION"] =
@@ -276,6 +279,9 @@ L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 L["OPTIONS_AUTO_VEND_SUMMARY"] = "Résumé dans la discussion"
 L["OPTIONS_AUTO_VEND_LINE_ITEM"] = "Chaque vente dans la discussion"
 L["OPTIONS_AUTO_VEND_REPORT_OFF"] = "Aucun rapport dans la discussion"
+L["OPTIONS_AUTO_VEND_BUYBACK_SAFE"] = "Vente sûre pour le rachat"
+L["OPTIONS_AUTO_VEND_BUYBACK_SAFE_DESCRIPTION"] =
+	"Arrête chaque visite chez un marchand à 12 ventes, pour que tout ce que la Vente auto a vendu puisse encore être racheté. Le reste se vend chez votre prochain marchand."
 L["OPTIONS_AUTO_VEND_MESSAGE_MODE_DESCRIPTION"] =
 	"Ce que la Vente auto affiche dans la discussion. Résumé dans la discussion affiche un total par visite. Chaque vente dans la discussion affiche le total, puis chaque vente. Aucun rapport dans la discussion n'affiche rien."
 
@@ -349,8 +355,9 @@ L["OPTIONS_LIST_ADD_FROM_BAGS_DESCRIPTION"] =
 	"Choisissez n'importe quel objet que vous transportez. Les sacs se ferment à l'ouverture du panneau d'options, cette option remplace donc le glisser-déposer d'un objet ici."
 L["OPTIONS_LIST_ADD_ID"] = "Ajouter par ID d'objet"
 L["OPTIONS_LIST_ADD_ID_DESCRIPTION"] =
-	"Saisissez un ID d'objet et appuyez sur Entrée. Vous pouvez aussi Maj+cliquer sur un lien d'objet dans la discussion pour l'insérer ici."
-L["OPTIONS_LIST_ADD_ID_INVALID"] = "Saisissez un ID d'objet, ou Maj+cliquez sur un lien d'objet dans la discussion."
+	"Saisissez un ID d'objet et appuyez sur Entrée. Vous pouvez aussi faire Maj + clic gauche sur un lien d'objet dans la discussion pour l'insérer ici."
+L["OPTIONS_LIST_ADD_ID_INVALID"] =
+	"Saisissez un ID d'objet, ou faites Maj + clic gauche sur un lien d'objet dans la discussion."
 L["OPTIONS_LIST_REMOVE"] = "Retirer"
 L["OPTIONS_LIST_EMPTY"] = "Cette liste est vide."
 L["OPTIONS_LIST_CLEAR"] = "Vider la liste"
@@ -372,7 +379,7 @@ L["OPTIONS_PROTECT_PROMOTE_DESCRIPTION"] =
 --------------------------------------------------------------------------------
 
 L["OPTIONS_ERASE_DESCRIPTION"] =
-	"Les objets d'une Liste de suppression sont toujours du rebut, quelle que soit leur valeur : supprimés par le bouton de la minicarte et vendus chez les marchands. Votre Liste de protection l'emporte toujours, et une ligne qu'elle annule affiche Protégé."
+	"Les objets d'une Liste de suppression sont toujours du rebut, quelle que soit leur valeur. Ils sont supprimés par le bouton de la minicarte et vendus chez les marchands. Votre Liste de protection l'emporte toujours, et une ligne qu'elle annule affiche Protégé."
 L["OPTIONS_ERASE_PROMOTE_DESCRIPTION"] =
 	"Déplace cet objet vers la liste Tous les personnages, pour qu'il soit supprimé sur tous vos personnages, y compris ceux pour lesquels il n'a jamais été ajouté."
 L["OPTIONS_LIST_PROTECTED_TAG"] = "Protégé"

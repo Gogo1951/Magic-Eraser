@@ -32,6 +32,7 @@ L["BAGS_FULL_NUDGE"] = "你的背包快满了。还剩 %d 个背包格子。"
 L["BAGS_FULL_NUDGE_ONE"] = "你的背包快满了。还剩 1 个背包格子。"
 L["BAGS_FULL_JUNK"] = "你的背包已满，但有 %d 个格子装着杂物。"
 L["BAGS_FULL_JUNK_ONE"] = "你的背包已满，但有 1 个格子装着杂物。"
+L["LOOT_ERASE_BUTTON"] = "删除%s"
 L["CURSOR_TOO_FAST"] = "慢一点！你的点击速度超过了游戏删除物品的速度。"
 L["ERASE_CANDIDATE_CHANGED"] =
 	"该物品在删除前发生了变化，因此没有删除任何物品。请查看小地图按钮后再试一次。"
@@ -88,7 +89,8 @@ L["MENU_MORE"] = "还有 %d 件"
 L["MENU_MORE_FEATURES"] = "更多功能"
 L["MENU_FEATURE_COUNT_ON"] = "%d 项开启"
 L["MENU_FEATURE_COUNT_OFF"] = "%d 项关闭"
-L["MENU_UNPROTECT_HINT"] = "点击将其从你的保护列表中移除。"
+L["MENU_CLICK_RIGHT"] = "右键"
+L["MENU_UNPROTECT_NOTE"] = "点击物品即可将其从你的保护列表中移除。"
 
 --------------------------------------------------------------------------------
 -- Item Tooltips
@@ -97,6 +99,7 @@ L["MENU_UNPROTECT_HINT"] = "点击将其从你的保护列表中移除。"
 L["TOOLTIP_JUNK"] = "杂物"
 L["TOOLTIP_PROTECTED"] = "受保护"
 L["TOOLTIP_ERASED_NEXT"] = "下一个删除"
+L["TOOLTIP_SOLD_NOT_ERASED"] = "出售，不删除"
 L["TOOLTIP_PROTECTED_CHARACTER"] = "本角色的列表"
 L["TOOLTIP_PROTECTED_GLOBAL"] = "所有角色的列表"
 
@@ -136,7 +139,7 @@ L["OPTIONS_ENABLE_WELCOME"] = "启用欢迎消息"
 L["OPTIONS_ENABLE_WELCOME_DESCRIPTION"] = "每次登录时在聊天框中显示一行包含版本号的欢迎消息。"
 L["OPTIONS_ENABLE_MINIMAP"] = "启用小地图按钮"
 L["OPTIONS_ENABLE_MINIMAP_DESCRIPTION"] =
-	"在小地图上显示 Magic Eraser 按钮。它的图标就是你的最低价值物品，鼠标悬停时会打开一个菜单，包含按钮的全部功能。"
+	"在小地图上显示 Magic Eraser 按钮。它的图标就是你的最低价值物品。右键点击它即可删除该物品。左键点击它，或将鼠标在其上停留片刻，即可打开包含其他全部功能的菜单。"
 
 -- Features
 L["OPTIONS_FEATURES_HEADER"] = "功能"
@@ -148,7 +151,7 @@ L["OPTIONS_KEY_SET_DESCRIPTION"] = "打开游戏的按键设置列表，Magic Er
 L["OPTIONS_KEY_BINDING_ERASE_DESCRIPTION"] =
 	'删除你的最低价值物品，与小地图菜单中的"删除"一行相同。按键前没有预览，所以请把它绑定在不容易误按的位置。'
 L["OPTIONS_KEY_BINDING_PROTECT_DESCRIPTION"] =
-	"在此角色上保护鼠标指向的物品，无论它出现在哪里：背包、银行、商人或拾取窗口。如果它在此角色的删除列表中，会被移出。"
+	"在此角色上保护鼠标指向的物品，无论它出现在哪里。背包、银行、商人和拾取窗口中都有效。如果它在此角色的删除列表中，会被移出。"
 L["OPTIONS_KEY_BINDING_ERASE_LIST_DESCRIPTION"] =
 	"将鼠标指向的物品加入此角色的删除列表，无论它价值多少。你的保护列表仍然优先。"
 
@@ -220,7 +223,7 @@ L["OPTIONS_KIND_MEAT_FISH"] = "已用不上的肉类与鱼类"
 L["OPTIONS_KIND_MEAT_FISH_DESCRIPTION"] =
 	"烹饪配方会用到的肉类和鱼类（包括可直接食用的生鱼），在你超过其等级十级后删除。没有配方用到的可食用鱼类归入已用不上的食物与饮料。"
 L["OPTIONS_KIND_UNCHECKED_DESCRIPTION"] =
-	"不勾选时，它就不算杂物：永远不会被删除、出售或从银行取出。"
+	"不勾选时，它就不算杂物。它永远不会被删除、出售或从银行取出。"
 L["OPTIONS_KINDS_NONE_CHECKED"] =
 	"没有勾选任何种类，因此只有删除列表中的物品会被删除或出售。"
 
@@ -234,7 +237,7 @@ L["OPTIONS_VALUE_CAP_LIMIT_DESCRIPTION"] =
 	"按整组物品的出售价值计算，价值超过此数额的物品组永远不会被删除。"
 
 -- Skip Typing DELETE
--- %s in the next three is the word the game's own delete prompt asks for, filled from DELETE_ITEM_CONFIRM_STRING.
+-- %s in the next four is the word the game's own delete prompt asks for, filled from DELETE_ITEM_CONFIRM_STRING.
 L["OPTIONS_MANUAL_DELETE_HEADER"] = "免输入 %s"
 -- The first %s is that word, the second the game's name for Rare quality.
 L["OPTIONS_MANUAL_DELETE_PROMPT_DESCRIPTION"] =
@@ -243,7 +246,7 @@ L["OPTIONS_ENABLE_MANUAL_DELETE_AUTOFILL"] = "启用免输入 %s"
 L["OPTIONS_ENABLE_MANUAL_DELETE_AUTOFILL_DESCRIPTION"] =
 	"开启或关闭免输入 %s。游戏仍会询问是或否，只是不用再输入文字。"
 L["OPTIONS_MANUAL_DELETE_SCOPE_DESCRIPTION"] =
-	"无出售价值的物品：只简化商人不收购的物品。所有物品：简化每一个需要输入文字的提示。"
+	"选择无出售价值的物品时，只简化商人不收购的物品。选择所有物品时，简化每一个需要输入文字的提示。"
 L["OPTIONS_MANUAL_DELETE_ALL"] = "所有物品"
 L["OPTIONS_MANUAL_DELETE_NO_VALUE"] = "无出售价值的物品"
 
@@ -268,8 +271,11 @@ L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 L["OPTIONS_AUTO_VEND_SUMMARY"] = "聊天框显示汇总"
 L["OPTIONS_AUTO_VEND_LINE_ITEM"] = "聊天框显示每笔出售"
 L["OPTIONS_AUTO_VEND_REPORT_OFF"] = "不在聊天框显示"
+L["OPTIONS_AUTO_VEND_BUYBACK_SAFE"] = "可回购出售"
+L["OPTIONS_AUTO_VEND_BUYBACK_SAFE_DESCRIPTION"] =
+	"每次拜访商人最多出售 12 次，让自动售卖卖掉的物品都还能回购。其余的在下一个商人处出售。"
 L["OPTIONS_AUTO_VEND_MESSAGE_MODE_DESCRIPTION"] =
-	"自动售卖在聊天框中显示的内容。聊天框显示汇总：每次光顾商人显示一条总计。聊天框显示每笔出售：先显示总计，再逐条显示每笔出售。不在聊天框显示：什么都不显示。"
+	"自动售卖在聊天框中显示的内容。聊天框显示汇总会在每次光顾商人时显示一条总计。聊天框显示每笔出售会先显示总计，再逐条显示每笔出售。不在聊天框显示则什么都不显示。"
 
 -- Bank Retrieval
 L["OPTIONS_BANK_HEADER"] = "银行取回"
@@ -338,8 +344,8 @@ L["OPTIONS_LIST_ADD_FROM_BAGS_DESCRIPTION"] =
 	"从你携带的物品中任选一件。打开选项界面时背包会关闭，所以这里代替了把物品拖到此处的操作。"
 L["OPTIONS_LIST_ADD_ID"] = "按物品 ID 添加"
 L["OPTIONS_LIST_ADD_ID_DESCRIPTION"] =
-	"输入物品 ID 后按回车。你也可以在聊天框中 Shift+点击物品链接，将其填入此处。"
-L["OPTIONS_LIST_ADD_ID_INVALID"] = "请输入物品 ID，或在聊天框中 Shift+点击物品链接。"
+	"输入物品 ID 后按回车。你也可以在聊天框中 Shift + 左键点击物品链接，将其填入此处。"
+L["OPTIONS_LIST_ADD_ID_INVALID"] = "请输入物品 ID，或在聊天框中 Shift + 左键点击物品链接。"
 L["OPTIONS_LIST_REMOVE"] = "移除"
 L["OPTIONS_LIST_EMPTY"] = "此列表为空。"
 L["OPTIONS_LIST_CLEAR"] = "清空列表"
@@ -361,7 +367,7 @@ L["OPTIONS_PROTECT_PROMOTE_DESCRIPTION"] =
 --------------------------------------------------------------------------------
 
 L["OPTIONS_ERASE_DESCRIPTION"] =
-	"删除列表中的物品无论价值多少都始终被视为杂物：由小地图按钮删除，并在商人处出售。你的保护列表仍然优先，被它否决的条目会显示受保护。"
+	"删除列表中的物品无论价值多少都始终被视为杂物。它们会由小地图按钮删除，并在商人处出售。你的保护列表仍然优先，被它否决的条目会显示受保护。"
 L["OPTIONS_ERASE_PROMOTE_DESCRIPTION"] =
 	"将此物品移到所有角色列表，使其在每个角色上都被删除，包括从未添加过它的角色。"
 L["OPTIONS_LIST_PROTECTED_TAG"] = "受保护"

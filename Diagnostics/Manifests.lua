@@ -1,4 +1,4 @@
-local _, ns = ...
+local ADDON_NAME, ns = ...
 
 -- luacheck: read globals TooltipDataProcessor
 
@@ -19,12 +19,13 @@ local TooltipLines = ns.DiagnosticTooltipLines
     halves: the default bags' redraw that Tint Junk hooks (the global
     ContainerFrame_Update, or each frame's UpdateItems and EnumerateValidItems),
     the default bank's (BankFrameItemButton_Update, or the bank panel buttons'
-    Refresh), and the list bindings' hovered-item read (TooltipUtil.GetDisplayedItem or
+    Refresh), the list bindings' hovered-item read (TooltipUtil.GetDisplayedItem or
     GameTooltip:GetItem, picked by ns.GetDisplayedItem in Features/Utilities.lua),
-    and the tooltip-text read (C_TooltipInfo.GetItemByID and GetSpellByID, or
-    the hidden scan tooltip, picked by ns.GetTooltipLines, which needs both
-    getters). The scan tooltip is probed
-    through the GameTooltip methods it inherits, so the check creates nothing.
+    and the crafted check's slot read (C_TooltipInfo.GetBagItem, or the hidden
+    scan tooltip's SetBagItem, picked by ns.GetSlotTooltipLines there). The scan
+    tooltip is probed through the GameTooltip methods it inherits, so the check
+    creates nothing. Validate Data's own reads are the kit's rows, listed after
+    these.
     A FAIL on one half is the report working rather than a defect: the pair is
     what tells a bug report which branch that client actually took. Reading the
     bags pair as PASS legacy plus FAIL modern is how you know ContainerFrame_Update
@@ -203,22 +204,14 @@ ns.DIAGNOSTIC_API_CHECKS = {
 		end,
 	},
 	--[[
-	    Validate Data's extra reads; one a client lacks leaves its columns blank.
-	    GetItemSpell and the stat read are the white-gear rule's reads as well,
-	    and the stat read goes through ns.GetItemStats, so a client needs either
-	    C_Item.GetItemStats or the legacy GetItemStats row below, or it never
-	    erases white gear.
+	    The white-gear rule's reads. The stat read goes through ns.GetItemStats,
+	    so a client needs either C_Item.GetItemStats or the legacy GetItemStats
+	    row below, or it never erases white gear.
 	]]
 	{
 		"C_Item.GetItemSpell",
 		function()
 			return type(C_Item) == "table" and type(C_Item.GetItemSpell) == "function"
-		end,
-	},
-	{
-		"C_Item.GetDetailedItemLevelInfo",
-		function()
-			return type(C_Item) == "table" and type(C_Item.GetDetailedItemLevelInfo) == "function"
 		end,
 	},
 	{
@@ -231,57 +224,6 @@ ns.DIAGNOSTIC_API_CHECKS = {
 		"GetItemStats (legacy)",
 		function()
 			return type(GetItemStats) == "function"
-		end,
-	},
-	{
-		"C_Item.GetItemClassInfo",
-		function()
-			return type(C_Item) == "table" and type(C_Item.GetItemClassInfo) == "function"
-		end,
-	},
-	{
-		"C_Item.GetItemSubClassInfo",
-		function()
-			return type(C_Item) == "table" and type(C_Item.GetItemSubClassInfo) == "function"
-		end,
-	},
-	{
-		"C_Spell.GetSpellDescription",
-		function()
-			return type(C_Spell) == "table" and type(C_Spell.GetSpellDescription) == "function"
-		end,
-	},
-	{
-		"C_Spell.RequestLoadSpellData",
-		function()
-			return type(C_Spell) == "table" and type(C_Spell.RequestLoadSpellData) == "function"
-		end,
-	},
-	{
-		"C_Spell.IsSpellDataCached",
-		function()
-			return type(C_Spell) == "table" and type(C_Spell.IsSpellDataCached) == "function"
-		end,
-	},
-	{
-		"C_TooltipInfo.GetItemByID",
-		function()
-			return type(C_TooltipInfo) == "table" and type(C_TooltipInfo.GetItemByID) == "function"
-		end,
-	},
-	{
-		"C_TooltipInfo.GetSpellByID",
-		function()
-			return type(C_TooltipInfo) == "table" and type(C_TooltipInfo.GetSpellByID) == "function"
-		end,
-	},
-	{
-		"Hidden scan tooltip (legacy)",
-		function()
-			return type(CreateFrame) == "function"
-				and type(GameTooltip) == "table"
-				and type(GameTooltip.SetHyperlink) == "function"
-				and type(GameTooltip.NumLines) == "function"
 		end,
 	},
 	--[[
@@ -321,24 +263,6 @@ ns.DIAGNOSTIC_API_CHECKS = {
 		"ITEM_CREATED_BY",
 		function()
 			return type(ITEM_CREATED_BY) == "string" and ITEM_CREATED_BY:find("%s", 1, true) ~= nil
-		end,
-	},
-	{
-		"C_QuestLog.GetTitleForQuestID",
-		function()
-			return type(C_QuestLog) == "table" and type(C_QuestLog.GetTitleForQuestID) == "function"
-		end,
-	},
-	{
-		"C_QuestLog.GetQuestInfo",
-		function()
-			return type(C_QuestLog) == "table" and type(C_QuestLog.GetQuestInfo) == "function"
-		end,
-	},
-	{
-		"C_QuestLog.RequestLoadQuestByID",
-		function()
-			return type(C_QuestLog) == "table" and type(C_QuestLog.RequestLoadQuestByID) == "function"
 		end,
 	},
 	{
@@ -616,6 +540,13 @@ ns.DIAGNOSTIC_API_CHECKS = {
 			return type(MailFrame) == "table" and type(MailFrame.IsShown) == "function"
 		end,
 	},
+	-- The loot window's Erase button anchors under LootFrame and shows only while it is.
+	{
+		"LootFrame",
+		function()
+			return type(LootFrame) == "table" and type(LootFrame.IsShown) == "function"
+		end,
+	},
 	{
 		"C_Timer.After",
 		function()
@@ -653,7 +584,7 @@ ns.DIAGNOSTIC_API_CHECKS = {
 ]]
 
 -- The add-on's own example reports, appended to the shared Event Log intro.
-ns.DiagnosticsStrings.EVENT_LOG_EXAMPLES = "Best for 'nothing gets erased' or 'Auto-Vend didn't sell' reports."
+ns.DIAGNOSTIC_EVENT_EXAMPLES = "Best for 'nothing gets erased' or 'Auto-Vend didn't sell' reports."
 
 local function OnOff(value)
 	return value and "on" or "off"
@@ -992,6 +923,28 @@ function ns:BuildEraserContextReport()
 	local reagents = ns.CLASS_REAGENTS and ns.CLASS_REAGENTS[class]
 	lines[#lines + 1] = string.format("Class reagents (%s): %d", tostring(class), CountKeys(reagents))
 
+	-- The same gates, in the same order, as the loot window's Erase button (Features/Loot-Make-Room.lua).
+	local lootOpen = type(LootFrame) == "table" and LootFrame:IsShown() and true or false
+	local lootButton = _G[ADDON_NAME .. "LootMakeRoom"]
+	local lootVerdict = "yes"
+	if not ns.db then
+		lootVerdict = "no (database not loaded)"
+	elseif not lootOpen then
+		lootVerdict = "no (loot window closed, or a loot add-on replaces it)"
+	elseif InCombatLockdown() then
+		lootVerdict = "no (in combat)"
+	elseif ns:CountFreeBagSlots() ~= 0 then
+		lootVerdict = "no (a bag slot is free)"
+	elseif not ns:FindItemToDelete() then
+		lootVerdict = "no (nothing to erase)"
+	end
+	lines[#lines + 1] = string.format(
+		"Loot window Erase button: loot window open %s, button shown %s, would show now %s",
+		lootOpen and "yes" or "no",
+		(lootButton and lootButton:IsShown()) and "yes" or "no",
+		lootVerdict
+	)
+
 	lines[#lines + 1] = ""
 	local item = ns:FindItemToDelete()
 	if item then
@@ -1068,6 +1021,14 @@ function ns:BuildMerchantBankContextReport()
 	lines[#lines + 1] = "  Selling: " .. YesNo(selling)
 	lines[#lines + 1] = "  Waiting for combat to end: " .. YesNo(vendPending)
 	lines[#lines + 1] = string.format("  Passes used: %d of %d", vendPasses, maxVendPasses)
+	-- With the switch on, a visit stops once this many distinct sales would push the first off the buyback tab.
+	local visitSales, buybackCap = ns:GetBuybackSafeState()
+	lines[#lines + 1] = string.format(
+		"  Buyback-Safe Selling: %s, sold this visit %d of %d",
+		YesNo(profile.autoVendBuybackSafeEnabled),
+		visitSales,
+		buybackCap
+	)
 	local bags = TallyContainers(ns.CARRIED_BAGS)
 	lines[#lines + 1] = string.format(
 		"  Would sell now: %d stacks for %d copper; %d flagged stacks have no vendor price, %d still loading",
@@ -1218,6 +1179,156 @@ function ns:BuildMerchantBankContextReport()
 end
 
 --------------------------------------------------------------------------------
+-- Display Context
+--------------------------------------------------------------------------------
+
+--[[
+    Answers "the mini-map button is gone / off-screen" and "hovering the button
+    shows nothing" reports: screen size, UI scale, the button's saved placement,
+    and whether its menu loaded and is wired to the button. Read-only.
+]]
+
+-- True when Escape's list of frames to close holds the menu (Features/Minimap-Menu.lua).
+local function MenuClosesOnEscape()
+	local menuName = ADDON_NAME .. "Menu"
+	for _, name in ipairs(type(UISpecialFrames) == "table" and UISpecialFrames or {}) do
+		if name == menuName then
+			return true
+		end
+	end
+	return false
+end
+
+function ns:BuildDisplayContextReport()
+	local lines = { GetClientHeader(), "" }
+
+	local width, height = GetPhysicalScreenSize()
+	lines[#lines + 1] = string.format("Physical screen size: %s x %s", tostring(width), tostring(height))
+	lines[#lines + 1] = string.format("UIParent scale: %s", tostring(UIParent and UIParent:GetScale()))
+	lines[#lines + 1] = string.format("uiScale CVar: %s", tostring(GetCVar("uiScale")))
+
+	lines[#lines + 1] = ""
+	local LibDBIcon = LibStub("LibDBIcon-1.0")
+	local button = LibDBIcon:GetMinimapButton(ADDON_NAME)
+	-- Without the data object, login never registers a button and every repaint returns early.
+	lines[#lines + 1] = string.format("Data broker object: %s", ns.dataBrokerObject and "present" or "MISSING")
+	lines[#lines + 1] = string.format("Minimap button created: %s", button and "yes" or "no")
+	if button then
+		lines[#lines + 1] = string.format(
+			"Minimap button shown: %s, visible: %s",
+			tostring(button:IsShown() and true or false),
+			tostring(button:IsVisible() and true or false)
+		)
+	end
+
+	local minimap = ns.db and ns.db.profile.minimap
+	if type(minimap) == "table" then
+		lines[#lines + 1] = string.format("Minimap button hidden: %s", tostring(minimap.hide or false))
+		lines[#lines + 1] = string.format("Minimap saved angle: %s", tostring(minimap.minimapPos))
+	else
+		lines[#lines + 1] = "Minimap saved position: (none yet)"
+	end
+
+	--[[
+	    The menu opens from the data object's OnEnter through ns.ShowMenu, which
+	    returns early until the database is open; a TOC missing the menu's files
+	    leaves ns.ShowMenu nil and the hover does nothing.
+	]]
+	local broker = ns.dataBrokerObject
+	lines[#lines + 1] = ""
+	lines[#lines + 1] = string.format(
+		"Menu loaded: %s, database open: %s",
+		type(ns.ShowMenu) == "function" and "yes" or "MISSING",
+		ns.db and "yes" or "no"
+	)
+	lines[#lines + 1] = string.format(
+		"Button hover opens menu: %s, click runs menu clicks: %s",
+		tostring(type(broker) == "table" and type(broker.OnEnter) == "function"),
+		tostring(
+			type(broker) == "table" and type(broker.OnClick) == "function" and type(ns.RunButtonClick) == "function"
+		)
+	)
+	lines[#lines + 1] = string.format(
+		"Menu open now: %s, closes on Escape: %s",
+		tostring(type(ns.IsMenuShown) == "function" and ns.IsMenuShown() or false),
+		tostring(MenuClosesOnEscape())
+	)
+	lines[#lines + 1] = string.format("More Features rows: %d", #(ns.FEATURES or {}))
+
+	--[[
+	    Where a dragged position lives, link by link: LibDBIcon's drag handler
+	    computes the angle with math.atan2 every frame and writes it into the
+	    button's db, which has to be the very table AceDB saves, and the raw
+	    SavedVariables value is what the client writes at logout.
+	]]
+	lines[#lines + 1] = ""
+	lines[#lines + 1] = string.format("math.atan2 present: %s", tostring(type(math.atan2) == "function"))
+	lines[#lines + 1] = string.format("LibDBIcon-1.0 minor: %s", tostring(LibStub.minors["LibDBIcon-1.0"]))
+	if button then
+		lines[#lines + 1] = string.format("Button db present: %s", tostring(button.db ~= nil))
+		lines[#lines + 1] = string.format(
+			"Button db is ns.db.profile.minimap: %s",
+			tostring(button.db ~= nil and minimap ~= nil and button.db == minimap)
+		)
+		lines[#lines + 1] = string.format("Button db.minimapPos: %s", tostring(button.db and button.db.minimapPos))
+	end
+	local saved = _G[ns.SAVED_VARIABLES_NAME]
+	local profileName = ns.db and ns.db:GetCurrentProfile() or "Default"
+	local savedProfiles = type(saved) == "table" and saved.profiles
+	local savedProfile = type(savedProfiles) == "table" and savedProfiles[profileName]
+	local savedMinimap = type(savedProfile) == "table" and savedProfile.minimap
+	lines[#lines + 1] = string.format(
+		"%s.profiles[%q].minimap.minimapPos: %s",
+		ns.SAVED_VARIABLES_NAME,
+		profileName,
+		tostring(type(savedMinimap) == "table" and savedMinimap.minimapPos or nil)
+	)
+	-- Login moves a pre-profile global.minimap into the profiles (Features/Core.lua), so "yes" means it never ran.
+	local savedGlobal = type(saved) == "table" and saved.global
+	lines[#lines + 1] = string.format(
+		"%s.global.minimap still present: %s",
+		ns.SAVED_VARIABLES_NAME,
+		tostring(type(savedGlobal) == "table" and savedGlobal.minimap ~= nil)
+	)
+
+	return table.concat(lines, "\n")
+end
+
+--------------------------------------------------------------------------------
+-- Settings Reports
+--------------------------------------------------------------------------------
+
+-- The Settings tab's own reports, ahead of the kit's Saved Variables and Other Add-ons.
+ns.DIAGNOSTIC_REPORTS_OWN = {
+	settings = {
+		{
+			id = "eraser",
+			title = "Eraser Context",
+			description = "Shows your character and profile, every switch that can stop an erase, how item tooltips hook in, your key bindings, what your bags hold, list sizes and the item the eraser would take next.",
+			build = function()
+				return ns:BuildEraserContextReport()
+			end,
+		},
+		{
+			id = "merchantBank",
+			title = "Merchant & Bank Context",
+			description = "Shows where Auto-Vend, Auto-Repair, Bank Retrieval and Bag-Space Warnings stand: their switches, what each would act on now, free bag slots, open windows and bag layout.",
+			build = function()
+				return ns:BuildMerchantBankContextReport()
+			end,
+		},
+		{
+			id = "display",
+			title = "Display Context",
+			description = "Shows your screen size, UI scale, the mini-map button's saved position and whether its menu can open.",
+			build = function()
+				return ns:BuildDisplayContextReport()
+			end,
+		},
+	},
+}
+
+--------------------------------------------------------------------------------
 -- Name Lookups
 --------------------------------------------------------------------------------
 
@@ -1293,7 +1404,7 @@ ns.DIAGNOSTIC_NAME_LOOKUPS = {
 
 --[[
     One entry per data file, and one report row per entry on the Data tab
-    (Diagnostics/Options-Diagnostics.lua). Each entry's label is the table-name part of
+    (Diagnostics/Diagnostics-Kit.lua). Each entry's label is the table-name part of
     its file name, so ns.DataSourceFileName can name the file this client's
     folder built. Each source names the static table on ns, or a single-ID
     constant, and its kind, "item" or "quest". Ids are reached through rowId(key, row) over the table's pairs, or through collect(tbl) for a table not keyed by the id it

@@ -32,6 +32,7 @@ L["BAGS_FULL_NUDGE"] = "Your bags are nearly full. You have %d slots remaining."
 L["BAGS_FULL_NUDGE_ONE"] = "Your bags are nearly full. You have 1 slot remaining."
 L["BAGS_FULL_JUNK"] = "Your bags are full, but you have %d slots full of junk."
 L["BAGS_FULL_JUNK_ONE"] = "Your bags are full, but you have 1 slot full of junk."
+L["LOOT_ERASE_BUTTON"] = "Erase %s"
 L["CURSOR_TOO_FAST"] = "Slow down! You're clicking faster than the game can erase items."
 L["ERASE_CANDIDATE_CHANGED"] =
 	"That item changed before it could be erased, so nothing was erased. Check the mini-map button and try again."
@@ -87,7 +88,8 @@ L["MENU_MORE"] = "%d more"
 L["MENU_MORE_FEATURES"] = "More Features"
 L["MENU_FEATURE_COUNT_ON"] = "%d On"
 L["MENU_FEATURE_COUNT_OFF"] = "%d Off"
-L["MENU_UNPROTECT_HINT"] = "Click to remove it from your Protect List."
+L["MENU_CLICK_RIGHT"] = "Right-Click"
+L["MENU_UNPROTECT_NOTE"] = "Click an item to take it off your Protect List."
 
 --------------------------------------------------------------------------------
 -- Item Tooltips
@@ -96,6 +98,7 @@ L["MENU_UNPROTECT_HINT"] = "Click to remove it from your Protect List."
 L["TOOLTIP_JUNK"] = "Junk"
 L["TOOLTIP_PROTECTED"] = "Protected"
 L["TOOLTIP_ERASED_NEXT"] = "Erased Next"
+L["TOOLTIP_SOLD_NOT_ERASED"] = "Sold, Not Erased"
 L["TOOLTIP_PROTECTED_CHARACTER"] = "This Character's List"
 L["TOOLTIP_PROTECTED_GLOBAL"] = "All Characters List"
 
@@ -135,7 +138,7 @@ L["OPTIONS_ENABLE_WELCOME"] = "Enable Welcome Message"
 L["OPTIONS_ENABLE_WELCOME_DESCRIPTION"] = "Prints a one-line welcome with the version in chat each time you log in."
 L["OPTIONS_ENABLE_MINIMAP"] = "Enable Mini-map Button"
 L["OPTIONS_ENABLE_MINIMAP_DESCRIPTION"] =
-	"Shows the Magic Eraser button on your mini-map. Its icon is your Lowest-Value Item, and hovering it opens a menu with everything the button does."
+	"Shows the Magic Eraser button on your mini-map. Its icon is your Lowest-Value Item. Right-Click it to erase that item. Left-Click it, or rest your cursor on it, for a menu with everything else."
 
 -- Features
 L["OPTIONS_FEATURES_HEADER"] = "Features"
@@ -147,7 +150,7 @@ L["OPTIONS_KEY_SET_DESCRIPTION"] = "Opens the game's key binding list, where Mag
 L["OPTIONS_KEY_BINDING_ERASE_DESCRIPTION"] =
 	"Erases your Lowest-Value Item, same as the Erase row in the mini-map menu. There's no preview before a keypress, so bind it somewhere you won't hit by accident."
 L["OPTIONS_KEY_BINDING_PROTECT_DESCRIPTION"] =
-	"Protects the item under your mouse on this character, wherever you see it: bags, bank, merchant or loot window. If it was on this character's Erase List, it comes off."
+	"Protects the item under your mouse on this character, wherever you see it. Bags, bank, merchant and loot window all work. If it was on this character's Erase List, it comes off."
 L["OPTIONS_KEY_BINDING_ERASE_LIST_DESCRIPTION"] =
 	"Adds the item under your mouse to this character's Erase List, whatever it's worth. Your Protect List still wins."
 
@@ -218,7 +221,7 @@ L["OPTIONS_KIND_GRAY_DESCRIPTION"] = "Any gray item a merchant will buy."
 L["OPTIONS_KIND_MEAT_FISH"] = "Outgrown Meat & Fish"
 L["OPTIONS_KIND_MEAT_FISH_DESCRIPTION"] =
 	"Meat and fish used in cooking recipes, edible raw fish included, once you're ten levels past them. Edible fish that no recipe uses counts as Outgrown Food & Drink."
-L["OPTIONS_KIND_UNCHECKED_DESCRIPTION"] = "Unchecked, it isn't junk: never erased, sold or pulled from the bank."
+L["OPTIONS_KIND_UNCHECKED_DESCRIPTION"] = "Unchecked, it isn't junk. It's never erased, sold or pulled from the bank."
 L["OPTIONS_KINDS_NONE_CHECKED"] = "No kind is checked, so only your Erase List is erased or sold."
 
 -- Maximum Value to Erase
@@ -231,7 +234,7 @@ L["OPTIONS_VALUE_CAP_LIMIT_DESCRIPTION"] =
 	"Stacks worth more than this, counting the whole stack's sale value, are never erased."
 
 -- Skip Typing DELETE
--- %s in the next three is the word the game's own delete prompt asks for, filled from DELETE_ITEM_CONFIRM_STRING.
+-- %s in the next four is the word the game's own delete prompt asks for, filled from DELETE_ITEM_CONFIRM_STRING.
 L["OPTIONS_MANUAL_DELETE_HEADER"] = "Skip Typing %s"
 -- The first %s is that word, the second the game's name for Rare quality.
 L["OPTIONS_MANUAL_DELETE_PROMPT_DESCRIPTION"] =
@@ -265,6 +268,9 @@ L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 L["OPTIONS_AUTO_VEND_SUMMARY"] = "Summary in Chat"
 L["OPTIONS_AUTO_VEND_LINE_ITEM"] = "Every Sale in Chat"
 L["OPTIONS_AUTO_VEND_REPORT_OFF"] = "No Chat Report"
+L["OPTIONS_AUTO_VEND_BUYBACK_SAFE"] = "Buyback-Safe Selling"
+L["OPTIONS_AUTO_VEND_BUYBACK_SAFE_DESCRIPTION"] =
+	"Stops each merchant visit at 12 sales, so everything Auto-Vend sold can still be bought back. The rest sells at your next merchant."
 L["OPTIONS_AUTO_VEND_MESSAGE_MODE_DESCRIPTION"] =
 	"What Auto-Vend prints in chat. Summary in Chat prints one total per visit. Every Sale in Chat prints the total, then each sale. No Chat Report prints nothing."
 
@@ -335,8 +341,8 @@ L["OPTIONS_LIST_ADD_FROM_BAGS_DESCRIPTION"] =
 	"Pick anything you're carrying. The bags close when the Options Interface opens, so this stands in for dragging an item here."
 L["OPTIONS_LIST_ADD_ID"] = "Add by Item ID"
 L["OPTIONS_LIST_ADD_ID_DESCRIPTION"] =
-	"Type an item ID and press Enter. You can also Shift-click an item link in chat to drop it in here."
-L["OPTIONS_LIST_ADD_ID_INVALID"] = "Type an item ID, or Shift-click an item link in chat."
+	"Type an item ID and press Enter. You can also Shift + Left-Click an item link in chat to drop it in here."
+L["OPTIONS_LIST_ADD_ID_INVALID"] = "Type an item ID, or Shift + Left-Click an item link in chat."
 L["OPTIONS_LIST_REMOVE"] = "Remove"
 L["OPTIONS_LIST_EMPTY"] = "This list is empty."
 L["OPTIONS_LIST_CLEAR"] = "Clear List"
@@ -357,7 +363,7 @@ L["OPTIONS_PROTECT_PROMOTE_DESCRIPTION"] = "Moves this item to the All Character
 --------------------------------------------------------------------------------
 
 L["OPTIONS_ERASE_DESCRIPTION"] =
-	"Items on an Erase List are always junk, whatever they're worth: erased by the mini-map button and sold at merchants. Your Protect List still wins, and a row it overrules says Protected."
+	"Items on an Erase List are always junk, whatever they're worth. They're erased by the mini-map button and sold at merchants. Your Protect List still wins, and a row it overrules says Protected."
 L["OPTIONS_ERASE_PROMOTE_DESCRIPTION"] =
 	"Moves this item to the All Characters list, so it's erased on every character, including ones it was never added for."
 L["OPTIONS_LIST_PROTECTED_TAG"] = "Protected"

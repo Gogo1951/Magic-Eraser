@@ -423,13 +423,16 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[274077] = { 96337 }, -- Mason's Note
 	[278201] = { 97538 }, -- Mirkweed Pods
 	[262802] = { 93825 }, -- Moonveil Moss
+	[281040] = { 97485 }, -- Prepared Incense
 	[265140] = { 94486 }, -- Pristine Shriekling Feather
+	[276242] = { 1046 }, -- Replica Dartol's Rod of Transformation
 	[268344] = { 95121 }, -- Saltwater Murloc Eye
 	[265358] = { 94535 }, -- Stolen Ore
 	[275927] = { 96957 }, -- Sun-Bleached Bone
 	[263227] = { 93547 }, -- Thorn Seed
 	[266425] = { 94881 }, -- Twilight Charm
 	[267073] = { 94963 }, -- Twilight Finger Bone
+	[22338] = { 8999, 9000, 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010, 9011, 9012, 9013, 9014 }, -- Volcanic Ash
 	[271823] = { 95975 }, -- Wildflower
 	[258772] = { 93552 }, -- Windstone Cluster
 	[268997] = { 92147 }, -- Wormwing Pinfeather
@@ -439,7 +442,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 How We Got the Data
 
 Last Validated
-	2026-12-01, wago.tools, WoW Forever 1.60.1.71139
+	2026-12-10, wago.tools, WoW Forever 1.60.1.71346
 
 Notes
 	- Quest items the player can still be holding once the quest is done, each keyed to the quest whose completion makes it safe to erase. The row fires on the first listed quest flagged complete (Features/Junk-Rules.lua); Features/Quest-Item-Alerts.lua reads it too.
@@ -466,9 +469,12 @@ Notes
 	- 02. WoW Forever holds items new to Forever, which the CMaNGOS queries can't see. Added 2026-11-18, surplus only: a quest-bound Quest item whose turn-in takes 12 or more while EG Link's loot counts show it dropping more than one at a time (quantity above drops), with no unique cap in ItemSparse. Objective counts come from EG Link's server quest data, chains from QuestieDB's Forever nextQuestInChain, so Duskweed Petal waits for 99131 Baited for Success and Twilight Finger Bone for 94963, the second Biting the Hand.
 		- Stratholme Holy Water (13180) matched too and stays out: it's an old item with a Use: in Stratholme, not Forever clutter.
 		- Rerun 2026-12-01 on EG Link's build 1.60.1.71139 quest data and every build's loot, which added eleven: Bear Berries, Cultist Ear, Hyjal Silphium, Khaz Modan Iron, Lunar Fungus, Moonveil Moss, Sun-Bleached Bone, Thorn Seed, Twilight Charm, Wildflower and Wormwing Pinfeather. Each is the objective of one quest only. Thorn Seed waits for 93547 A Thorny Solution, next in its chain. Lunar Fungus (15851) is an old item with no Use:, and waits for 6125 Power over Poison, the end of its chain from 6123 Gathering the Cure.
+		- Rerun 2026-12-10 on EG Link's builds 1.60.1.71309 and 1.60.1.71346, which added one: Volcanic Ash (22338), which the lava pools in the Burning Steppes give more than one at a time (48 from 21 loots) while 8921 The Ectoplasmic Distiller takes 25. It's an old item, but only this client's loot counts show the spares. It waits for every class's Saving the Best for Last, the end of the series 8921 opens, like the Extra-Dimensional Ghost Revealer.
+		- Stolen Blasting Powder (267415) matches too and stays out: EG Link's quest data gives its quest, 95214, the flag TrinityCore names REMOVE_SURPLUS_ITEMS (0x2000000), which takes every copy at turn-in, not just the 16 asked for. The same flag sits on the quest behind eighteen rows already here, most of the surplus rows above among them (Bear Berries, Cultist Ear, Thorn Seed and Wormwing Pinfeather, for example). They stay until an in-game turn-in shows whether this server honors it: if the spares vanish, those rows never fire, which costs nothing.
 		- Added 2026-12-01 from fyllemyran's report (Discord) that each stays in the bag after its quest; the next release notes' Special Thanks reads: **fyllemyran** // Fixing Admiral Lamora and More Valuable Than Gold. The two rows: Lamora's Key (268520), which drops from Admiral Lamora and opens his stash while the stash's loot (268506) is the turn-in, keyed to 95124 Admiral Lamora; and Mason's Note (274077), the item 96337 More Valuable Than Gold hands out to find a treasure, which no objective takes back.
+		- Quest rewards, which neither query nor the surplus rule looks at. Added 2026-12-10 on the maintainer's ruling: Prepared Incense (281040), five that 97485 Traditions of the Bluff pays out to scatter for show, with no charges, so they're never used up and no quest takes them; and Replica Dartol's Rod of Transformation (276242), a reusable toy paid out beside Raene's Ring by 1046 Raene's Cleansing, the end of its chain. The scan that finds its kind: a Forever item (ID above 200000) a quest pays out as a reward, white or gray, selling for nothing, class Quest or Miscellaneous, the objective of no quest. Of the fourteen it found on build 1.60.1.71139, most are containers you open at once (Big Bag o' Gold, Undermine Satchel, A Winter Veil Gift) or books a later quest may read; each candidate is kept or keyed by the maintainer, never by the scan alone, since a reward is something the player earned.
 		- Not added yet: about a hundred Forever items a quest hands out that no objective takes back. Server cores destroy a quest's start and provided items at turn-in, so each needs an in-game check that it's still in the bag after the turn-in. ForeverCore's world database (TDB 2026-10-14) covers too few Forever quests to answer that.
-	- EG Link: Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Facts only: objective counts and loot drop counts, unchanged. Source: https://github.com/JIVESCORP/eg-link-output-wowf/tree/main/data/wowf/1.60.1.71139 (quests.enUS.json, loot.json, plus loot.json from every earlier build).
+	- EG Link: Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Facts only: objective counts and loot drop counts, unchanged. Source: https://github.com/JIVESCORP/eg-link-output-wowf/tree/main/data/wowf/1.60.1.71346 (quests.enUS.json and loot.json, plus quests.enUS.json from 1.60.1.71139 and 1.60.1.71309 and loot.json from every earlier build), read 2026-12-10.
 
 SQL (CMaNGOS)
 	CMaNGOS WotLK world DB (wotlk-db), MySQL 8. Two queries that find candidates; they never produce rows to paste.
@@ -668,9 +674,9 @@ Wowhead
 	None.
 
 wago.tools
-	https://wago.tools/db2/ItemSparse?build=1.60.1.71139
+	https://wago.tools/db2/ItemSparse?build=1.60.1.71346
 	https://wago.tools/db2/QuestV2?build=1.60.1.70938
-	https://wago.tools/db2/Item?build=1.60.1.71139
+	https://wago.tools/db2/Item?build=1.60.1.71346
 
 QuestieDB
 	https://raw.githubusercontent.com/Questie/QuestieDB/master/data/Classic/classicQuestDB.lua

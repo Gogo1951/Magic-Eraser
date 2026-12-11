@@ -1,7 +1,9 @@
 local ADDON_NAME, ns = ...
 
 -- luacheck: read globals C_Container C_Item C_Timer ChatTypeInfo CHAT_PARTY_GET CHAT_WHISPER_GET CreateFrame
--- luacheck: read globals Enum GameTooltip GetUnitName InCombatLockdown LibStub NUM_BAG_SLOTS RAID_CLASS_COLORS
+-- luacheck: read globals CHAT_GUILD_GET CHAT_SAY_GET CHAT_YELL_GET
+-- luacheck: read globals Enum GameTooltip GetUnitName hooksecurefunc InCombatLockdown LibStub NUM_BAG_SLOTS
+-- luacheck: read globals RAID_CLASS_COLORS
 -- luacheck: read globals Settings UIParent UnitClass
 
 --[[
@@ -334,11 +336,57 @@ local function WithHelper(order, hidden, row, helper)
 	}
 end
 
--- A caption and its dropdown, slider or box on one line, at the panel's own level, with an optional helper line.
-function Kit.LabelRow(order, hidden, caption, control, desc, helper)
+--[[
+    A gold tooltip title for a control with no name of its own. AceConfigDialog
+    titles a control's tooltip with its name, the same name it draws as the
+    label above the field, so a row that blanks the name to keep that label off
+    loses the title too. This puts it back on hover only: after the dialog sets
+    the title line, the owner's widget names its option table, and a title held
+    for that table replaces the blank one. Keyed weakly, so a rebuilt panel
+    drops the old tables.
+]]
+local tooltipTitles = setmetatable({}, { __mode = "k" })
+local placingTitle = false
+hooksecurefunc(AceConfigDialog.tooltip, "SetText", function(tooltip)
+	if placingTitle then
+		return
+	end
+	local owner = tooltip:GetOwner()
+	local widget = owner and owner.obj
+	local option = widget and widget.GetUserData and widget:GetUserData("option")
+	local title = option and tooltipTitles[option]
+	if title then
+		placingTitle = true
+		tooltip:SetText(title, 1, 0.82, 0, 1, true)
+		placingTitle = false
+	end
+end)
+
+--[[
+    Gives a control that draws no caption of its own a gold title on hover, the
+    way a captioned dropdown's tooltip opens with its caption: a dropdown beside
+    its switch on a ToggleRow, say. Returns the control.
+]]
+function Kit.SetTooltipTitle(control, title)
+	tooltipTitles[control] = title
+	return control
+end
+
+--[[
+    A caption and its dropdown, slider or box on one line, at the panel's own
+    level, with an optional helper line. title, when given, is the control's
+    tooltip title, for a row whose caption is blank (" ") so the control still
+    names itself on hover; the caption cell's tooltip carries it too.
+]]
+function Kit.LabelRow(order, hidden, caption, control, desc, helper, title)
 	control.name = ""
 	control.width = Kit.CONTROL_WIDTH
-	local row = Kit.Row(nil, nil, { Kit.Label(caption, nil, Kit.LABEL_WIDTH, desc or control.desc), control })
+	local label = Kit.Label(caption, nil, Kit.LABEL_WIDTH, desc or control.desc)
+	if title then
+		Kit.SetTooltipTitle(control, title)
+		Kit.SetTooltipTitle(label, title)
+	end
+	local row = Kit.Row(nil, nil, { label, control })
 	return WithHelper(order, hidden, row, helper)
 end
 
@@ -474,7 +522,9 @@ end
     every speaker on a panel lines up. When the caption won't fit the label
     column, the switch takes the whole line and its setting drops to the line
     below, still in its column. extras.helper puts a silver helper line under
-    the setting, leaving with it. toggle.get is called with no info.
+    the setting, leaving with it. extras.title is the setting's gold tooltip
+    title, since it sits beside the switch with no caption of its own.
+    toggle.get is called with no info.
 ]]
 function Kit.ToggleRow(order, toggle, extras)
 	extras = extras or {}
@@ -492,6 +542,9 @@ function Kit.ToggleRow(order, toggle, extras)
 		control.width = Kit.CONTROL_WIDTH
 		control.order = 2
 		rest.control = control
+		if extras.title then
+			Kit.SetTooltipTitle(control, extras.title)
+		end
 	elseif preview then
 		rest.controlSpace = { type = "description", name = " ", width = Kit.CONTROL_WIDTH, order = 2 }
 	end
@@ -560,6 +613,7 @@ end
       click            optional: the button click its Toggle row names (MINIMAP MENU)
       gate()           optional: true when this character can use it (menu only)
       opensOptions     optional: an OPTIONS_REGISTRY key its More Features row opens
+      icon             optional: a texture drawn before the name on the root panel's Features switch
 ]]
 local function FindFeature(setting)
 	for _, feature in ipairs(ns.FEATURES or {}) do
@@ -600,10 +654,14 @@ function Kit.FeatureSwitch(setting, order, width)
 end
 
 -- The root panel's Features switches, two to a line, in ns.FEATURES order. One arg.
+-- Each caption is the feature's name (Speedy Loot), after its icon when it has one;
+-- its own panel's switch keeps Enable.
 function Kit.FeatureSwitches(order)
 	local toggles = {}
 	for _, feature in ipairs(ns.FEATURES or {}) do
-		toggles[#toggles + 1] = Kit.FeatureSwitch(feature.setting)
+		local toggle = Kit.FeatureSwitch(feature.setting)
+		toggle.name = (feature.icon and "|T" .. feature.icon .. ":16|t " or "") .. ns.L[feature.name]
+		toggles[#toggles + 1] = toggle
 	end
 	return Kit.Pairs(order, nil, toggles)
 end
@@ -713,12 +771,16 @@ end
 local SENT_FORMS = {
 	PARTY = { chatType = "PARTY", hex = "AAAAFF", prefix = CHAT_PARTY_GET or "[Party] %s: " },
 	WHISPER = { chatType = "WHISPER", hex = "FF80FF", prefix = CHAT_WHISPER_GET or "%s whispers: " },
+	SAY = { chatType = "SAY", hex = "FFFFFF", prefix = CHAT_SAY_GET or "%s says: " },
+	YELL = { chatType = "YELL", hex = "FF4040", prefix = CHAT_YELL_GET or "%s yells: " },
+	GUILD = { chatType = "GUILD", hex = "40FF40", prefix = CHAT_GUILD_GET or "[Guild] %s: " },
+	CHANNEL = { chatType = "CHANNEL", hex = "FFC0C0", prefix = "[%d. %s] %s: " },
 }
 
-local function ChatColor(form)
-	local info = ChatTypeInfo and ChatTypeInfo[form.chatType]
+local function ChatColor(chatType, hex)
+	local info = ChatTypeInfo and ChatTypeInfo[chatType]
 	if not info then
-		return form.hex
+		return hex
 	end
 	return format("%02x%02x%02x", info.r * 255 + 0.5, info.g * 255 + 0.5, info.b * 255 + 0.5)
 end
@@ -749,13 +811,21 @@ function Kit.Markers(text)
 end
 
 --[[
-    A sent message as the person receiving it sees it: "[Party] [You]: …" or
-    "[You] whispers: …", in that channel's color as the player has set it.
-    formKey is "PARTY" (every group channel is drawn as party) or "WHISPER".
+    A sent message as the person receiving it sees it: "[Party] [You]: …",
+    "[You] whispers: …" and the rest, in that channel's color as the player has set it.
+    formKey is "PARTY" (every group channel is drawn as party), "WHISPER", "SAY",
+    "YELL", "GUILD" or "CHANNEL"; a numbered channel also passes its number and name.
 ]]
-function Kit.SentLine(formKey, message)
+function Kit.SentLine(formKey, message, channelIndex, channelName)
 	local form = SENT_FORMS[formKey]
-	return Kit.Tint(ChatColor(form), format(form.prefix, "[" .. Kit.You() .. "]") .. Kit.Markers(message))
+	local you = "[" .. Kit.You() .. "]"
+	if channelIndex then
+		return Kit.Tint(
+			ChatColor(form.chatType .. channelIndex, form.hex),
+			format(form.prefix, channelIndex, channelName, you) .. Kit.Markers(message)
+		)
+	end
+	return Kit.Tint(ChatColor(form.chatType, form.hex), format(form.prefix, you) .. Kit.Markers(message))
 end
 
 -- A print as the player's own window shows it: printLine is the add-on's print helper's finished string.
