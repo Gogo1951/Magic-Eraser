@@ -9,7 +9,12 @@ local function AutoVendOff()
 	return not (ns.db and ns.db.profile.autoVendEnabled)
 end
 
--- One dropdown over two saved switches, which Features/Auto-Vend.lua reads directly.
+--[[
+    One dropdown over two saved switches. No Chat Report is
+    autoVendMessagesEnabled false; Summary in Chat and Every Sale in Chat are it
+    true with autoVendSummaryEnabled true or false. Features/Auto-Vend.lua reads
+    the two switches directly.
+]]
 local REPORT_VALUES = {
 	summary = L["OPTIONS_AUTO_VEND_SUMMARY"],
 	verbose = L["OPTIONS_AUTO_VEND_LINE_ITEM"],
@@ -40,6 +45,7 @@ local function GetReportMode()
 	return ns:GetAutoVendReportMode()
 end
 
+-- Sample figures for the example lines: nine items across four stacks.
 local EXAMPLE_SALE_VALUE = 18
 local EXAMPLE_SUMMARY_VALUE = 79
 
@@ -47,10 +53,22 @@ local EXAMPLE_SUMMARY_VALUE = 79
 -- Auto-Vend Section
 --------------------------------------------------------------------------------
 
+--[[
+    A fragment of the Merchant & Bank panel rather than a panel of its own: it
+    adds its widgets to the args table ns.BuildMerchantBankOptions hands it,
+    keeping the section's order numbers so the panel renders in one fixed
+    sequence. See Features/Auto-Vend.lua for the behavior these settings drive.
+    Its switch is also in the root panel's Features section.
+]]
 function ns.BuildAutoVendOptions(args)
 	Kit.Section(args, "AutoVend", 10, L["AUTO_VEND"], L["AUTO_VEND_DESCRIPTION"])
 
-	-- Each choice names chat itself, so "No Chat Report" never reads as Auto-Vend being off.
+	--[[
+	    The switch and its chat report share one line (Kit.ToggleRow). With no
+	    caption, each choice names chat itself, so "No Chat Report" never reads
+	    as Auto-Vend being off. The dropdown hides while the switch is off: a
+	    setting for a feature that is not running is not shown at all.
+	]]
 	args.rowAutoVend = Kit.ToggleRow(15, Kit.FeatureSwitch("autoVendEnabled"), {
 		control = {
 			type = "select",
@@ -77,6 +95,12 @@ function ns.BuildAutoVendOptions(args)
 		set = Kit.Set("profile", "autoVendBuybackSafeEnabled"),
 	}
 
+	--[[
+	    What the chosen report prints, from the real sale strings, closing the
+	    switch's field set. Every Sale in Chat shows the total with a sale
+	    line beneath it, as a visit prints them. One sale line is enough to
+	    show the shape.
+	]]
 	args.exampleAutoVend = Kit.Example(17, function()
 		return AutoVendOff() or GetReportMode() == "off"
 	end, function()
