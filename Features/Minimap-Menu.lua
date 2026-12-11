@@ -11,9 +11,19 @@ local GetItemInfo = C_Item.GetItemInfo
 --------------------------------------------------------------------------------
 
 --[[
+    The mini-map button's menu, drawn by Menu-Kit (Features/Menu-Kit.lua): the
+    Lowest-Value Item and its Erase and Protect rows (or, with clean bags, the
+    congratulation and its hint as one message), the Auto-Vend block, the
+    Clutter Report (only while there is clutter), this character's Protect List,
+    the More Features label (its switches open in a flyout beside it), and the
+    Options row.
     The Protect List sits last of the reports because it is the only one whose
     length varies, so nothing above it moves as it grows. Every row is a plain
     click, so a controller's cursor reaches all of it.
+
+    The menu shows only what this character can use right now: no Erase or
+    Protect rows with clean bags, no Protect List while it is empty. The options
+    panel still shows every setting.
 
     The kit's menu (Kit.CreateMenu) opens, closes and hands over like every
     Gogo menu, and publishes ns.ShowMenu, ns.HideMenu, ns.RefreshMenu,
@@ -36,7 +46,12 @@ Kit.SetText({
 -- Actions
 --------------------------------------------------------------------------------
 
--- Same path and chat line as the Add Hovered Item to Protect List binding.
+--[[
+    Protects the item a Right-Click would erase, onto this character's list,
+    exactly as the Add Hovered Item to Protect List binding does: add-only, off
+    this character's Erase List if it was there, and one chat line saying which
+    (Features/Key-Bindings.lua).
+]]
 local function ProtectLowestValueItem()
 	local item = ns:FindItemToDelete()
 	if not item then
@@ -108,6 +123,11 @@ local function AddAutoVend(entries)
 	})
 end
 
+--[[
+    The haul's slots, items and value, only while there is clutter to count.
+    With clean bags there's no report: the congratulation and its hint at the
+    top of the menu already say so.
+]]
 local function AddClutterReport(entries, item)
 	if not item then
 		return
@@ -127,8 +147,13 @@ local function AddClutterReport(entries, item)
 	}
 end
 
--- No tooltip (no menu row has one): the note under the heading says a click removes it. The remove
--- icon shows only on hover, but is always measured, so nothing shifts.
+--[[
+    A Protect List row: click it to take the item off this character's list,
+    with one chat line saying so. No tooltip (no menu row has one): the note
+    under the heading says a click removes it. The delete icon on its right
+    shows only while the row is hovered, but it is always part of the row, so
+    the menu is drawn wide enough for it and nothing shifts on hover.
+]]
 local function UnprotectRow(itemId)
 	return {
 		kind = "item",
@@ -144,7 +169,12 @@ local function UnprotectRow(itemId)
 	}
 end
 
--- This character's list only, so Clear Protect List clears exactly what is shown. Loaded names first, A to Z.
+--[[
+    This character's Protect List only, loaded names first, A to Z, which is
+    what keeps Clear Protect List honest: it clears exactly what is listed here
+    and never touches the account-wide list. Items the client hasn't cached yet
+    show as Loading ID rows, and the menu redraws shortly to fill them in.
+]]
 local function ProtectListRows()
 	local named, loading = {}, {}
 	for itemId in pairs(ns:GetIgnoreList() or {}) do
@@ -219,8 +249,13 @@ local function BuildMainEntries()
 	AddAutoVend(entries)
 	AddClutterReport(entries, item)
 	AddProtectList(entries)
-	-- "3 Off | 6 On" (Off gray, bar white, On green), and its flyout of switches: every ns.FEATURES entry
-	-- that isn't a block, written through its apply where it has one.
+	--[[
+	    "3 Off | 6 On" (Off gray, bar white, On green), and its flyout of switches:
+	    every ns.FEATURES entry (Options/Options-Utilities.lua) that isn't a block
+	    above, in the main page's order, written through its apply where it has
+	    one. They live in a flyout so the main menu stays short; the count still
+	    says where they stand.
+	]]
 	Kit.MoreFeatures(entries)
 	Kit.OptionsRow(entries, L["MENU_OPTIONS"])
 	return entries

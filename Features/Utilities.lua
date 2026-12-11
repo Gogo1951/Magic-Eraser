@@ -56,19 +56,10 @@ ns.GetItemStats = C_Item.GetItemStats or GetItemStats
 --------------------------------------------------------------------------------
 
 --[[
-    An item's or spell's tooltip as plain lines, a right-hand column kept after
-    " >> ". kind is "item" or "spell". C_TooltipInfo hands the lines over as
-    data where the client ships its GetItemByID and GetSpellByID getters (WoW
-    Forever); elsewhere they are read off a hidden tooltip that is never shown
-    (Classic Era and TBC Anniversary). Color escapes are stripped so each line
-    reads as its words. Resolved once at load. A read can throw on an odd id, so
-    callers protect it.
+    Tooltip text as plain lines, a right-hand column kept after " >> ". Color
+    escapes are stripped so each line reads as its words.
 ]]
 local SCAN_TOOLTIP_NAME = "MagicEraserScanTooltip"
-local TOOLTIP_DATA_GETTERS = C_TooltipInfo
-	and C_TooltipInfo.GetItemByID
-	and C_TooltipInfo.GetSpellByID
-	and { item = C_TooltipInfo.GetItemByID, spell = C_TooltipInfo.GetSpellByID }
 local scanTooltip
 
 local function PlainText(text)
@@ -116,23 +107,12 @@ local function CollectScanLines()
 	return lines
 end
 
-local function ReadTooltipData(kind, id)
-	return CollectDataLines(TOOLTIP_DATA_GETTERS[kind](id))
-end
-
-local function ReadScanTooltip(kind, id)
-	PrepareScanTooltip():SetHyperlink(kind .. ":" .. id)
-	return CollectScanLines()
-end
-
-ns.GetTooltipLines = TOOLTIP_DATA_GETTERS and ReadTooltipData or ReadScanTooltip
-
 --[[
-    The same plain lines, read off one container slot rather than an item id,
-    for what belongs to that one copy alone: the <Made by> line a crafted
-    item carries is never on the item id's tooltip. Same split as above:
-    C_TooltipInfo.GetBagItem where the client ships it, the hidden scan tooltip
-    elsewhere.
+    One container slot's tooltip as plain lines, for what belongs to that one
+    copy alone: the <Made by> line a crafted item carries is never on the item
+    id's tooltip. C_TooltipInfo hands the lines over as data where the client
+    ships GetBagItem (WoW Forever); elsewhere they are read off the hidden scan
+    tooltip, which is never shown (Classic Era and TBC Anniversary).
 
     The one slot neither GetBagItem nor SetBagItem reaches is the main bank
     window on Classic Era and TBC Anniversary (ns.LEGACY_BANK_CONTAINER below),

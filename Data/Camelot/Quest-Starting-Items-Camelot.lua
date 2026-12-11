@@ -38,6 +38,7 @@ ns.ALLOWED_DELETE_QUEST_STARTING_ITEMS = {
 	[20460] = { 8308 }, -- Brann Bronzebeard's Lost Letter
 	[259893] = { 93574 }, -- Corpsefeeder's Carapace
 	[4613] = { 708 }, -- Corroded Black Box
+	[277154] = { 96265 }, -- Corrupted Gemstone
 	[268579] = { 95189 }, -- Crest of Lordaeron
 	[275521] = { 95204 }, -- Crest of Lordaeron
 	[247826] = { 91740 }, -- Croaky's Head
@@ -181,7 +182,8 @@ Notes
 	- Old Key (221497) came from build 1.60.1.70959: it starts 95599 The Old Key, is poor or common and bound, and QuestieDB's Forever items list an object it drops from. That quest has no race or class limit.
 	- Three came on 2026-12-01 (build 1.60.1.71139), once QuestieDB's Forever items listed an NPC each drops from: Feathered Charm Necklace (249698) starts 92070 A Lost Memento, with no race limit (QuestieDB's Forever fixes); Komuk's Warmaul (266889) starts 94926 Drop the Hammer, Alliance only; and Krol'dok Moulding (267137) starts 94973 Krol'dok Moulding, Horde only, the twin of 267138's Alliance quest.
 	- Eleven came on 2026-12-10 (build 1.60.1.71346), all poor or common and bound, each listed as likely unobtainable until then. Six because QuestieDB's Forever items now list an NPC or object each drops from: Humongous Crystal (243203, 246888), starting 90813 Pay Dirt! for the Alliance and 91607 for the Horde; Quicklatch Sparker (269777), starting 95503; Carved Stone Trinket (280390), starting 87451 Memories of Rockard, Horde only; Crystal Infused Scale (280459), starting 87494 Microcrystal Contamination, with no race limit (QuestieDB's Forever fixes); and Mote of Corruption (285963), starting 99043. QuestieDB doesn't know the quests behind Quicklatch Sparker and Mote of Corruption, so those rows have no limits. Five because their Wowhead pages list a source (Dropped by, or Reward from for the Forlorn Necklace): Corpsefeeder's Carapace (259893), starting 93574; Forlorn Necklace (260247), starting 93609; Farholde Scouting Report (263930), starting 93971, Horde only; and Head of Scaldaron (271612, 271613), starting 95935 Hail the Dragonslayer for the Alliance and 95936 for the Horde. Race limits come from QuestieDB's Forever quest data, matching EG Link's quest race masks.
-	- Left out as likely unobtainable, because QuestieDB lists no source, no spell in the client's tables creates them, and their Wowhead pages (read 2026-12-10) list none: Forgotten Ashes (247684), Fel-Tainted Remains (254695), Heart of the Obliterator (257126), Bottle of Whispers (268825), Ashen Infused Crystal (269233), Lump of Coal (271870), Neutralizing Concoction (272314) and Uninfected Root Sample (274776). Corrupted Gemstone (277154), Windshaper Ritual Dagger (281331) and Patrol Orders (281629) are left out on QuestieDB's word alone: Wowhead refused the request when their pages were read. Also left out: Simple Parchment (6497), which starts dev quest 1, and Book of Deathstones: Mask of Death (191550), Mud-covered notebook (202641) and Head of Rend Blackhand (227911), which QuestieDB has no source or quest for.
+	- Corrupted Gemstone (277154) came on 2026-12-10 too, poor or common and bound: its Wowhead page lists the spell Combining Shards (1301752) that makes it from five shards, and it starts 96265 Secret of the Barrow Deeps, which Wowhead shows as one-time with no faction limit. QuestieDB doesn't know the item or the quest, so the row has no limits.
+	- Left out as likely unobtainable, because QuestieDB lists no source, no spell in the client's tables creates them, and their Wowhead pages (read 2026-12-10) list none: Forgotten Ashes (247684), Fel-Tainted Remains (254695), Heart of the Obliterator (257126), Bottle of Whispers (268825), Ashen Infused Crystal (269233), Lump of Coal (271870), Neutralizing Concoction (272314), Uninfected Root Sample (274776), Windshaper Ritual Dagger (281331) and Patrol Orders (281629). Also left out: Simple Parchment (6497), which starts dev quest 1, and Book of Deathstones: Mask of Death (191550), Mud-covered notebook (202641) and Head of Rend Blackhand (227911), which QuestieDB has no source or quest for.
 	- Read by Features/Junk-Rules.lua and Features/Quest-Item-Alerts.lua.
 
 SQL (CMaNGOS)
@@ -281,6 +283,10 @@ Wowhead
 	https://www.wowhead.com/forever/item=271870
 	https://www.wowhead.com/forever/item=272314
 	https://www.wowhead.com/forever/item=274776
+	https://www.wowhead.com/forever/item=277154
+	https://www.wowhead.com/forever/item=281331
+	https://www.wowhead.com/forever/item=281629
+	https://www.wowhead.com/forever/quest=96265
 
 wago.tools
 	https://wago.tools/db2/ItemSparse?build=1.60.1.71346
