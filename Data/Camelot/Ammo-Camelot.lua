@@ -35,7 +35,7 @@ ns.ALLOWED_DELETE_AMMO = {
 How We Got the Data
 
 Last Validated
-	2026-12-10, wago.tools, WoW Forever 1.60.1.71346
+	2026-12-22, wago.tools, WoW Forever 1.60.1.71542
 
 Notes
 	- Every arrow and bullet on this client, leaving out test, monster, deprecated and placeholder items.
@@ -51,8 +51,8 @@ Wowhead
 	None.
 
 wago.tools
-	https://wago.tools/db2/Item?build=1.60.1.71346
-	https://wago.tools/db2/ItemSparse?build=1.60.1.71346
+	https://wago.tools/db2/Item?build=1.60.1.71542
+	https://wago.tools/db2/ItemSparse?build=1.60.1.71542
 
 QuestieDB
 	None.

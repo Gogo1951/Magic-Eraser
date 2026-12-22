@@ -110,9 +110,13 @@ end
     until 11 -- by 5 the player has already replaced them.
 
     The use level is read from the flavor folder's Consumables file
-    ([itemId] = { useLevel }), never from the item info's requiredLevel: static
-    data answers on a cold item cache and does not shift between client
-    versions (Style Guide → DATA).
+    ([itemId] = { useLevel, alwaysKept }), never from the item info's
+    requiredLevel: static data answers on a cold item cache and does not shift
+    between client versions (Style Guide → DATA).
+
+    alwaysKept marks the client's best food, water and food-and-water, and the
+    best of each a vendor sells, which never count as outgrown. Each
+    Consumables file's notes say how its best were found.
 
     No row carries a zone: zone-limited food such as the Arathi Basin and
     Warsong Gulch rations is outgrown by level like any other food, and a
@@ -435,8 +439,8 @@ local function GetRuleDeleteReason(itemId, rarity, sellPrice, bag, slot)
 			return "meatFish"
 		end
 	elseif consumableDatabase[itemId] then
-		local useLevel = consumableDatabase[itemId][1] or 1
-		if playerLevel >= GetConsumableEraseLevel(useLevel) then
+		local useLevel, alwaysKept = consumableDatabase[itemId][1] or 1, consumableDatabase[itemId][2]
+		if not alwaysKept and playerLevel >= GetConsumableEraseLevel(useLevel) then
 			return "consumable"
 		end
 	elseif ammoDatabase[itemId] then
@@ -455,6 +459,16 @@ local function GetRuleDeleteReason(itemId, rarity, sellPrice, bag, slot)
 	end
 
 	return nil
+end
+
+-- The rules' verdict before unchecked kinds drop out, for the Diagnostic Tools Bag Items report.
+function ns:GetRuleDeleteReason(itemId, rarity, sellPrice, bag, slot)
+	return GetRuleDeleteReason(itemId, rarity, sellPrice, bag, slot)
+end
+
+-- The remembered white-gear verdict: true for trash, false for kept, nil while its data loads. Same report.
+function ns:GetWhiteGearVerdict(itemId)
+	return whiteGearVerdicts[itemId]
 end
 
 --[[

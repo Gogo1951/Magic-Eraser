@@ -7,7 +7,7 @@ ns.EXAMPLE_JUNK_ITEM_ID = 4865 -- Ruined Pelt
 How We Got the Data
 
 Last Validated
-	2026-12-10, wago.tools, TBC Anniversary 2.5.6.71321
+	2026-12-22, wago.tools, TBC Anniversary 2.5.6.71321
 
 Notes
 	- EXAMPLE_JUNK_ITEM_ID is the item the Auto-Vend example on the Merchant & Bank panel sells (Options/Options-Auto-Vend.lua): Ruined Pelt, a gray drop from beasts, so the example shows the kind of junk a merchant visit really sells.

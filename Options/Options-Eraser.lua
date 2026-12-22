@@ -108,6 +108,7 @@ function ns.BuildEraserOptions(args)
 				ns.RefreshSettings()
 			end,
 		},
+		title = L["OPTIONS_VALUE_CAP_HEADER"],
 	})
 end
 

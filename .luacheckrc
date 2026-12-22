@@ -92,7 +92,6 @@ globals = {
 	"BINDING_NAME_MAGICERASER_ADD_TO_ERASE_LIST",
 	"BINDING_NAME_MAGICERASER_ADD_TO_IGNORE_LIST",
 	"BINDING_NAME_MAGICERASER_ERASE",
-	"MagicEraserDB",
 	"MagicEraser_AddToEraseList",
 	"MagicEraser_AddToIgnoreList",
 	"MagicEraser_Erase",

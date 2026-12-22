@@ -24,8 +24,8 @@ local TooltipLines = ns.DiagnosticTooltipLines
     and the crafted check's slot read (C_TooltipInfo.GetBagItem, or the hidden
     scan tooltip's SetBagItem, picked by ns.GetSlotTooltipLines there). The scan
     tooltip is probed through the GameTooltip methods it inherits, so the check
-    creates nothing. Validate Data's own reads are the kit's rows, listed after
-    these.
+    creates nothing. What only the Diagnostics kit calls, Validate Data's reads
+    included, is the kit's own rows, listed after these.
     A FAIL on one half is the report working rather than a defect: the pair is
     what tells a bug report which branch that client actually took. Reading the
     bags pair as PASS legacy plus FAIL modern is how you know ContainerFrame_Update
@@ -38,18 +38,6 @@ ns.DIAGNOSTIC_API_CHECKS = {
 		"C_AddOns.GetAddOnMetadata",
 		function()
 			return type(C_AddOns) == "table" and type(C_AddOns.GetAddOnMetadata) == "function"
-		end,
-	},
-	{
-		"C_AddOns.GetAddOnInfo",
-		function()
-			return type(C_AddOns) == "table" and type(C_AddOns.GetAddOnInfo) == "function"
-		end,
-	},
-	{
-		"C_AddOns.GetNumAddOns",
-		function()
-			return type(C_AddOns) == "table" and type(C_AddOns.GetNumAddOns) == "function"
 		end,
 	},
 	-- Tint Junk asks it which bag add-ons are loaded before hooking each one.
@@ -353,6 +341,14 @@ ns.DIAGNOSTIC_API_CHECKS = {
 		end,
 	},
 	{
+		"ContainerFrameCombinedBags.UpdateItems (modern combined bag)",
+		function()
+			return type(ContainerFrameCombinedBags) == "table"
+				and type(ContainerFrameCombinedBags.UpdateItems) == "function"
+				and type(ContainerFrameCombinedBags.EnumerateValidItems) == "function"
+		end,
+	},
+	{
 		"ContainerFrame_Update (legacy bags)",
 		function()
 			return type(ContainerFrame_Update) == "function"
@@ -540,7 +536,7 @@ ns.DIAGNOSTIC_API_CHECKS = {
 			return type(MailFrame) == "table" and type(MailFrame.IsShown) == "function"
 		end,
 	},
-	-- The loot window's Erase button anchors under LootFrame and shows only while it is.
+	-- The Erase Lowest window docks beside LootFrame and shows only while it is.
 	{
 		"LootFrame",
 		function()
@@ -554,21 +550,9 @@ ns.DIAGNOSTIC_API_CHECKS = {
 		end,
 	},
 	{
-		"C_EventUtils.IsEventValid",
-		function()
-			return type(C_EventUtils) == "table" and type(C_EventUtils.IsEventValid) == "function"
-		end,
-	},
-	{
 		"GetCVar",
 		function()
 			return type(GetCVar) == "function"
-		end,
-	},
-	{
-		"SetCVar",
-		function()
-			return type(SetCVar) == "function"
 		end,
 	},
 }
@@ -759,6 +743,31 @@ local function ItemTooltipRoute()
 	return "NONE (no route, so no block shows)"
 end
 
+--[[
+    The two checks Skip Typing DELETE makes a frame after the game asks
+    (CursorItemQualifies and FillDeletePrompt in Features/Manual-Delete.lua),
+    read live: which typed-word prompt is up, and what the cursor holds with
+    its vendor price. Run with the prompt still open, it says why it wasn't
+    cleared.
+]]
+local DELETE_PROMPTS = { "DELETE_GOOD_ITEM", "DELETE_GOOD_QUEST_ITEM" }
+
+local function DeletePromptReadout()
+	local open = "none"
+	for _, which in ipairs(DELETE_PROMPTS) do
+		if type(StaticPopup_FindVisible) == "function" and StaticPopup_FindVisible(which) then
+			open = which
+		end
+	end
+	local cursorType, cursorItemId = GetCursorInfo()
+	local cursor = tostring(cursorType or "nothing")
+	if cursorType == "item" and cursorItemId then
+		local sellPrice = select(11, C_Item.GetItemInfo(cursorItemId))
+		cursor = string.format("item %s, vendor price %s", tostring(cursorItemId), tostring(sellPrice or "not loaded"))
+	end
+	return string.format("open now %s, cursor holds %s", open, cursor)
+end
+
 -- The flagged count per reason, in the Erasing panel's order with Erase List entries first.
 local function ReasonBreakdown(tally)
 	local parts = { "manual=" .. (tally.reasons.manual or 0) }
@@ -773,16 +782,17 @@ end
     context the rules read (level, combat, and the race and class bits the
     quest-starter gate compares), the profile every switch is read from, every
     switch that can quiet a feature, the route the item tooltips hook in by,
-    whether the white-gear rule has its two
-    reads and the crafted check its pattern, the key bindings, which bag windows the junk tint hooked and which
-    loaded bag add-ons it didn't, where /eraser goes,
-    what the bags hold by verdict, the crafted check's reading of every white
-    weapon and armor piece, the sizes of the curated databases, and the
-    item the eraser would act on right now. A race or class bit of 0 is one the
-    add-on doesn't know: such a race is gated by its faction's side bits, or
-    not at all when the faction reads nothing, and such a class is never gated.
-    Existence/value reads only. The candidate's link has its pipes escaped so
-    it pastes as plain text rather than a clickable swatch.
+    whether the white-gear rule has its two reads and the crafted check its
+    pattern, the key bindings, which bag windows the junk tint hooked, how many
+    buttons it has drawn and which loaded bag add-ons it didn't hook, where
+    /eraser goes, what Skip Typing DELETE sees, what the bags hold by verdict,
+    the crafted check's reading of every white weapon and armor piece, the
+    sizes of the curated databases, and the item the eraser would act on right
+    now. A race or class bit of 0 is one the add-on doesn't know: such a race
+    is gated by its faction's side bits, or not at all when the faction reads
+    nothing, and such a class is never gated. Existence/value reads only. The
+    candidate's link has its pipes escaped so it pastes as plain text rather
+    than a clickable swatch.
 ]]
 function ns:BuildEraserContextReport()
 	local lines = { GetClientHeader(), "" }
@@ -859,8 +869,10 @@ function ns:BuildEraserContextReport()
 	end
 	local tintAdapters = ns:GetTintAdapterNames()
 	lines[#lines + 1] = "Tint hooks: " .. (tintAdapters[1] and table.concat(tintAdapters, ", ") or "none installed")
+	-- None drawn with a bag open means the hook never fired.
+	lines[#lines + 1] = string.format("Tint buttons: %d drawn, %d tinted", ns:GetTintButtonCounts())
 	lines[#lines + 1] = "Bag add-ons loaded: " .. BagAddOnsReadout()
-	-- The route ns:OpenOptionsPanel takes for /eraser and Shift+Middle-Click.
+	-- The route ns:OpenOptionsPanel takes for /eraser and the menu's Options row.
 	local settingsRoute = type(Settings) == "table" and Settings.OpenToCategory and ns.generalCategoryID
 	lines[#lines + 1] = string.format(
 		"Options panel: category id %s, opened through %s",
@@ -870,6 +882,7 @@ function ns:BuildEraserContextReport()
 	lines[#lines + 1] = string.format("Quest starters announced this session: %d", ns:CountAnnouncedQuestStarters())
 	lines[#lines + 1] = "Manual Delete instruction pattern: "
 		.. (ns:GetManualDeleteInstructionPattern() and "found" or "NIL")
+	lines[#lines + 1] = "Delete prompt: " .. DeletePromptReadout()
 
 	local bags = TallyContainers(ns.CARRIED_BAGS)
 	local retries, maxRetries, retryPending = ns:GetScanRetryState()
@@ -923,9 +936,9 @@ function ns:BuildEraserContextReport()
 	local reagents = ns.CLASS_REAGENTS and ns.CLASS_REAGENTS[class]
 	lines[#lines + 1] = string.format("Class reagents (%s): %d", tostring(class), CountKeys(reagents))
 
-	-- The same gates, in the same order, as the loot window's Erase button (Features/Loot-Make-Room.lua).
+	-- The same gates as the Erase Lowest window (Features/Loot-Make-Room.lua).
 	local lootOpen = type(LootFrame) == "table" and LootFrame:IsShown() and true or false
-	local lootButton = _G[ADDON_NAME .. "LootMakeRoom"]
+	local lootWindow = _G[ADDON_NAME .. "LootMakeRoom"]
 	local lootVerdict = "yes"
 	if not ns.db then
 		lootVerdict = "no (database not loaded)"
@@ -933,15 +946,19 @@ function ns:BuildEraserContextReport()
 		lootVerdict = "no (loot window closed, or a loot add-on replaces it)"
 	elseif InCombatLockdown() then
 		lootVerdict = "no (in combat)"
-	elseif ns:CountFreeBagSlots() ~= 0 then
+	elseif lootWindow and lootWindow.dismissed then
+		lootVerdict = "no (closed with its X)"
+	elseif not ns:CountFreeBagSlots() then
+		lootVerdict = "no (free bag slots unknown)"
+	elseif ns:CountFreeBagSlots() > 0 then
 		lootVerdict = "no (a bag slot is free)"
 	elseif not ns:FindItemToDelete() then
 		lootVerdict = "no (nothing to erase)"
 	end
 	lines[#lines + 1] = string.format(
-		"Loot window Erase button: loot window open %s, button shown %s, would show now %s",
+		"Erase Lowest window: loot window open %s, window shown %s, would show now %s",
 		lootOpen and "yes" or "no",
-		(lootButton and lootButton:IsShown()) and "yes" or "no",
+		(lootWindow and lootWindow:IsShown()) and "yes" or "no",
 		lootVerdict
 	)
 
@@ -965,6 +982,141 @@ function ns:BuildEraserContextReport()
 		lines[#lines + 1] = "Current erase candidate: (none -- no flagged items in bags)"
 	end
 
+	return table.concat(lines, "\n")
+end
+
+--------------------------------------------------------------------------------
+-- Bag Items
+--------------------------------------------------------------------------------
+
+--[[
+    One line per carried stack with the verdict every feature shares and the
+    facts behind it, for "why won't it erase this" and "why did it erase that":
+    the lists first, then the rules' reason (ns:GetRuleDeleteReason) and
+    whether its kind is unchecked, else the data row or read that kept it.
+    Quests print as done or not done, levels beside the rules level in the
+    header. Read only: nothing is requested, so an item still loading says so.
+]]
+local function QuestState(questId)
+	return string.format("%d %s", questId, ns:IsQuestCompleted(questId) and "done" or "not done")
+end
+
+local function QuestFacts(starterRow, questRow)
+	local parts = {}
+	if starterRow then
+		parts[#parts + 1] = string.format(
+			"starts quest %s (race mask %s, class mask %s)",
+			QuestState(starterRow[1]),
+			tostring(starterRow[2] or "none"),
+			tostring(starterRow[3] or "none")
+		)
+	end
+	if questRow then
+		local states = {}
+		for _, questId in ipairs(questRow) do
+			states[#states + 1] = QuestState(questId)
+		end
+		parts[#parts + 1] = "junk once any of these quests is done: " .. table.concat(states, ", ")
+	end
+	return table.concat(parts, "; ")
+end
+
+-- reason is the rules' own, nil when they kept the item.
+local function WhiteGearFacts(itemId, reason)
+	if reason then
+		return "white gear"
+	elseif (ns.KEEP_EQUIPMENT or {})[itemId] then
+		return "white gear on the always-keep list"
+	end
+	local verdict = ns:GetWhiteGearVerdict(itemId)
+	if verdict == nil then
+		return "white, its stats still loading"
+	elseif verdict then
+		return "white gear, its slot tooltip unreadable"
+	end
+	return "white, but not gear the white-gear rule takes"
+end
+
+-- What the rules read about an item, in the order they read it (GetRuleDeleteReason in Features/Junk-Rules.lua).
+local function RuleFacts(itemId, rarity, sellPrice, reason)
+	local starterRow = (ns.ALLOWED_DELETE_QUEST_STARTING_ITEMS or {})[itemId]
+	local questRow = (ns.ALLOWED_DELETE_QUEST_ITEMS or {})[itemId]
+	local meatFishRow = (ns.ALLOWED_DELETE_MEAT_FISH or {})[itemId]
+	local consumableRow = (ns.ALLOWED_DELETE_CONSUMABLES or {})[itemId]
+	local ammoRow = (ns.ALLOWED_DELETE_AMMO or {})[itemId]
+	if starterRow or questRow then
+		return QuestFacts(starterRow, questRow)
+	elseif meatFishRow then
+		return "meat or fish, level " .. tostring(meatFishRow[1])
+	elseif consumableRow then
+		return string.format(
+			"food or drink, use level %s%s",
+			tostring(consumableRow[1]),
+			consumableRow[2] and ", always kept" or ""
+		)
+	elseif ammoRow then
+		return "ammo, next vendor tier at level " .. tostring(ammoRow[2] or "none")
+	elseif (rarity == 0 or rarity == 1) and (sellPrice or 0) == 0 then
+		return "no vendor price"
+	elseif rarity == 1 then
+		return WhiteGearFacts(itemId, reason)
+	elseif rarity == 0 then
+		return "gray"
+	end
+	return "no rule covers it"
+end
+
+local function StackVerdict(info, bag, slot)
+	local itemId = info.itemID
+	if ns:IsIgnored(itemId) then
+		return "PROTECTED (Protect List)"
+	end
+	local name, _, rarity, _, _, _, _, _, _, _, sellPrice = C_Item.GetItemInfo(info.hyperlink)
+	if not name then
+		return "LOADING (item data not here yet)"
+	end
+	local reason = ns:GetRuleDeleteReason(itemId, rarity, sellPrice, bag, slot)
+	if reason == "manual" then
+		return "JUNK manual (Erase List)"
+	end
+	local facts = RuleFacts(itemId, rarity, sellPrice, reason)
+	if not reason then
+		return "KEPT (" .. facts .. ")"
+	elseif not ns:IsJunkKind(reason) then
+		return string.format("KEPT (%s is unchecked; %s)", reason, facts)
+	elseif ns:IsOverValueCap((sellPrice or 0) * (info.stackCount or 1), reason) then
+		return string.format("JUNK %s, over the value cap so never erased (%s)", reason, facts)
+	end
+	return string.format("JUNK %s (%s)", reason, facts)
+end
+
+function ns:BuildBagItemsReport()
+	local lines = { GetClientHeader(), "" }
+	if not ns.db then
+		lines[#lines + 1] = "(database not loaded)"
+		return table.concat(lines, "\n")
+	end
+	lines[#lines + 1] = string.format("Rules level: %d", ns:GetJunkRulesLevel())
+	lines[#lines + 1] = "bag:slot, item, count, quality, vendor price each, verdict"
+	for _, bag in ipairs(ns.CARRIED_BAGS) do
+		for slot = 1, C_Container.GetContainerNumSlots(bag) or 0 do
+			local info = C_Container.GetContainerItemInfo(bag, slot)
+			if info and info.hyperlink then
+				local name, _, rarity, _, _, _, _, _, _, _, sellPrice = C_Item.GetItemInfo(info.hyperlink)
+				lines[#lines + 1] = string.format(
+					"%d:%d %s (%s) x%d, quality %s, %s copper: %s",
+					bag,
+					slot,
+					(tostring(name or "?"):gsub("|", "||")),
+					tostring(info.itemID),
+					info.stackCount or 1,
+					tostring(rarity or info.quality),
+					tostring(sellPrice or "?"),
+					StackVerdict(info, bag, slot)
+				)
+			end
+		end
+	end
 	return table.concat(lines, "\n")
 end
 
@@ -1021,14 +1173,17 @@ function ns:BuildMerchantBankContextReport()
 	lines[#lines + 1] = "  Selling: " .. YesNo(selling)
 	lines[#lines + 1] = "  Waiting for combat to end: " .. YesNo(vendPending)
 	lines[#lines + 1] = string.format("  Passes used: %d of %d", vendPasses, maxVendPasses)
+	lines[#lines + 1] = string.format("  Item-data retries used: %d of %d", ns:GetAutoVendRetryState())
 	-- With the switch on, a visit stops once this many distinct sales would push the first off the buyback tab.
 	local visitSales, buybackCap = ns:GetBuybackSafeState()
 	lines[#lines + 1] = string.format(
-		"  Buyback-Safe Selling: %s, sold this visit %d of %d",
+		"  Buyback-Safe Selling: %s, tried to sell this visit %d of %d",
 		YesNo(profile.autoVendBuybackSafeEnabled),
 		visitSales,
 		buybackCap
 	)
+	-- Tries with nothing confirmed is a merchant that takes the call without buying.
+	lines[#lines + 1] = "  Confirmed sold this visit: " .. ns:GetConfirmedSaleCount()
 	local bags = TallyContainers(ns.CARRIED_BAGS)
 	lines[#lines + 1] = string.format(
 		"  Would sell now: %d stacks for %d copper; %d flagged stacks have no vendor price, %d still loading",
@@ -1076,6 +1231,7 @@ function ns:BuildMerchantBankContextReport()
 	local bankOpen = ns:IsBankOpen()
 	lines[#lines + 1] = "  Bank window open: " .. YesNo(bankOpen)
 	lines[#lines + 1] = "  Retrieving: " .. YesNo(ns:IsBankRetrieving())
+	lines[#lines + 1] = string.format("  Item-data retries used: %d of %d", ns:GetBankRetryState())
 	-- The threshold is held back only while Bag-Space Warnings are on; see GetMoveBudget.
 	lines[#lines + 1] = string.format(
 		"  Move budget now: %d (free bag slots %s, less %d held for the bag-space warning)",
@@ -1283,13 +1439,6 @@ function ns:BuildDisplayContextReport()
 		profileName,
 		tostring(type(savedMinimap) == "table" and savedMinimap.minimapPos or nil)
 	)
-	-- Login moves a pre-profile global.minimap into the profiles (Features/Core.lua), so "yes" means it never ran.
-	local savedGlobal = type(saved) == "table" and saved.global
-	lines[#lines + 1] = string.format(
-		"%s.global.minimap still present: %s",
-		ns.SAVED_VARIABLES_NAME,
-		tostring(type(savedGlobal) == "table" and savedGlobal.minimap ~= nil)
-	)
 
 	return table.concat(lines, "\n")
 end
@@ -1307,6 +1456,14 @@ ns.DIAGNOSTIC_REPORTS_OWN = {
 			description = "Shows your character and profile, every switch that can stop an erase, how item tooltips hook in, your key bindings, what your bags hold, list sizes and the item the eraser would take next.",
 			build = function()
 				return ns:BuildEraserContextReport()
+			end,
+		},
+		{
+			id = "bagItems",
+			title = "Bag Items",
+			description = "Shows every stack in your bags with whether it counts as junk and why. Best for 'why won't it erase this' reports.",
+			build = function()
+				return ns:BuildBagItemsReport()
 			end,
 		},
 		{
@@ -1528,7 +1685,10 @@ ns.DIAGNOSTIC_DATA_SOURCES = {
 				table = "ALLOWED_DELETE_CONSUMABLES",
 				kind = "item",
 				rowId = KeyIsId,
-				dataColumns = { { "DATA_USE_LEVEL", RowField(1) } },
+				dataColumns = {
+					{ "DATA_USE_LEVEL", RowField(1) },
+					{ "DATA_ALWAYS_KEPT", RowField(2) },
+				},
 			},
 		},
 	},

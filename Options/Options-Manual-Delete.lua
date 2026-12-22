@@ -49,5 +49,6 @@ function ns.BuildManualDeleteOptions(args)
 				ns.RefreshSettings()
 			end,
 		},
+		title = L["OPTIONS_MANUAL_DELETE_HEADER"],
 	})
 end

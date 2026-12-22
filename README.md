@@ -9,7 +9,7 @@ Delete and auto-sell junk to free up bag space. Erase completed quest items, out
 <img width="800" alt="README-Infographic-Erasing" src="https://github.com/user-attachments/assets/5f6b57bf-deb4-40f5-9b9a-b8246c59c4af" />
 
 * **One Click, One Free Slot** // The mini-map button wears the icon of your cheapest junk. Hover it and pick Erase, or press your key, and it's gone.
-* **Room for That Drop** // Bags full at the loot window? A button right under it erases your cheapest junk so the loot fits.
+* **Room for That Drop** // Bags full at the loot window? A button right beside it erases your cheapest junk so the loot fits.
 * **Knows What's Junk** // Completed quest items, quest starters you can never take, outgrown food, drink and ammo, white gear, and grays.
 * **Your Lists Win** // Anything on your Erase List always goes, and anything on your Protect List always stays. Pick which kinds of junk count, too.
 * **Safety First** // Never touches green-or-better gear or quest items you still need, and nothing is erased in combat.

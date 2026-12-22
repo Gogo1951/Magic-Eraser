@@ -34,6 +34,7 @@ L["BAGS_FULL_NUDGE"] = "Le tue borse sono quasi piene. Ti restano %d slot."
 L["BAGS_FULL_NUDGE_ONE"] = "Le tue borse sono quasi piene. Ti resta 1 slot."
 L["BAGS_FULL_JUNK"] = "Le tue borse sono piene, ma hai %d slot occupati da spazzatura."
 L["BAGS_FULL_JUNK_ONE"] = "Le tue borse sono piene, ma hai 1 slot occupato da spazzatura."
+L["LOOT_ERASE_TITLE"] = "Elimina il minor valore"
 L["LOOT_ERASE_BUTTON"] = "Elimina %s"
 L["CURSOR_TOO_FAST"] = "Piano! Stai cliccando più velocemente di quanto il gioco possa eliminare gli oggetti."
 L["ERASE_CANDIDATE_CHANGED"] =
@@ -199,7 +200,7 @@ L["OPTIONS_VERSION"] = "Versione %s"
 --------------------------------------------------------------------------------
 
 L["TAB_ERASING_DESCRIPTION"] =
-	"Ogni Elimina rimuove la spazzatura di minor valore nelle tue borse, una pila alla volta."
+	"Ogni Elimina rimuove la spazzatura di minor valore nelle tue borse, una pila alla volta. Elimina dal pulsante della minimappa, con un tasto o dalla finestra del bottino quando le tue borse sono piene."
 L["TAB_ERASING_RESTORE_NOTE"] =
 	"Nota: quasi tutto ciò che elimini per errore può ancora essere recuperato tramite il servizio di Ripristino oggetti di Blizzard!"
 
@@ -214,7 +215,7 @@ L["OPTIONS_KIND_STARTER_DESCRIPTION"] =
 	"Oggetti che avviano una missione che la tua razza o classe non potrà mai accettare."
 L["OPTIONS_KIND_FOOD"] = "Cibo e bevande superati"
 L["OPTIONS_KIND_FOOD_DESCRIPTION"] =
-	"Cibo e bevande quando superi di dieci livelli il livello richiesto. Pane e acqua iniziali se ne vanno al livello 5."
+	"Cibo e bevande quando superi di dieci livelli il livello richiesto. Pane e acqua iniziali se ne vanno al livello 5. Il cibo e le bevande migliori del gioco, e i migliori venduti dai mercanti, vengono sempre conservati."
 L["OPTIONS_KIND_AMMO"] = "Frecce e proiettili superati"
 L["OPTIONS_KIND_AMMO_DESCRIPTION"] =
 	"Frecce e proiettili non appena puoi usarne un tipo migliore venduto dai mercanti. Le migliori munizioni da mercante per il tuo livello non vengono mai eliminate."
@@ -262,14 +263,14 @@ L["OPTIONS_ERASE_CONFIRM_HEADER"] = "Conferma eliminazione"
 L["OPTIONS_ERASE_CONFIRM_DESCRIPTION"] = "Chiede Sì o No prima di eliminare qualsiasi cosa."
 L["OPTIONS_ENABLE_ERASE_CONFIRM"] = "Abilita conferma eliminazione"
 L["OPTIONS_ENABLE_ERASE_CONFIRM_DESCRIPTION"] =
-	"Mostra un Sì o No prima di ogni eliminazione, dal pulsante della minimappa o dal tasto assegnato, inclusi gli oggetti nella tua Lista eliminazione."
+	"Mostra un Sì o No prima di ogni eliminazione, dal pulsante della minimappa, dal tasto assegnato o dalla finestra del bottino, inclusi gli oggetti nella tua Lista eliminazione."
 
 --------------------------------------------------------------------------------
 -- Options: Merchant & Bank Panel
 --------------------------------------------------------------------------------
 
 L["TAB_MERCHANT_BANK_DESCRIPTION"] =
-	"Vende la tua spazzatura non appena apri la finestra di un mercante, e riporta nelle borse la spazzatura che hai in banca perché venga venduta insieme. Niente di ciò che è nella tua Lista protetti viene toccato."
+	"Vende la tua spazzatura non appena apri la finestra di un mercante, ripara lì il tuo equipaggiamento se lo desideri e riporta nelle borse la spazzatura che hai in banca perché venga venduta insieme. Niente di ciò che è nella tua Lista protetti viene toccato."
 
 -- Auto-Vend
 L["OPTIONS_ENABLE_AUTO_VEND"] = "Abilita Vendita automatica"
@@ -278,6 +279,7 @@ L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 L["OPTIONS_AUTO_VEND_SUMMARY"] = "Riepilogo in chat"
 L["OPTIONS_AUTO_VEND_LINE_ITEM"] = "Ogni vendita in chat"
 L["OPTIONS_AUTO_VEND_REPORT_OFF"] = "Nessun resoconto in chat"
+L["OPTIONS_AUTO_VEND_REPORT_TITLE"] = "Resoconto in chat"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE"] = "Vendita sicura per il riacquisto"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE_DESCRIPTION"] =
 	"Ferma ogni visita al mercante a 12 vendite, così tutto ciò che la Vendita automatica ha venduto si può ancora riacquistare. Il resto si vende al prossimo mercante."
@@ -293,6 +295,8 @@ L["OPTIONS_ENABLE_BANK_RETRIEVAL_DESCRIPTION"] =
 	"Attiva o disattiva il Prelievo dalla banca. Non preleva mai più di quanto possano contenere i tuoi slot borse liberi."
 L["OPTIONS_BANK_CUSHION_NOTE"] = "Lascia liberi %d slot borse, perché gli Avvisi di spazio nelle borse sono attivi."
 L["OPTIONS_BANK_CUSHION_NOTE_ONE"] = "Lascia libero 1 slot borsa, perché gli Avvisi di spazio nelle borse sono attivi."
+
+-- Auto-Repair
 L["OPTIONS_AUTO_REPAIR_HEADER"] = "Riparazione automatica"
 L["OPTIONS_AUTO_REPAIR_DESCRIPTION"] =
 	"Ripara il tuo equipaggiamento con il tuo oro quando parli con un mercante che può farlo. Se non puoi pagare tutto il conto, il tuo equipaggiamento resta com'è. Tieni premuto Maiusc mentre apri il mercante per saltarla."
@@ -335,6 +339,8 @@ L["OPTIONS_ENABLE_BAGS_FULL_WARNINGS_DESCRIPTION"] = "Attiva o disattiva il cont
 L["OPTIONS_BAGS_FULL_THRESHOLD"] = "Soglia di slot liberi"
 L["OPTIONS_BAGS_FULL_THRESHOLD_DESCRIPTION"] =
 	"Quanti slot liberi fanno partire il conto alla rovescia. Mentre gli avvisi sono attivi, anche il Prelievo dalla banca lascia liberi altrettanti slot."
+
+-- Junk Item Tooltips
 L["OPTIONS_TOOLTIPS_HEADER"] = "Tooltip degli oggetti spazzatura"
 L["OPTIONS_TOOLTIPS_DESCRIPTION"] =
 	"Aggiunge una riga al tooltip di ogni oggetto nelle tue borse che dice perché Magic Eraser lo eliminerebbe, o quale Lista protetti lo tiene al sicuro."
@@ -376,7 +382,7 @@ L["OPTIONS_PROTECT_PROMOTE_DESCRIPTION"] =
 --------------------------------------------------------------------------------
 
 L["OPTIONS_ERASE_DESCRIPTION"] =
-	"Gli oggetti in una Lista eliminazione sono sempre spazzatura, qualunque sia il loro valore. Vengono eliminati dal pulsante della minimappa e venduti ai mercanti. La tua Lista protetti ha comunque la precedenza, e le righe su cui prevale mostrano Protetto."
+	"Gli oggetti in una Lista eliminazione sono sempre spazzatura, qualunque sia il loro valore. Vengono eliminati e venduti come qualsiasi altra spazzatura. La tua Lista protetti ha comunque la precedenza, e le righe su cui prevale mostrano Protetto."
 L["OPTIONS_ERASE_PROMOTE_DESCRIPTION"] =
 	"Sposta questo oggetto nella lista Tutti i personaggi, così viene eliminato su ogni personaggio, anche su quelli per cui non era mai stato aggiunto."
 L["OPTIONS_LIST_PROTECTED_TAG"] = "Protetto"

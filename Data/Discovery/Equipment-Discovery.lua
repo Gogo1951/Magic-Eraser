@@ -14,8 +14,10 @@ ns.KEEP_EQUIPMENT = {
 	[23323] = true, -- Crown of the Fire Festival
 	[6836] = true, -- Dress Shoes
 	[23324] = true, -- Mantle of the Fire Festival
+	[10036] = true, -- Tuxedo Jacket
 	[10035] = true, -- Tuxedo Pants
 	[10040] = true, -- White Wedding Dress
+	[6787] = true, -- White Woolen Dress
 	[7996] = true, -- Worn Fishing Hat
 
 	--------------------------------------------------------------------------------
@@ -49,7 +51,7 @@ ns.KEEP_EQUIPMENT = {
 How We Got the Data
 
 Last Validated
-	2026-12-10, wago.tools, Season of Discovery 1.15.9.71313
+	2026-12-22, wago.tools, Season of Discovery 1.15.9.71313
 
 Notes
 	- White weapons and armor are judged by rule in Features/Junk-Rules.lua, the way grays are, so this file lists no junk at all: only the white gear that rule would wrongly erase. The rule checks this table before anything else.
@@ -58,6 +60,7 @@ Notes
 	- QUEST TURN-INS: the rule can't see quest data, so a white item a quest takes back would be erased or sold before the player hands it in. A row here keeps it for good. One Quest-Items also lists still goes once its quest is done: that check runs first, so this table never sees it.
 	- Copied from the Classic Era list until Season of Discovery has its own.
 	- The QUEST TURN-INS rows are Wowhead's white quest turn-in gear with a sell price for this client, from the listing below, read 2026-10-02.
+	- Tuxedo Jacket (10036) and White Woolen Dress (6787) added 2026-12-22, both made by tailors: the jacket has an Equip: effect (Sharp Dresser), and the dress is white cloth formal wear with real armor and nothing else to go on.
 
 SQL (CMaNGOS)
 	TODO: Add SQL Query
@@ -68,6 +71,8 @@ Wowhead
 wago.tools
 	https://wago.tools/db2/Item?build=1.15.9.71313
 	https://wago.tools/db2/ItemSparse?build=1.15.9.71313
+	https://wago.tools/db2/ItemEffect?build=1.15.9.71313
+	https://wago.tools/db2/SpellEffect?build=1.15.9.71313
 
 QuestieDB
 	None.

@@ -32,6 +32,7 @@ L["BAGS_FULL_NUDGE"] = "가방이 거의 찼습니다. %d칸 남았습니다."
 L["BAGS_FULL_NUDGE_ONE"] = "가방이 거의 찼습니다. 1칸 남았습니다."
 L["BAGS_FULL_JUNK"] = "가방이 가득 찼지만, 잡동사니가 %d칸을 차지하고 있습니다."
 L["BAGS_FULL_JUNK_ONE"] = "가방이 가득 찼지만, 잡동사니가 1칸을 차지하고 있습니다."
+L["LOOT_ERASE_TITLE"] = "최저가 삭제"
 L["LOOT_ERASE_BUTTON"] = "%s 삭제"
 L["CURSOR_TOO_FAST"] =
 	"천천히 하세요! 게임이 아이템을 삭제하는 속도보다 빠르게 클릭하고 있습니다."
@@ -84,7 +85,7 @@ L["NO_VALUE"] = "가치 없음"
 L["MENU_TOGGLE"] = "전환"
 L["ACTION_ERASE"] = "삭제"
 L["ACTION_PROTECT"] = "보호"
-L["ACTION_CLEAR_PROTECT_LIST"] = "보호 목록 초기화"
+L["ACTION_CLEAR_PROTECT_LIST"] = "보호 목록 비우기"
 L["MENU_OPTIONS"] = "Magic Eraser 옵션"
 L["MENU_ON"] = "켜짐"
 L["MENU_OFF"] = "꺼짐"
@@ -199,7 +200,8 @@ L["OPTIONS_VERSION"] = "버전 %s"
 -- Options: Erasing Panel
 --------------------------------------------------------------------------------
 
-L["TAB_ERASING_DESCRIPTION"] = "삭제할 때마다 가방에서 가장 싼 잡동사니를 한 묶음씩 없앱니다."
+L["TAB_ERASING_DESCRIPTION"] =
+	"삭제할 때마다 가방에서 가장 싼 잡동사니를 한 묶음씩 없앱니다. 미니맵 버튼이나 단축키로, 또는 가방이 가득 찼을 때 전리품 창에서 삭제하세요."
 L["TAB_ERASING_RESTORE_NOTE"] =
 	"참고: 실수로 삭제한 아이템은 대부분 블리자드의 아이템 복구 서비스로 되찾을 수 있습니다!"
 
@@ -215,7 +217,7 @@ L["OPTIONS_KIND_STARTER_DESCRIPTION"] =
 	"내 종족이나 직업으로는 절대 수락할 수 없는 퀘스트를 시작하는 아이템입니다."
 L["OPTIONS_KIND_FOOD"] = "저레벨 음식 및 음료"
 L["OPTIONS_KIND_FOOD_DESCRIPTION"] =
-	"요구 레벨보다 10레벨 이상 높아진 음식과 음료입니다. 초보자용 빵과 물은 5레벨에 삭제됩니다."
+	"요구 레벨보다 10레벨 이상 높아진 음식과 음료입니다. 초보자용 빵과 물은 5레벨에 삭제됩니다. 게임에서 가장 좋은 음식과 음료, 그리고 상인이 파는 가장 좋은 음식과 음료는 항상 보관합니다."
 L["OPTIONS_KIND_AMMO"] = "저레벨 화살 및 탄환"
 L["OPTIONS_KIND_AMMO_DESCRIPTION"] =
 	"상인이 파는 더 좋은 종류를 사용할 수 있게 된 화살과 탄환입니다. 현재 레벨에 맞는 최고의 상인 판매 탄약은 절대 삭제하지 않습니다."
@@ -264,14 +266,14 @@ L["OPTIONS_ERASE_CONFIRM_HEADER"] = "삭제 확인"
 L["OPTIONS_ERASE_CONFIRM_DESCRIPTION"] = "무엇이든 삭제하기 전에 예/아니오를 묻습니다."
 L["OPTIONS_ENABLE_ERASE_CONFIRM"] = "삭제 확인 활성화"
 L["OPTIONS_ENABLE_ERASE_CONFIRM_DESCRIPTION"] =
-	"미니맵 버튼이나 단축키로 삭제할 때마다 삭제하기 전에 예/아니오를 표시하며, 삭제 목록에 있는 아이템도 마찬가지입니다."
+	"미니맵 버튼, 단축키, 전리품 창 중 어디서 삭제하든 삭제하기 전에 매번 예/아니오를 표시하며, 삭제 목록에 있는 아이템도 마찬가지입니다."
 
 --------------------------------------------------------------------------------
 -- Options: Merchant & Bank Panel
 --------------------------------------------------------------------------------
 
 L["TAB_MERCHANT_BANK_DESCRIPTION"] =
-	"상인 창을 여는 즉시 잡동사니를 판매하고, 은행에 있는 잡동사니도 가방으로 가져와 함께 처리합니다. 보호 목록에 있는 아이템은 건드리지 않습니다."
+	"상인 창을 여는 즉시 잡동사니를 판매하고, 원하면 그 자리에서 장비를 수리하며, 은행에 있는 잡동사니도 가방으로 가져와 함께 처리합니다. 보호 목록에 있는 아이템은 건드리지 않습니다."
 
 -- Auto-Vend
 L["OPTIONS_ENABLE_AUTO_VEND"] = "자동 판매 활성화"
@@ -280,6 +282,7 @@ L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 L["OPTIONS_AUTO_VEND_SUMMARY"] = "대화창에 요약"
 L["OPTIONS_AUTO_VEND_LINE_ITEM"] = "대화창에 모든 판매"
 L["OPTIONS_AUTO_VEND_REPORT_OFF"] = "대화창 보고 없음"
+L["OPTIONS_AUTO_VEND_REPORT_TITLE"] = "대화창 보고"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE"] = "재구매 안전 판매"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE_DESCRIPTION"] =
 	"상인 방문마다 12번 판매하면 멈춰서, 자동 판매가 판 물건을 모두 다시 살 수 있게 합니다. 나머지는 다음 상인에게서 판매합니다."
@@ -295,6 +298,8 @@ L["OPTIONS_ENABLE_BANK_RETRIEVAL_DESCRIPTION"] =
 	"은행에서 가져오기를 켜거나 끕니다. 빈 가방 칸에 들어갈 만큼만 가져옵니다."
 L["OPTIONS_BANK_CUSHION_NOTE"] = "가방 공간 경고가 켜져 있으므로 가방 %d칸을 비워 둡니다."
 L["OPTIONS_BANK_CUSHION_NOTE_ONE"] = "가방 공간 경고가 켜져 있으므로 가방 1칸을 비워 둡니다."
+
+-- Auto-Repair
 L["OPTIONS_AUTO_REPAIR_HEADER"] = "자동 수리"
 L["OPTIONS_AUTO_REPAIR_DESCRIPTION"] =
 	"수리할 수 있는 상인과 대화하면 내 골드로 장비를 수리합니다. 전체 비용을 낼 수 없으면 장비를 그대로 둡니다. 상인 창을 열 때 Shift를 누르고 있으면 건너뜁니다."
@@ -337,6 +342,8 @@ L["OPTIONS_ENABLE_BAGS_FULL_WARNINGS_DESCRIPTION"] = "대화창 카운트다운�
 L["OPTIONS_BAGS_FULL_THRESHOLD"] = "빈 칸 기준값"
 L["OPTIONS_BAGS_FULL_THRESHOLD_DESCRIPTION"] =
 	"카운트다운을 시작할 빈 칸 수입니다. 경고가 켜져 있는 동안 은행에서 가져오기도 이만큼의 칸을 비워 둡니다."
+
+-- Junk Item Tooltips
 L["OPTIONS_TOOLTIPS_HEADER"] = "잡동사니 아이템 툴팁"
 L["OPTIONS_TOOLTIPS_DESCRIPTION"] =
 	"가방에 있는 각 아이템의 툴팁에 Magic Eraser가 그 아이템을 삭제할 이유, 또는 어느 보호 목록이 지켜 주는지 알려 주는 줄을 추가합니다."
@@ -378,7 +385,7 @@ L["OPTIONS_PROTECT_PROMOTE_DESCRIPTION"] =
 --------------------------------------------------------------------------------
 
 L["OPTIONS_ERASE_DESCRIPTION"] =
-	"삭제 목록에 있는 아이템은 가치와 상관없이 항상 잡동사니입니다. 미니맵 버튼으로 삭제되고 상인에게 판매됩니다. 보호 목록이 여전히 우선하며, 보호 목록에 밀린 줄에는 보호됨이라고 표시됩니다."
+	"삭제 목록에 있는 아이템은 가치와 상관없이 항상 잡동사니입니다. 다른 잡동사니와 똑같이 삭제되고 판매됩니다. 보호 목록이 여전히 우선하며, 보호 목록에 밀린 줄에는 보호됨이라고 표시됩니다."
 L["OPTIONS_ERASE_PROMOTE_DESCRIPTION"] =
 	"이 아이템을 모든 캐릭터 목록으로 옮겨, 추가한 적 없는 캐릭터를 포함해 모든 캐릭터에서 삭제합니다."
 L["OPTIONS_LIST_PROTECTED_TAG"] = "보호됨"

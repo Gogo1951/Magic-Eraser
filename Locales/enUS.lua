@@ -32,6 +32,7 @@ L["BAGS_FULL_NUDGE"] = "Your bags are nearly full. You have %d slots remaining."
 L["BAGS_FULL_NUDGE_ONE"] = "Your bags are nearly full. You have 1 slot remaining."
 L["BAGS_FULL_JUNK"] = "Your bags are full, but you have %d slots full of junk."
 L["BAGS_FULL_JUNK_ONE"] = "Your bags are full, but you have 1 slot full of junk."
+L["LOOT_ERASE_TITLE"] = "Erase Lowest"
 L["LOOT_ERASE_BUTTON"] = "Erase %s"
 L["CURSOR_TOO_FAST"] = "Slow down! You're clicking faster than the game can erase items."
 L["ERASE_CANDIDATE_CHANGED"] =
@@ -192,7 +193,8 @@ L["OPTIONS_VERSION"] = "Version %s"
 -- Options: Erasing Panel
 --------------------------------------------------------------------------------
 
-L["TAB_ERASING_DESCRIPTION"] = "Each Erase takes the cheapest junk in your bags, one stack at a time."
+L["TAB_ERASING_DESCRIPTION"] =
+	"Each Erase takes the cheapest junk in your bags, one stack at a time. Erase from the mini-map button, with a key, or from the loot window when your bags are full."
 L["TAB_ERASING_RESTORE_NOTE"] =
 	"FYI: Nearly anything erased by mistake can still be recovered through Blizzard's Item Restoration service!"
 
@@ -206,7 +208,7 @@ L["OPTIONS_KIND_STARTER"] = "Dead-End Quest Starters"
 L["OPTIONS_KIND_STARTER_DESCRIPTION"] = "Items that start a quest your race or class can never take."
 L["OPTIONS_KIND_FOOD"] = "Outgrown Food & Drink"
 L["OPTIONS_KIND_FOOD_DESCRIPTION"] =
-	"Food and drink once you're ten levels past the level they need. Starter bread and water go at level 5."
+	"Food and drink once you're ten levels past the level they need. Starter bread and water go at level 5. The best food and drink in the game, and the best sold by merchants, are always kept."
 L["OPTIONS_KIND_AMMO"] = "Outgrown Arrows & Bullets"
 L["OPTIONS_KIND_AMMO_DESCRIPTION"] =
 	"Arrows and bullets the moment you can use a better kind sold by merchants. The best merchant ammo for your level is never erased."
@@ -252,14 +254,14 @@ L["OPTIONS_ERASE_CONFIRM_HEADER"] = "Erase Confirmation"
 L["OPTIONS_ERASE_CONFIRM_DESCRIPTION"] = "Asks Yes or No before anything is erased."
 L["OPTIONS_ENABLE_ERASE_CONFIRM"] = "Enable Erase Confirmation"
 L["OPTIONS_ENABLE_ERASE_CONFIRM_DESCRIPTION"] =
-	"Shows a Yes or No before every erase, from the mini-map button or the key binding, including items on your Erase List."
+	"Shows a Yes or No before every erase, from the mini-map button, the key binding or the loot window, including items on your Erase List."
 
 --------------------------------------------------------------------------------
 -- Options: Merchant & Bank Panel
 --------------------------------------------------------------------------------
 
 L["TAB_MERCHANT_BANK_DESCRIPTION"] =
-	"Sells your junk the moment you open a merchant, and brings junk in your bank back to your bags to go with it. Nothing on your Protect List is touched."
+	"Sells your junk the moment you open a merchant, repairs your gear there if you like, and brings junk in your bank back to your bags to go with it. Nothing on your Protect List is touched."
 
 -- Auto-Vend
 L["OPTIONS_ENABLE_AUTO_VEND"] = "Enable Auto-Vend"
@@ -268,6 +270,7 @@ L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 L["OPTIONS_AUTO_VEND_SUMMARY"] = "Summary in Chat"
 L["OPTIONS_AUTO_VEND_LINE_ITEM"] = "Every Sale in Chat"
 L["OPTIONS_AUTO_VEND_REPORT_OFF"] = "No Chat Report"
+L["OPTIONS_AUTO_VEND_REPORT_TITLE"] = "Chat Report"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE"] = "Buyback-Safe Selling"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE_DESCRIPTION"] =
 	"Stops each merchant visit at 12 sales, so everything Auto-Vend sold can still be bought back. The rest sells at your next merchant."
@@ -283,6 +286,8 @@ L["OPTIONS_ENABLE_BANK_RETRIEVAL_DESCRIPTION"] =
 	"Turns Bank Retrieval on or off. It never pulls more than your free bag slots can hold."
 L["OPTIONS_BANK_CUSHION_NOTE"] = "Leaves %d bag slots free, because Bag-Space Warnings are on."
 L["OPTIONS_BANK_CUSHION_NOTE_ONE"] = "Leaves 1 bag slot free, because Bag-Space Warnings are on."
+
+-- Auto-Repair
 L["OPTIONS_AUTO_REPAIR_HEADER"] = "Auto-Repair"
 L["OPTIONS_AUTO_REPAIR_DESCRIPTION"] =
 	"Repairs your gear when you talk to a merchant who can, with your own gold. If you can't cover the whole bill, it leaves your gear alone. Hold Shift as the merchant opens to skip it."
@@ -324,6 +329,8 @@ L["OPTIONS_ENABLE_BAGS_FULL_WARNINGS_DESCRIPTION"] = "Turns the chat countdown o
 L["OPTIONS_BAGS_FULL_THRESHOLD"] = "Free-Slot Threshold"
 L["OPTIONS_BAGS_FULL_THRESHOLD_DESCRIPTION"] =
 	"How many free slots start the countdown. While warnings are on, Bank Retrieval also leaves this many slots free."
+
+-- Junk Item Tooltips
 L["OPTIONS_TOOLTIPS_HEADER"] = "Junk Item Tooltips"
 L["OPTIONS_TOOLTIPS_DESCRIPTION"] =
 	"Adds a line to the tooltip of each item in your bags saying why Magic Eraser would erase it, or which Protect List keeps it safe."
@@ -363,7 +370,7 @@ L["OPTIONS_PROTECT_PROMOTE_DESCRIPTION"] = "Moves this item to the All Character
 --------------------------------------------------------------------------------
 
 L["OPTIONS_ERASE_DESCRIPTION"] =
-	"Items on an Erase List are always junk, whatever they're worth. They're erased by the mini-map button and sold at merchants. Your Protect List still wins, and a row it overrules says Protected."
+	"Items on an Erase List are always junk, whatever they're worth. They're erased and sold like any other junk. Your Protect List still wins, and a row it overrules says Protected."
 L["OPTIONS_ERASE_PROMOTE_DESCRIPTION"] =
 	"Moves this item to the All Characters list, so it's erased on every character, including ones it was never added for."
 L["OPTIONS_LIST_PROTECTED_TAG"] = "Protected"

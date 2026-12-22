@@ -32,6 +32,7 @@ L["BAGS_FULL_NUDGE"] = "Deine Taschen sind fast voll. Du hast noch %d freie Plä
 L["BAGS_FULL_NUDGE_ONE"] = "Deine Taschen sind fast voll. Du hast noch 1 freien Platz."
 L["BAGS_FULL_JUNK"] = "Deine Taschen sind voll, aber %d Plätze sind mit Ramsch belegt."
 L["BAGS_FULL_JUNK_ONE"] = "Deine Taschen sind voll, aber 1 Platz ist mit Ramsch belegt."
+L["LOOT_ERASE_TITLE"] = "Geringsten Wert löschen"
 L["LOOT_ERASE_BUTTON"] = "%s löschen"
 L["CURSOR_TOO_FAST"] = "Langsamer! Du klickst schneller, als das Spiel Gegenstände löschen kann."
 L["ERASE_CANDIDATE_CHANGED"] =
@@ -200,7 +201,7 @@ L["OPTIONS_VERSION"] = "Version %s"
 --------------------------------------------------------------------------------
 
 L["TAB_ERASING_DESCRIPTION"] =
-	"Jedes Löschen entfernt den günstigsten Ramsch in deinen Taschen, einen Stapel nach dem anderen."
+	"Jedes Löschen entfernt den günstigsten Ramsch in deinen Taschen, einen Stapel nach dem anderen. Gelöscht wird über die Minikarten-Schaltfläche, per Taste oder im Beutefenster, wenn deine Taschen voll sind."
 L["TAB_ERASING_RESTORE_NOTE"] =
 	"Gut zu wissen: Fast alles, was versehentlich gelöscht wurde, lässt sich über Blizzards Gegenstandswiederherstellung zurückholen!"
 
@@ -216,7 +217,7 @@ L["OPTIONS_KIND_STARTER_DESCRIPTION"] =
 	"Gegenstände, die eine Quest starten, die dein Volk oder deine Klasse niemals annehmen kann."
 L["OPTIONS_KIND_FOOD"] = "Ausgediente Speisen und Getränke"
 L["OPTIONS_KIND_FOOD_DESCRIPTION"] =
-	"Speisen und Getränke, sobald du zehn Stufen über ihrer Mindeststufe bist. Anfängerbrot und -wasser gehen ab Stufe 5."
+	"Speisen und Getränke, sobald du zehn Stufen über ihrer Mindeststufe bist. Anfängerbrot und -wasser gehen ab Stufe 5. Die besten Speisen und Getränke im Spiel und die besten, die Händler verkaufen, werden immer behalten."
 L["OPTIONS_KIND_AMMO"] = "Ausgediente Pfeile und Kugeln"
 L["OPTIONS_KIND_AMMO_DESCRIPTION"] =
 	"Pfeile und Kugeln, sobald du eine bessere Sorte benutzen kannst, die Händler verkaufen. Die beste Händlermunition für deine Stufe wird nie gelöscht."
@@ -264,14 +265,14 @@ L["OPTIONS_ERASE_CONFIRM_HEADER"] = "Löschbestätigung"
 L["OPTIONS_ERASE_CONFIRM_DESCRIPTION"] = "Fragt Ja oder Nein, bevor etwas gelöscht wird."
 L["OPTIONS_ENABLE_ERASE_CONFIRM"] = "Löschbestätigung aktivieren"
 L["OPTIONS_ENABLE_ERASE_CONFIRM_DESCRIPTION"] =
-	"Zeigt vor jedem Löschen ein Ja oder Nein, ob über die Minikarten-Schaltfläche oder die Tastenbelegung, auch für Gegenstände auf deiner Löschliste."
+	"Zeigt vor jedem Löschen ein Ja oder Nein, ob über die Minikarten-Schaltfläche, die Tastenbelegung oder das Beutefenster, auch für Gegenstände auf deiner Löschliste."
 
 --------------------------------------------------------------------------------
 -- Options: Merchant & Bank Panel
 --------------------------------------------------------------------------------
 
 L["TAB_MERCHANT_BANK_DESCRIPTION"] =
-	"Verkauft deinen Ramsch, sobald du ein Händlerfenster öffnest, und holt Ramsch aus deiner Bank zurück in deine Taschen, damit er gleich mit verkauft wird. Nichts auf deiner Schutzliste wird angerührt."
+	"Verkauft deinen Ramsch, sobald du ein Händlerfenster öffnest, repariert dort auf Wunsch deine Ausrüstung und holt Ramsch aus deiner Bank zurück in deine Taschen, damit er gleich mit verkauft wird. Nichts auf deiner Schutzliste wird angerührt."
 
 -- Auto-Vend
 L["OPTIONS_ENABLE_AUTO_VEND"] = "Auto-Verkauf aktivieren"
@@ -280,6 +281,7 @@ L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 L["OPTIONS_AUTO_VEND_SUMMARY"] = "Zusammenfassung im Chat"
 L["OPTIONS_AUTO_VEND_LINE_ITEM"] = "Jeder Verkauf im Chat"
 L["OPTIONS_AUTO_VEND_REPORT_OFF"] = "Kein Chatbericht"
+L["OPTIONS_AUTO_VEND_REPORT_TITLE"] = "Chatbericht"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE"] = "Rückkaufsicheres Verkaufen"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE_DESCRIPTION"] =
 	"Beendet jeden Händlerbesuch nach 12 Verkäufen, damit du alles, was der Auto-Verkauf verkauft hat, noch zurückkaufen kannst. Der Rest wird beim nächsten Händler verkauft."
@@ -295,6 +297,8 @@ L["OPTIONS_ENABLE_BANK_RETRIEVAL_DESCRIPTION"] =
 	"Schaltet die Bankentnahme ein oder aus. Sie holt nie mehr, als deine freien Taschenplätze fassen können."
 L["OPTIONS_BANK_CUSHION_NOTE"] = "Lässt %d Taschenplätze frei, weil Taschenplatz-Warnungen aktiviert sind."
 L["OPTIONS_BANK_CUSHION_NOTE_ONE"] = "Lässt 1 Taschenplatz frei, weil Taschenplatz-Warnungen aktiviert sind."
+
+-- Auto-Repair
 L["OPTIONS_AUTO_REPAIR_HEADER"] = "Auto-Reparatur"
 L["OPTIONS_AUTO_REPAIR_DESCRIPTION"] =
 	"Repariert deine Ausrüstung mit deinem eigenen Gold, wenn du mit einem Händler sprichst, der reparieren kann. Reicht dein Gold nicht für die ganze Rechnung, bleibt deine Ausrüstung unberührt. Halte beim Öffnen des Händlers Umschalt gedrückt, um sie zu überspringen."
@@ -337,6 +341,8 @@ L["OPTIONS_ENABLE_BAGS_FULL_WARNINGS_DESCRIPTION"] = "Schaltet den Countdown im 
 L["OPTIONS_BAGS_FULL_THRESHOLD"] = "Schwellenwert für freie Plätze"
 L["OPTIONS_BAGS_FULL_THRESHOLD_DESCRIPTION"] =
 	"Ab wie vielen freien Plätzen der Countdown beginnt. Solange die Warnungen aktiv sind, lässt die Bankentnahme auch so viele Plätze frei."
+
+-- Junk Item Tooltips
 L["OPTIONS_TOOLTIPS_HEADER"] = "Ramsch-Tooltips"
 L["OPTIONS_TOOLTIPS_DESCRIPTION"] =
 	"Fügt dem Tooltip jedes Gegenstands in deinen Taschen eine Zeile hinzu, die sagt, warum Magic Eraser ihn löschen würde oder welche Schutzliste ihn schützt."
@@ -379,7 +385,7 @@ L["OPTIONS_PROTECT_PROMOTE_DESCRIPTION"] =
 --------------------------------------------------------------------------------
 
 L["OPTIONS_ERASE_DESCRIPTION"] =
-	"Gegenstände auf einer Löschliste gelten immer als Ramsch, egal was sie wert sind. Sie werden über die Minikarten-Schaltfläche gelöscht und bei Händlern verkauft. Deine Schutzliste hat trotzdem Vorrang, und eine Zeile, die sie überstimmt, zeigt Geschützt an."
+	"Gegenstände auf einer Löschliste gelten immer als Ramsch, egal was sie wert sind. Sie werden wie jeder andere Ramsch gelöscht und verkauft. Deine Schutzliste hat trotzdem Vorrang, und eine Zeile, die sie überstimmt, zeigt Geschützt an."
 L["OPTIONS_ERASE_PROMOTE_DESCRIPTION"] =
 	"Verschiebt diesen Gegenstand auf die Liste für Alle Charaktere, damit er auf jedem Charakter gelöscht wird, auch auf denen, für die er nie hinzugefügt wurde."
 L["OPTIONS_LIST_PROTECTED_TAG"] = "Geschützt"

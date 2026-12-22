@@ -81,19 +81,17 @@ function ns.BuildAutoVendOptions(args)
 				ns.RefreshSettings()
 			end,
 		},
+		title = L["OPTIONS_AUTO_VEND_REPORT_TITLE"],
 	})
 
 	-- Stops each visit at the buyback tab's 12 sales (Features/Auto-Vend.lua).
-	args.toggleBuybackSafe = {
+	args.rowBuybackSafe = Kit.SubToggleRow(16, AutoVendOff, {
 		type = "toggle",
 		name = L["OPTIONS_AUTO_VEND_BUYBACK_SAFE"],
 		desc = L["OPTIONS_AUTO_VEND_BUYBACK_SAFE_DESCRIPTION"],
-		width = "full",
-		order = 16,
-		disabled = AutoVendOff,
 		get = Kit.Get("profile", "autoVendBuybackSafeEnabled"),
 		set = Kit.Set("profile", "autoVendBuybackSafeEnabled"),
-	}
+	})
 
 	--[[
 	    What the chosen report prints, from the real sale strings, closing the

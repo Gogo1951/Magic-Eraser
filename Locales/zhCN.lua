@@ -32,6 +32,7 @@ L["BAGS_FULL_NUDGE"] = "你的背包快满了。还剩 %d 个背包格子。"
 L["BAGS_FULL_NUDGE_ONE"] = "你的背包快满了。还剩 1 个背包格子。"
 L["BAGS_FULL_JUNK"] = "你的背包已满，但有 %d 个格子装着杂物。"
 L["BAGS_FULL_JUNK_ONE"] = "你的背包已满，但有 1 个格子装着杂物。"
+L["LOOT_ERASE_TITLE"] = "删除最低价值"
 L["LOOT_ERASE_BUTTON"] = "删除%s"
 L["CURSOR_TOO_FAST"] = "慢一点！你的点击速度超过了游戏删除物品的速度。"
 L["ERASE_CANDIDATE_CHANGED"] =
@@ -193,7 +194,8 @@ L["OPTIONS_VERSION"] = "版本 %s"
 -- Options: Erasing Panel
 --------------------------------------------------------------------------------
 
-L["TAB_ERASING_DESCRIPTION"] = "每次删除都会移除背包中最便宜的杂物，一次一组。"
+L["TAB_ERASING_DESCRIPTION"] =
+	"每次删除都会移除背包中最便宜的杂物，一次一组。可以通过小地图按钮、按键，或在背包已满时从拾取窗口删除。"
 L["TAB_ERASING_RESTORE_NOTE"] =
 	"提示：几乎所有误删的物品都仍然可以通过暴雪的物品恢复服务找回！"
 
@@ -207,7 +209,7 @@ L["OPTIONS_KIND_STARTER"] = "无法接取的任务起始物品"
 L["OPTIONS_KIND_STARTER_DESCRIPTION"] = "会开启一个你的种族或职业永远无法接取的任务的物品。"
 L["OPTIONS_KIND_FOOD"] = "已用不上的食物与饮料"
 L["OPTIONS_KIND_FOOD_DESCRIPTION"] =
-	"你的等级超过其需求等级十级后的食物和饮料。新手面包和水在 5 级时删除。"
+	"你的等级超过其需求等级十级后的食物和饮料。新手面包和水在 5 级时删除。游戏中最好的食物和饮料，以及商人出售的最好的食物和饮料，始终保留。"
 L["OPTIONS_KIND_AMMO"] = "已用不上的箭与子弹"
 L["OPTIONS_KIND_AMMO_DESCRIPTION"] =
 	"一旦你能使用商人出售的更好弹药，旧的箭和子弹就会被删除。适合你当前等级的最佳商人弹药永远不会被删除。"
@@ -255,14 +257,14 @@ L["OPTIONS_ERASE_CONFIRM_HEADER"] = "删除确认"
 L["OPTIONS_ERASE_CONFIRM_DESCRIPTION"] = "删除任何物品前先询问是或否。"
 L["OPTIONS_ENABLE_ERASE_CONFIRM"] = "启用删除确认"
 L["OPTIONS_ENABLE_ERASE_CONFIRM_DESCRIPTION"] =
-	"每次删除前都显示是或否确认，无论来自小地图按钮还是快捷键，删除列表中的物品也包括在内。"
+	"每次删除前都显示是或否确认，无论来自小地图按钮、快捷键还是拾取窗口，删除列表中的物品也包括在内。"
 
 --------------------------------------------------------------------------------
 -- Options: Merchant & Bank Panel
 --------------------------------------------------------------------------------
 
 L["TAB_MERCHANT_BANK_DESCRIPTION"] =
-	"打开商人窗口时立即出售你的杂物，并把银行里的杂物取回背包一起处理。保护列表中的物品不会被动。"
+	"打开商人窗口时立即出售你的杂物，如果你愿意还会在那里修理装备，并把银行里的杂物取回背包一起处理。保护列表中的物品不会被动。"
 
 -- Auto-Vend
 L["OPTIONS_ENABLE_AUTO_VEND"] = "启用自动售卖"
@@ -271,6 +273,7 @@ L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 L["OPTIONS_AUTO_VEND_SUMMARY"] = "聊天框显示汇总"
 L["OPTIONS_AUTO_VEND_LINE_ITEM"] = "聊天框显示每笔出售"
 L["OPTIONS_AUTO_VEND_REPORT_OFF"] = "不在聊天框显示"
+L["OPTIONS_AUTO_VEND_REPORT_TITLE"] = "聊天框报告"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE"] = "可回购出售"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE_DESCRIPTION"] =
 	"每次拜访商人最多出售 12 次，让自动售卖卖掉的物品都还能回购。其余的在下一个商人处出售。"
@@ -286,6 +289,8 @@ L["OPTIONS_ENABLE_BANK_RETRIEVAL_DESCRIPTION"] =
 	"开启或关闭银行取回。取出的物品永远不会超过你的空余背包格子所能容纳的数量。"
 L["OPTIONS_BANK_CUSHION_NOTE"] = "由于背包空间警告已开启，会保留 %d 个空余背包格子。"
 L["OPTIONS_BANK_CUSHION_NOTE_ONE"] = "由于背包空间警告已开启，会保留 1 个空余背包格子。"
+
+-- Auto-Repair
 L["OPTIONS_AUTO_REPAIR_HEADER"] = "自动修理"
 L["OPTIONS_AUTO_REPAIR_DESCRIPTION"] =
 	"与能修理的商人交谈时，用你自己的金币修理装备。如果你付不起全部费用，装备保持原样。打开商人时按住 Shift 可跳过。"
@@ -327,6 +332,8 @@ L["OPTIONS_ENABLE_BAGS_FULL_WARNINGS_DESCRIPTION"] = "开启或关闭聊天框�
 L["OPTIONS_BAGS_FULL_THRESHOLD"] = "空余格子阈值"
 L["OPTIONS_BAGS_FULL_THRESHOLD_DESCRIPTION"] =
 	"剩余多少个空余格子时开始倒数提醒。警告开启时，银行取回也会保留这么多空余格子。"
+
+-- Junk Item Tooltips
 L["OPTIONS_TOOLTIPS_HEADER"] = "杂物物品提示"
 L["OPTIONS_TOOLTIPS_DESCRIPTION"] =
 	"在背包中每件物品的鼠标提示里加一行，说明 Magic Eraser 为什么会删除它，或者哪个保护列表在保护它。"
@@ -367,7 +374,7 @@ L["OPTIONS_PROTECT_PROMOTE_DESCRIPTION"] =
 --------------------------------------------------------------------------------
 
 L["OPTIONS_ERASE_DESCRIPTION"] =
-	"删除列表中的物品无论价值多少都始终被视为杂物。它们会由小地图按钮删除，并在商人处出售。你的保护列表仍然优先，被它否决的条目会显示受保护。"
+	"删除列表中的物品无论价值多少都始终被视为杂物。它们会像其他杂物一样被删除和出售。你的保护列表仍然优先，被它否决的条目会显示受保护。"
 L["OPTIONS_ERASE_PROMOTE_DESCRIPTION"] =
 	"将此物品移到所有角色列表，使其在每个角色上都被删除，包括从未添加过它的角色。"
 L["OPTIONS_LIST_PROTECTED_TAG"] = "受保护"
