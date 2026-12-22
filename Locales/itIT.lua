@@ -215,7 +215,7 @@ L["OPTIONS_KIND_STARTER_DESCRIPTION"] =
 	"Oggetti che avviano una missione che la tua razza o classe non potrà mai accettare."
 L["OPTIONS_KIND_FOOD"] = "Cibo e bevande superati"
 L["OPTIONS_KIND_FOOD_DESCRIPTION"] =
-	"Cibo e bevande quando superi di dieci livelli il livello richiesto. Pane e acqua iniziali se ne vanno al livello 5. Il cibo e le bevande migliori del gioco, e i migliori venduti dai mercanti, vengono sempre conservati."
+	"Cibo e bevande quando superi di dieci livelli il livello richiesto. Pane e acqua iniziali se ne vanno al livello 5. Il cibo e le bevande migliori venduti dai mercanti o evocati dai maghi vengono sempre conservati."
 L["OPTIONS_KIND_AMMO"] = "Frecce e proiettili superati"
 L["OPTIONS_KIND_AMMO_DESCRIPTION"] =
 	"Frecce e proiettili non appena puoi usarne un tipo migliore venduto dai mercanti. Le migliori munizioni da mercante per il tuo livello non vengono mai eliminate."

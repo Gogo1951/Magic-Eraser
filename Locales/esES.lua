@@ -212,7 +212,7 @@ L["OPTIONS_KIND_STARTER"] = "Iniciadores de misión sin salida"
 L["OPTIONS_KIND_STARTER_DESCRIPTION"] = "Objetos que inician una misión que tu raza o clase nunca puede aceptar."
 L["OPTIONS_KIND_FOOD"] = "Comida y bebida superadas"
 L["OPTIONS_KIND_FOOD_DESCRIPTION"] =
-	"Comida y bebida en cuanto superas en diez niveles el nivel que requieren. El pan y el agua iniciales se van al nivel 5. La mejor comida y bebida del juego, y la mejor que venden los vendedores, se conservan siempre."
+	"Comida y bebida en cuanto superas en diez niveles el nivel que requieren. El pan y el agua iniciales se van al nivel 5. La mejor comida y bebida que venden los vendedores o conjuran los magos se conservan siempre."
 L["OPTIONS_KIND_AMMO"] = "Flechas y balas superadas"
 L["OPTIONS_KIND_AMMO_DESCRIPTION"] =
 	"Flechas y balas en cuanto puedes usar un tipo mejor a la venta en los vendedores. La mejor munición de vendedor para tu nivel nunca se elimina."

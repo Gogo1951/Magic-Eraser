@@ -217,7 +217,7 @@ L["OPTIONS_KIND_STARTER_DESCRIPTION"] =
 	"Gegenstände, die eine Quest starten, die dein Volk oder deine Klasse niemals annehmen kann."
 L["OPTIONS_KIND_FOOD"] = "Ausgediente Speisen und Getränke"
 L["OPTIONS_KIND_FOOD_DESCRIPTION"] =
-	"Speisen und Getränke, sobald du zehn Stufen über ihrer Mindeststufe bist. Anfängerbrot und -wasser gehen ab Stufe 5. Die besten Speisen und Getränke im Spiel und die besten, die Händler verkaufen, werden immer behalten."
+	"Speisen und Getränke, sobald du zehn Stufen über ihrer Mindeststufe bist. Anfängerbrot und -wasser gehen ab Stufe 5. Die besten Speisen und Getränke, die Händler verkaufen oder Magier herbeizaubern, werden immer behalten."
 L["OPTIONS_KIND_AMMO"] = "Ausgediente Pfeile und Kugeln"
 L["OPTIONS_KIND_AMMO_DESCRIPTION"] =
 	"Pfeile und Kugeln, sobald du eine bessere Sorte benutzen kannst, die Händler verkaufen. Die beste Händlermunition für deine Stufe wird nie gelöscht."
