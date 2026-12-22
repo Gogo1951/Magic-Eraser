@@ -209,7 +209,7 @@ L["OPTIONS_KIND_STARTER"] = "无法接取的任务起始物品"
 L["OPTIONS_KIND_STARTER_DESCRIPTION"] = "会开启一个你的种族或职业永远无法接取的任务的物品。"
 L["OPTIONS_KIND_FOOD"] = "已用不上的食物与饮料"
 L["OPTIONS_KIND_FOOD_DESCRIPTION"] =
-	"你的等级超过其需求等级十级后的食物和饮料。新手面包和水在 5 级时删除。游戏中最好的食物和饮料，以及商人出售的最好的食物和饮料，始终保留。"
+	"你的等级超过其需求等级十级后的食物和饮料。新手面包和水在 5 级时删除。商人出售或法师制造的最好的食物和饮料始终保留。"
 L["OPTIONS_KIND_AMMO"] = "已用不上的箭与子弹"
 L["OPTIONS_KIND_AMMO_DESCRIPTION"] =
 	"一旦你能使用商人出售的更好弹药，旧的箭和子弹就会被删除。适合你当前等级的最佳商人弹药永远不会被删除。"

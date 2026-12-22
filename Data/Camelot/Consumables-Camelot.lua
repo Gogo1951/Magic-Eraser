@@ -104,7 +104,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[4606] = { 15 }, -- Spongy Morel
 	[16170] = { 15 }, -- Steamed Mandu
 	[1707] = { 25 }, -- Stormwind Brie
-	[21552] = { 35 }, -- Striped Yellowtail
+	[21552] = { 35, true }, -- Striped Yellowtail
 	[260628] = { 45 }, -- Stuffed Pumpkin
 	[18633] = { 5 }, -- Styleen's Sour Suckerpop
 	[4537] = { 5 }, -- Tel'Abim Banana
@@ -124,7 +124,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[17404] = { 5 }, -- Blended Bean Brew
 	[19300] = { 35 }, -- Bottled Winterspring Water
 	[9451] = { 15 }, -- Bubbling Water
-	[8079] = { 55 }, -- Conjured Crystal Water
+	[8079] = { 55, true }, -- Conjured Crystal Water
 	[2288] = { 5 }, -- Conjured Fresh Water
 	[8077] = { 35 }, -- Conjured Mineral Water
 	[2136] = { 15 }, -- Conjured Purified Water
@@ -145,7 +145,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[1645] = { 35 }, -- Moonberry Juice
 	[8766] = { 45, true }, -- Morning Glory Dew
 	[287964] = { 45 }, -- Morning Glory Dew
-	[231778] = { 55, true }, -- Mountain Spring Water
+	[231778] = { 55 }, -- Mountain Spring Water
 	[159] = { 1 }, -- Refreshing Spring Water
 	[1708] = { 25 }, -- Sweet Nectar
 	[285359] = { 45, true }, -- Warm Apple Juice
@@ -166,7 +166,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[20225] = { 45 }, -- Highlander's Enriched Ration
 	[20226] = { 25 }, -- Highlander's Field Ration
 	[20227] = { 35 }, -- Highlander's Iron Ration
-	[262433] = { 50, true }, -- Ketharas' Hyjal Stew
+	[262433] = { 50 }, -- Ketharas' Hyjal Stew
 	[3448] = { 5 }, -- Senggin Root
 	[19060] = { 45 }, -- Warsong Gulch Enriched Ration
 	[19062] = { 25 }, -- Warsong Gulch Field Ration
@@ -217,11 +217,13 @@ Notes
 	- Item Use Level is the item level minus 10, never below 1. Where the game sets a required level, the row holds that instead.
 	- Raw fish a cooking recipe uses are in Meat-Fish-Camelot.lua instead, even though this query finds them: they go with the Outgrown Meat & Fish kind.
 	- A consumable becomes junk ten levels past its use level, or at level 5 for anything under level 5 (GetConsumableEraseLevel in Features/Junk-Rules.lua). A row marked Always Kept never does.
-	- Always Kept marks this client's best food, best water and best food-and-water, whatever the player's level: the one that restores the most, and the best a vendor sells. Among items tied for best, only vendor-sold ones are marked, unless no vendor sells any of them. Each expansion is judged on its own.
+	- Always Kept marks the best this client's vendors sell and, separately, the best its mages conjure, whatever the player's level: the best water, the best food of each type (bread, meat, cheese, fruit, mushroom, fish and so on, sorted by hand) and the best food-and-water, ties included. By the maintainer's choice (2026-12-22), an item that is neither vendor-sold nor conjured is never marked. Each expansion is judged on its own.
 	- What an item restores is its use spell's health or mana per 5 seconds over the spell's length (SpellEffect, SpellMisc, SpellDuration).
-		- Food: Conjured Cinnamon Roll restores the most (3,978 health). The best a vendor sells restores 2,688. Conjured Sweet Roll, Mixed Berries, Un'Goro Etherfruit, Savory Shen'dralar Steak, Stuffed Pumpkin and the soulbound Roasted Quail (287963) tie with it, but no vendor is known to sell them.
-		- Water: Mountain Spring Water restores the most (6,378 mana), and no vendor is known to sell it. The best a vendor sells restores 3,666: Morning Glory Dew, Freshly-Squeezed Lemonade and Warm Apple Juice.
-		- Both: Ketharas' Hyjal Stew restores the most (5,514 health and mana), and no vendor is known to sell it. The best a vendor sells is Alterac Manna Biscuit (4,410 of each).
+		- Food: the best a vendor sells restores 2,688 health, the same for every type but fish. Mixed Berries, Un'Goro Etherfruit, Savory Shen'dralar Steak, Stuffed Pumpkin and the soulbound Roasted Quail (287963) tie, but no vendor is known to sell them.
+		- Fish: Striped Yellowtail, use level 35, is the best a vendor is known to sell (one, in EG Link's build 1.60.1.71346). Spinefin Halibut (8957), the best on Classic Era, gives a Well Fed fishing buff here, so it's left out of this file like other buff food, and no vendor is known to sell it.
+		- Water: the best a vendor sells restores 3,666 mana: Morning Glory Dew, Freshly-Squeezed Lemonade and Warm Apple Juice.
+		- Conjured: Conjured Cinnamon Roll (3,978 health) and Conjured Crystal Water (5,250 mana). Mountain Spring Water (231778) restores more (6,378), but it's left over from Season of Discovery: Conjure Water Rank 8 makes it, and the book that teaches that rank there (231780) has no ItemSparse row on this client. Mages conjure no food-and-water here.
+		- Both: Alterac Manna Biscuit is the best a vendor sells. Ketharas' Hyjal Stew restores more (5,514 health and mana), but no vendor is known to sell it.
 		- Vendors: QuestieDB v1.1.15 and EG Link (https://github.com/JIVESCORP/eg-link-output-wowf, data from Efficient Games, CC BY 4.0), vendors.json for every build up to 1.60.1.71542, both read 2026-12-21.
 	- Roasted Quail 287963 and Morning Glory Dew 287964, this client's soulbound copies of 8952 and 8766, hold 45 by hand like their twins: the game sets their required level to 1, which would make them junk at level 11.
 	- Rows outside the query were added from wago.tools builds 1.60.1.70205 and 1.60.1.70291.

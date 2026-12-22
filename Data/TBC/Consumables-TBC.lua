@@ -21,7 +21,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[29451] = { 65, true }, -- Clefthoof Ribs
 	[1113] = { 5 }, -- Conjured Bread
 	[22895] = { 55 }, -- Conjured Cinnamon Roll
-	[22019] = { 65 }, -- Conjured Croissant
+	[22019] = { 65, true }, -- Conjured Croissant
 	[5349] = { 1 }, -- Conjured Muffin
 	[1487] = { 25 }, -- Conjured Pumpernickel
 	[1114] = { 15 }, -- Conjured Rye
@@ -37,7 +37,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[19225] = { 45 }, -- Deep Fried Candybar
 	[8953] = { 45 }, -- Deep Fried Plantains
 	[17119] = { 5 }, -- Deeprun Rat Kabob
-	[35710] = { 65, true }, -- Delicious Baked Ham
+	[35710] = { 65 }, -- Delicious Baked Ham
 	[4607] = { 25 }, -- Delicious Cave Mold
 	[1321] = { 5 }, -- Deprecated Broiled Sunfish
 	[4418] = { 35 }, -- Deprecated Creeper Cakes
@@ -159,7 +159,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[9451] = { 15 }, -- Bubbling Water
 	[8079] = { 55 }, -- Conjured Crystal Water
 	[2288] = { 5 }, -- Conjured Fresh Water
-	[22018] = { 65 }, -- Conjured Glacier Water
+	[22018] = { 65, true }, -- Conjured Glacier Water
 	[8077] = { 35 }, -- Conjured Mineral Water
 	[30703] = { 60 }, -- Conjured Mountain Spring Water
 	[2136] = { 15 }, -- Conjured Purified Water
@@ -199,7 +199,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[20062] = { 45 }, -- Arathi Basin Enriched Ration
 	[20063] = { 25 }, -- Arathi Basin Field Ration
 	[20064] = { 35 }, -- Arathi Basin Iron Ration
-	[34062] = { 65 }, -- Conjured Manna Biscuit
+	[34062] = { 65, true }, -- Conjured Manna Biscuit
 	[2682] = { 5 }, -- Cooked Crab Claw
 	[20222] = { 45 }, -- Defiler's Enriched Ration
 	[20223] = { 25 }, -- Defiler's Field Ration
@@ -273,11 +273,12 @@ Notes
 	- Edible Stalks holds 55 by hand: it has no required level and an item level of 0, and it casts the same food spell as the level-55 rows (Smoked Talbuk Venison, Sunspring Carp).
 	- Raw fish a cooking recipe uses are in Meat-Fish-TBC.lua instead, even though this query finds them: they go with the Outgrown Meat & Fish kind.
 	- A consumable becomes junk ten levels past its use level, or at level 5 for anything under level 5 (GetConsumableEraseLevel in Features/Junk-Rules.lua). A row marked Always Kept never does.
-	- Always Kept marks this client's best food, best water and best food-and-water, whatever the player's level: the one that restores the most, and the best a vendor sells. Among items tied for best, only vendor-sold ones are marked, unless no vendor sells any of them. Each expansion is judged on its own.
+	- Always Kept marks the best this client's vendors sell and, separately, the best its mages conjure, whatever the player's level: the best water, the best food of each type (bread, meat, cheese, fruit, mushroom, fish and so on, sorted by hand) and the best food-and-water, ties included. By the maintainer's choice (2026-12-22), an item that is neither vendor-sold nor conjured is never marked. Each expansion is judged on its own.
 	- What an item restores is its use spell's health or mana per 5 seconds over the spell's length (SpellEffect, SpellMisc, SpellDuration).
-		- Food: Delicious Baked Ham restores the most (7,800 health), and no vendor sells it. The best a vendor sells restores 7,500. Conjured Croissant, Giant Sunfish and Stewed Trout tie with it, but no vendor sells them.
-		- Water: the best restores 7,200 mana. Conjured Glacier Water and Gilneas Sparkling Water tie, but no vendor sells them.
-		- Both: Naaru Ration (7,500 health and 7,200 mana). Conjured Manna Biscuit and Hot Buttered Trout tie, but no vendor sells them.
+		- Food: the best a vendor sells restores 7,500 health, the same for every type. Delicious Baked Ham restores more (7,800), and Giant Sunfish and Stewed Trout tie, but no vendor sells them.
+		- Water: the best a vendor sells restores 7,200 mana. Gilneas Sparkling Water ties, but no vendor sells it.
+		- Both: Naaru Ration (7,500 health and 7,200 mana). Hot Buttered Trout ties, but no vendor sells it.
+		- Conjured: Conjured Croissant (7,500 health), Conjured Glacier Water (7,200 mana) and Conjured Manna Biscuit (7,500 health and 7,200 mana).
 		- Every one of them has a use level of 65, so none would become junk by level 70 anyway.
 		- Vendors: CMaNGOS tbc-db (TBCDB_1.11.0, npc_vendor and npc_vendor_template) and QuestieDB v1.1.15, both read 2026-12-21.
 	- Rows outside the query were added from wago.tools build 2.5.6.69795.

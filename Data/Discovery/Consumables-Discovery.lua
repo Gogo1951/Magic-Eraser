@@ -142,7 +142,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[1205] = { 15 }, -- Melon Juice
 	[1645] = { 35 }, -- Moonberry Juice
 	[8766] = { 45, true }, -- Morning Glory Dew
-	[231778] = { 55 }, -- Mountain Spring Water
+	[231778] = { 55, true }, -- Mountain Spring Water
 	[159] = { 1 }, -- Refreshing Spring Water
 	[1708] = { 25 }, -- Sweet Nectar
 
@@ -202,9 +202,10 @@ Notes
 	- Item Use Level is the item level minus 10, never below 1. Where the game sets a required level, the row holds that instead.
 	- Raw fish a cooking recipe uses are in Meat-Fish-Discovery.lua instead, even though this query finds them: they go with the Outgrown Meat & Fish kind.
 	- A consumable becomes junk ten levels past its use level, or at level 5 for anything under level 5 (GetConsumableEraseLevel in Features/Junk-Rules.lua). A row marked Always Kept never does.
-	- Always Kept marks this client's best food, best water and best food-and-water, whatever the player's level: the one that restores the most, and the best a vendor sells. Among items tied for best, only vendor-sold ones are marked, unless no vendor sells any of them. Each expansion is judged on its own.
+	- Always Kept marks the best this client's vendors sell and, separately, the best its mages conjure, whatever the player's level: the best water, the best food of each type (bread, meat, cheese, fruit, mushroom, fish and so on, sorted by hand) and the best food-and-water, ties included. By the maintainer's choice (2026-12-22), an item that is neither vendor-sold nor conjured is never marked. Each expansion is judged on its own.
 	- What an item restores is its use spell's health or mana per 5 seconds over the spell's length (SpellEffect, SpellMisc, SpellDuration).
-		- Food: Conjured Cinnamon Roll restores the most (3,180 health). The best a vendor sells restores 2,148. Baked Salmon, Lobster Stew, Mixed Berries, Un'Goro Etherfruit and Conjured Sweet Roll tie with it, but no vendor sells them.
+		- Food: the best a vendor sells restores 2,148 health, the same for every type. Baked Salmon, Lobster Stew, Mixed Berries and Un'Goro Etherfruit tie, but no vendor sells them.
+		- Conjured: Conjured Cinnamon Roll (3,180 health) and Mountain Spring Water (5,106 mana), which Conjure Water Rank 8 makes, taught by Tome of Conjure Water VIII (231780). Mages conjure no food-and-water here.
 		- Water: Drinkable Stratholme Holy Water restores the most (6,618 mana), and the Argent Dawn quartermasters sell it. It needs Argent Dawn reputation, so by the maintainer's choice the best water sold without any (2,934 mana), Morning Glory Dew and Freshly-Squeezed Lemonade, is kept too.
 		- Both: Alterac Manna Biscuit (4,410 health and mana), sold in Alterac Valley.
 		- Vendors: CMaNGOS classic-db (ClassicDB_1_12_1_z2815, npc_vendor and npc_vendor_template) and QuestieDB v1.1.15, both read 2026-12-21. The Holy Water's come from QuestieDB's Season of Discovery items.

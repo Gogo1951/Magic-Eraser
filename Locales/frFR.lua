@@ -216,7 +216,7 @@ L["OPTIONS_KIND_STARTER_DESCRIPTION"] =
 	"Objets qui démarrent une quête que votre race ou votre classe ne pourra jamais accepter."
 L["OPTIONS_KIND_FOOD"] = "Nourriture et boissons dépassées"
 L["OPTIONS_KIND_FOOD_DESCRIPTION"] =
-	"Nourriture et boissons une fois que vous dépassez de dix niveaux le niveau requis. Le pain et l'eau de départ partent au niveau 5. La meilleure nourriture et les meilleures boissons du jeu, ainsi que les meilleures vendues par les marchands, sont toujours conservées."
+	"Nourriture et boissons une fois que vous dépassez de dix niveaux le niveau requis. Le pain et l'eau de départ partent au niveau 5. La meilleure nourriture et les meilleures boissons vendues par les marchands ou invoquées par les mages sont toujours conservées."
 L["OPTIONS_KIND_AMMO"] = "Flèches et balles dépassées"
 L["OPTIONS_KIND_AMMO_DESCRIPTION"] =
 	"Flèches et balles dès que vous pouvez utiliser un meilleur type vendu par les marchands. Les meilleures munitions de marchand pour votre niveau ne sont jamais supprimées."

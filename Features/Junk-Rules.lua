@@ -114,9 +114,9 @@ end
     requiredLevel: static data answers on a cold item cache and does not shift
     between client versions (Style Guide → DATA).
 
-    alwaysKept marks the client's best food, water and food-and-water, and the
-    best of each a vendor sells, which never count as outgrown. Each
-    Consumables file's notes say how its best were found.
+    alwaysKept marks the best water, food of each type and food-and-water the
+    client's vendors sell, and the best its mages conjure, which never count as
+    outgrown. Each Consumables file's notes say how its best were found.
 
     No row carries a zone: zone-limited food such as the Arathi Basin and
     Warsong Gulch rations is outgrown by level like any other food, and a

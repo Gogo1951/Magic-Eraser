@@ -208,7 +208,7 @@ L["OPTIONS_KIND_STARTER"] = "Dead-End Quest Starters"
 L["OPTIONS_KIND_STARTER_DESCRIPTION"] = "Items that start a quest your race or class can never take."
 L["OPTIONS_KIND_FOOD"] = "Outgrown Food & Drink"
 L["OPTIONS_KIND_FOOD_DESCRIPTION"] =
-	"Food and drink once you're ten levels past the level they need. Starter bread and water go at level 5. The best food and drink in the game, and the best sold by merchants, are always kept."
+	"Food and drink once you're ten levels past the level they need. Starter bread and water go at level 5. The best food and drink sold by merchants or conjured by mages are always kept."
 L["OPTIONS_KIND_AMMO"] = "Outgrown Arrows & Bullets"
 L["OPTIONS_KIND_AMMO_DESCRIPTION"] =
 	"Arrows and bullets the moment you can use a better kind sold by merchants. The best merchant ammo for your level is never erased."

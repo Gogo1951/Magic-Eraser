@@ -212,7 +212,7 @@ L["OPTIONS_KIND_STARTER"] = "Iniciadores de missão bloqueados"
 L["OPTIONS_KIND_STARTER_DESCRIPTION"] = "Itens que iniciam uma missão que sua raça ou classe nunca pode aceitar."
 L["OPTIONS_KIND_FOOD"] = "Comida e bebida superadas"
 L["OPTIONS_KIND_FOOD_DESCRIPTION"] =
-	"Comida e bebida quando você está dez níveis acima do nível que elas exigem. O pão e a água iniciais saem no nível 5. A melhor comida e bebida do jogo, e a melhor vendida por comerciantes, são sempre mantidas."
+	"Comida e bebida quando você está dez níveis acima do nível que elas exigem. O pão e a água iniciais saem no nível 5. A melhor comida e bebida vendidas por comerciantes ou conjuradas por magos são sempre mantidas."
 L["OPTIONS_KIND_AMMO"] = "Flechas e balas superadas"
 L["OPTIONS_KIND_AMMO_DESCRIPTION"] =
 	"Flechas e balas assim que você puder usar um tipo melhor vendido por comerciantes. A melhor munição de comerciante para o seu nível nunca é excluída."
