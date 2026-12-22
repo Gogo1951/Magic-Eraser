@@ -242,6 +242,56 @@ function ns:SeedEraseList()
 	end
 end
 
+-- MIGRATION (remove after 2027-01-21)
+--[[
+    Professions use these class reagents too, so ns.CLASS_REAGENTS dropped them,
+    but a character seeded before that still has them on its Erase List, where an
+    Enchanter's or Engineer's reagents get erased or sold. Each comes off the
+    list of the character being played, unless the loaded table still gives it
+    to another class. The owner class was never seeded its own reagent, so a row
+    on its list is the player's and stays.
+
+    Only the played character, never every saved one: Classic Era and Season of
+    Discovery share one saved table but load different reagents, so only a
+    character's own login has the right table to judge its list by.
+
+    A saved row can't show whether the player or the seed put it there, so one
+    added by hand before this ran goes too. retiredReagentsCleared makes it run
+    once per character, so one added afterwards stays.
+]]
+local RETIRED_SEED_REAGENTS = {
+	[17020] = "MAGE", -- Arcane Powder
+	[16583] = "WARLOCK", -- Demonic Figurine
+	[17034] = "DRUID", -- Maple Seed
+	[17035] = "DRUID", -- Stranglethorn Seed
+}
+
+local function IsSeededByAnotherClass(itemId, playerClass)
+	for classToken, reagents in pairs(ns.CLASS_REAGENTS or {}) do
+		if classToken ~= playerClass and reagents[itemId] then
+			return true
+		end
+	end
+	return false
+end
+
+function ns:MigrateRetiredSeedReagents()
+	local charData = ns.db.char
+	local playerClass = charData.classToken
+	local eraseList = ns:GetEraseList()
+	if charData.retiredReagentsCleared or not (playerClass and eraseList) then
+		return
+	end
+	charData.retiredReagentsCleared = true
+
+	for itemId, ownerClass in pairs(RETIRED_SEED_REAGENTS) do
+		if playerClass ~= ownerClass and not IsSeededByAnotherClass(itemId, playerClass) then
+			eraseList[itemId] = nil
+		end
+	end
+	ns:InvalidateCache()
+end
+
 --[[
     Restore Defaults for one scope's list, offered on every pane. A wipe and
     re-seed, not a top-up: anything the player added by hand goes with it, which
