@@ -103,6 +103,11 @@ function ns:IsBankRetrieving()
 	return isRetrieving
 end
 
+-- The item-data retries this bank visit has used and their cap, for the same report.
+function ns:GetBankRetryState()
+	return scanRetries, MAX_SCAN_RETRIES
+end
+
 --------------------------------------------------------------------------------
 -- Pass Lifecycle
 --------------------------------------------------------------------------------

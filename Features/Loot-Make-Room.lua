@@ -8,36 +8,70 @@ local format = string.format
 --------------------------------------------------------------------------------
 
 --[[
-    While the loot window is open and the bags are full, a button under it
-    names the Lowest-Value Item ("Erase Ruined Pelt x3"); a click erases it
-    through ns:RunEraser, the menu's Erase path (combat lockout, the erase
-    confirmation, the chat line), so the loot fits with one more click.
-    Hidden in combat and once there's a free slot. Built on LootFrame only: a
-    loot add-on that replaces the window gets nothing.
+    While the loot window is open and the bags are full, the Erase Lowest
+    window docks to its right side, or its left when the screen has no room.
+    Its one button names the Lowest-Value Item ("Erase Ruined Pelt x3"); a
+    click erases it through ns:RunEraser, the menu's Erase path (combat
+    lockout, the erase confirmation, the chat line), so the loot fits with one
+    more click. Hidden in combat, once there's a free slot, and by its X until
+    the next loot. Built on LootFrame only: a loot add-on that replaces the
+    window gets nothing.
 ]]
 
-local BUTTON_HEIGHT = 22
-local BUTTON_PADDING = 24 -- Room either side of the label
-local GAP = 4 -- From the loot window to the button, and from the title to the button
+local BUTTON_PADDING = 16 -- Room either side of the label
+local TITLE_GAP = 8 -- From the title to the close X, as Kit.AddWindowHeader leaves it
 
-local button
+local window
 
 -- Parented to UIParent, never LootFrame: a child of a Blizzard panel stays protected for good. LOOT_CLOSED hides it.
 local function Create()
-	button = CreateFrame("Button", ADDON_NAME .. "LootMakeRoom", UIParent, "UIPanelButtonTemplate")
-	button:SetFrameStrata(LootFrame:GetFrameStrata())
-	button:SetHeight(BUTTON_HEIGHT)
-	button:SetPoint("TOP", LootFrame, "BOTTOM", 0, -GAP)
+	local Kit = ns.MenuKit -- Read here, not at the top: Menu-Kit.lua loads after this file
+
+	window = CreateFrame("Frame", ADDON_NAME .. "LootMakeRoom", UIParent)
+	window:Hide()
+	window:SetFrameStrata(LootFrame:GetFrameStrata())
+	window:EnableMouse(true)
+	window:SetHeight(Kit.WindowHeight(-(Kit.WINDOW_BUTTON_BODY_TOP + Kit.WINDOW_BUTTON_HEIGHT), true))
+	Kit.AddPlate(window)
+	Kit.AddWindowHeader(window, L["LOOT_ERASE_TITLE"], function()
+		window.dismissed = true
+		window:Hide()
+	end)
+
+	-- The header's own title is anchored on both sides, so it can report a cut-off width.
+	local measure = window:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+	measure:Hide()
+	measure:SetText(Kit.WindowTitle(L["LOOT_ERASE_TITLE"]))
+	window.headerWidth = measure:GetStringWidth() + TITLE_GAP + Kit.WINDOW_HEADER_HEIGHT
+
+	local button = CreateFrame("Button", nil, window, "UIPanelButtonTemplate")
+	button:SetHeight(Kit.WINDOW_BUTTON_HEIGHT)
+	button:SetPoint("TOPLEFT", window, "TOPLEFT", Kit.WINDOW_EDGE, -Kit.WINDOW_BUTTON_BODY_TOP)
+	button:SetPoint("TOPRIGHT", window, "TOPRIGHT", -Kit.WINDOW_EDGE, -Kit.WINDOW_BUTTON_BODY_TOP)
 	button:SetScript("OnClick", function()
 		ns:RunEraser()
 		ns:RefreshLootMakeRoom()
 	end)
+	window.button = button
+end
 
-	local title = button:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-	title:SetPoint("RIGHT", button, "LEFT", -GAP, 0)
-	title:SetText(ns.GetColor("INFO") .. ns.ADDON_TITLE .. "|r")
+-- Frames can differ in scale, so the edges are compared in screen units.
+local function FitsOnRight()
+	local lootRight = LootFrame:GetRight()
+	if not lootRight then
+		return true
+	end
+	local right = lootRight * LootFrame:GetEffectiveScale() + window:GetWidth() * window:GetEffectiveScale()
+	return right <= UIParent:GetRight() * UIParent:GetEffectiveScale()
+end
 
-	button:Hide()
+local function Place()
+	window:ClearAllPoints()
+	if FitsOnRight() then
+		window:SetPoint("TOPLEFT", LootFrame, "TOPRIGHT", 0, 0)
+	else
+		window:SetPoint("TOPRIGHT", LootFrame, "TOPLEFT", 0, 0)
+	end
 end
 
 local function ItemToErase()
@@ -50,40 +84,54 @@ local function ItemToErase()
 	return ns:FindItemToDelete()
 end
 
+local function HideWindow()
+	if window then
+		window:Hide()
+	end
+end
+
 function ns:RefreshLootMakeRoom()
-	local item = ItemToErase()
-	if not item then
-		if button then
-			button:Hide()
-		end
+	if window and window.dismissed then
+		HideWindow()
 		return
 	end
-	if not button then
+	local item = ItemToErase()
+	if not item then
+		HideWindow()
+		return
+	end
+	if not window then
 		Create()
 	end
 	local name = ns:StripLinkBrackets(item.link)
 	if item.count > 1 then
 		name = name .. " x" .. item.count
 	end
+	local button = window.button
 	button:SetText(format(L["LOOT_ERASE_BUTTON"], name))
-	button:SetWidth(button:GetFontString():GetStringWidth() + BUTTON_PADDING * 2)
-	button:Show()
+	local labelWidth = button:GetFontString():GetStringWidth() + BUTTON_PADDING * 2
+	window:SetWidth(ns.MenuKit.WindowWidth(math.max(labelWidth, window.headerWidth)))
+	Place()
+	window:Show()
 end
 
-local function HideButton()
-	if button then
-		button:Hide()
+-- The X lasts for one loot window.
+local function ClearDismissed()
+	if window then
+		window.dismissed = nil
 	end
 end
 
 function ns:OnLootOpened()
+	ClearDismissed()
 	ns:RefreshLootMakeRoom()
 end
 
 function ns:OnLootClosed()
-	HideButton()
+	ClearDismissed()
+	HideWindow()
 end
 
 function ns:OnPlayerRegenDisabled()
-	HideButton()
+	HideWindow()
 end

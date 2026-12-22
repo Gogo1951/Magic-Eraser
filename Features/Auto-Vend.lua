@@ -111,6 +111,16 @@ local summaryCount = 0
 local summarySlots = 0
 local summaryValue = 0
 
+-- Stacks confirmed sold this visit, zeroed once the closing summary prints, for the Diagnostic Tools Merchant & Bank Context.
+function ns:GetConfirmedSaleCount()
+	return summarySlots
+end
+
+-- The item-data retries this pass has used and their cap, for the same report.
+function ns:GetAutoVendRetryState()
+	return scanRetries, MAX_SCAN_RETRIES
+end
+
 --[[
     Single guard for all Auto-Vend chat output. No Chat Report silences the
     deferred-combat notice, the per-item sale lines, and the

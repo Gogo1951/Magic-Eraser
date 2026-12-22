@@ -4,10 +4,10 @@ if ns.IS_DISCOVERY then
 	return
 end
 
--- [itemId] = {Item Use Level}, -- Item Name
+-- [itemId] = { Item Use Level, Always Kept }, -- Item Name
 ns.ALLOWED_DELETE_CONSUMABLES = {
 	-- Food
-	[8932] = { 45 }, -- Alterac Swiss
+	[8932] = { 45, true }, -- Alterac Swiss
 	[13935] = { 45 }, -- Baked Salmon
 	[16166] = { 1 }, -- Bean Soup
 	[18635] = { 35 }, -- Bellara's Nutterbar
@@ -15,12 +15,12 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[1119] = { 15 }, -- Bottled Spirits
 	[6290] = { 1 }, -- Brilliant Smallfish
 	[4593] = { 15 }, -- Bristle Whisker Catfish
-	[21031] = { 45 }, -- Cabbage Kimchi
+	[21031] = { 45, true }, -- Cabbage Kimchi
 	[17344] = { 1 }, -- Candy Cane
 	[2679] = { 1 }, -- Charred Wolf Meat
 	[5526] = { 10 }, -- Clam Chowder
 	[1113] = { 5 }, -- Conjured Bread
-	[22895] = { 55 }, -- Conjured Cinnamon Roll
+	[22895] = { 55, true }, -- Conjured Cinnamon Roll
 	[5349] = { 1 }, -- Conjured Muffin
 	[1487] = { 25 }, -- Conjured Pumpernickel
 	[1114] = { 15 }, -- Conjured Rye
@@ -33,15 +33,15 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[12238] = { 5 }, -- Darkshore Grouper
 	[2070] = { 1 }, -- Darnassian Bleu
 	[21030] = { 35 }, -- Darnassus Kimchi Pie
-	[19225] = { 45 }, -- Deep Fried Candybar
-	[8953] = { 45 }, -- Deep Fried Plantains
+	[19225] = { 45, true }, -- Deep Fried Candybar
+	[8953] = { 45, true }, -- Deep Fried Plantains
 	[17119] = { 5 }, -- Deeprun Rat Kabob
 	[4607] = { 25 }, -- Delicious Cave Mold
 	[1321] = { 5 }, -- Deprecated Broiled Sunfish
 	[4418] = { 35 }, -- Deprecated Creeper Cakes
 	[761] = { 1 }, -- Deprecated Elwynn Trout
 	[5478] = { 10 }, -- Dig Rat Stew
-	[8948] = { 45 }, -- Dried King Bolete
+	[8948] = { 45, true }, -- Dried King Bolete
 	[422] = { 15 }, -- Dwarven Mild
 	[13930] = { 35 }, -- Filet of Redgill
 	[3927] = { 35 }, -- Fine Aged Cheddar
@@ -49,17 +49,17 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[5845] = { 15 }, -- Flank of Meat
 	[4604] = { 1 }, -- Forest Mushroom Cap
 	[4541] = { 5 }, -- Freshly Baked Bread
-	[23160] = { 45 }, -- Friendship Bread
+	[23160] = { 45, true }, -- Friendship Bread
 	[6807] = { 25 }, -- Frog Leg Stew
 	[4539] = { 25 }, -- Goldenbark Apple
 	[17407] = { 25 }, -- Graccu's Homemade Meat Pie
 	[9681] = { 35 }, -- Grilled King Crawler Legs
-	[11444] = { 45 }, -- Grim Guzzler Boar
+	[11444] = { 45, true }, -- Grim Guzzler Boar
 	[2287] = { 5 }, -- Haunch of Meat
 	[961] = { 1 }, -- Healing Herb
 	[16168] = { 35 }, -- Heaven Peach
 	[17406] = { 5 }, -- Holiday Cheesewheel
-	[8950] = { 45 }, -- Homemade Cherry Pie
+	[8950] = { 45, true }, -- Homemade Cherry Pie
 	[7097] = { 1 }, -- Leg Meat
 	[13933] = { 45 }, -- Lobster Stew
 	[6316] = { 5 }, -- Loch Frenzy Delight
@@ -73,7 +73,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[3770] = { 15 }, -- Mutton Chop
 	[6458] = { 5 }, -- Oil Covered Fish
 	[19305] = { 15 }, -- Pickled Kodo Foot
-	[21033] = { 45 }, -- Radish Kimchi
+	[21033] = { 45, true }, -- Radish Kimchi
 	[5095] = { 5 }, -- Rainbow Fin Albacore
 	[4608] = { 35 }, -- Raw Black Truffle
 	[8959] = { 45 }, -- Raw Spinefin Halibut
@@ -81,11 +81,11 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[4605] = { 5 }, -- Red-speckled Mushroom
 	[5057] = { 1 }, -- Ripe Watermelon
 	[2681] = { 1 }, -- Roasted Boar Meat
-	[8952] = { 45 }, -- Roasted Quail
+	[8952] = { 45, true }, -- Roasted Quail
 	[4594] = { 25 }, -- Rockscale Cod
 	[18255] = { 45 }, -- Runn Tum Tuber
 	[1326] = { 5 }, -- Sauteed Sunfish
-	[16171] = { 45 }, -- Shinsollo
+	[16171] = { 45, true }, -- Shinsollo
 	[4536] = { 1 }, -- Shiny Red Apple
 	[6299] = { 1 }, -- Sickly Looking Fish
 	[787] = { 1 }, -- Slitherskin Mackerel
@@ -96,7 +96,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[11109] = { 1 }, -- Special Chicken Feed
 	[19304] = { 5 }, -- Spiced Beef Jerky
 	[17408] = { 35 }, -- Spicy Beefstick
-	[8957] = { 45 }, -- Spinefin Halibut
+	[8957] = { 45, true }, -- Spinefin Halibut
 	[4606] = { 15 }, -- Spongy Morel
 	[6887] = { 35 }, -- Spotted Yellowtail
 	[16170] = { 15 }, -- Steamed Mandu
@@ -115,13 +115,13 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[733] = { 5 }, -- Westfall Stew
 	[3771] = { 25 }, -- Wild Hog Shank
 	[16169] = { 25 }, -- Wild Ricecake
-	[22324] = { 45 }, -- Winter Kimchi
+	[22324] = { 45, true }, -- Winter Kimchi
 
 	-- Water
 	[17404] = { 5 }, -- Blended Bean Brew
 	[19300] = { 35 }, -- Bottled Winterspring Water
 	[9451] = { 15 }, -- Bubbling Water
-	[8079] = { 55 }, -- Conjured Crystal Water
+	[8079] = { 55, true }, -- Conjured Crystal Water
 	[2288] = { 5 }, -- Conjured Fresh Water
 	[8077] = { 35 }, -- Conjured Mineral Water
 	[2136] = { 15 }, -- Conjured Purified Water
@@ -132,19 +132,19 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[3773] = { 35 }, -- Deprecated Murkwood Sap
 	[4791] = { 25 }, -- Enchanted Water
 	[19299] = { 15 }, -- Fizzy Faire Drink
-	[23161] = { 45 }, -- Freshly-Squeezed Lemonade
+	[23161] = { 45, true }, -- Freshly-Squeezed Lemonade
 	[10841] = { 25 }, -- Goldthorn Tea
 	[17405] = { 25 }, -- Green Garden Tea
-	[18300] = { 55 }, -- Hyjal Nectar
+	[18300] = { 55, true }, -- Hyjal Nectar
 	[1179] = { 5 }, -- Ice Cold Milk
 	[1205] = { 15 }, -- Melon Juice
 	[1645] = { 35 }, -- Moonberry Juice
-	[8766] = { 45 }, -- Morning Glory Dew
+	[8766] = { 45, true }, -- Morning Glory Dew
 	[159] = { 1 }, -- Refreshing Spring Water
 	[1708] = { 25 }, -- Sweet Nectar
 
 	-- Both
-	[19301] = { 51 }, -- Alterac Manna Biscuit
+	[19301] = { 51, true }, -- Alterac Manna Biscuit
 	[20062] = { 45 }, -- Arathi Basin Enriched Ration
 	[20063] = { 25 }, -- Arathi Basin Field Ration
 	[20064] = { 35 }, -- Arathi Basin Iron Ration
@@ -192,13 +192,19 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 How We Got the Data
 
 Last Validated
-	2026-12-10, wago.tools, Classic Era 1.15.9.71313
+	2026-12-22, wago.tools, Classic Era 1.15.9.71313
 
 Notes
 	- Food, water, food-and-water, and alcohol, one section each: items whose use only restores health or mana, or makes you drunk, so outgrowing one costs nothing. Test and placeholder items are left out.
 	- Item Use Level is the item level minus 10, never below 1. Where the game sets a required level, the row holds that instead.
 	- Raw fish a cooking recipe uses are in Meat-Fish-Vanilla.lua instead, even though this query finds them: they go with the Outgrown Meat & Fish kind.
-	- A consumable becomes junk ten levels past its use level, or at level 5 for anything under level 5 (GetConsumableEraseLevel in Features/Junk-Rules.lua).
+	- A consumable becomes junk ten levels past its use level, or at level 5 for anything under level 5 (GetConsumableEraseLevel in Features/Junk-Rules.lua). A row marked Always Kept never does.
+	- Always Kept marks this client's best food, best water and best food-and-water, whatever the player's level: the one that restores the most, and the best a vendor sells. Among items tied for best, only vendor-sold ones are marked, unless no vendor sells any of them. Each expansion is judged on its own.
+	- What an item restores is its use spell's health or mana per 5 seconds over the spell's length (SpellEffect, SpellMisc, SpellDuration).
+		- Food: Conjured Cinnamon Roll restores the most (3,180 health). The best a vendor sells restores 2,148. Baked Salmon, Lobster Stew, Mixed Berries, Un'Goro Etherfruit and Conjured Sweet Roll tie with it, but no vendor sells them.
+		- Water: Conjured Crystal Water and Hyjal Nectar restore the most (4,200 mana), and no vendor sells either. The best a vendor sells restores 2,934: Morning Glory Dew and Freshly-Squeezed Lemonade.
+		- Both: Alterac Manna Biscuit (4,410 health and mana), sold in Alterac Valley.
+		- Vendors: CMaNGOS classic-db (ClassicDB_1_12_1_z2815, npc_vendor and npc_vendor_template) and QuestieDB v1.1.15, both read 2026-12-21.
 	- Rows outside the query were added from wago.tools build 1.15.9.70003.
 	- Found in the wago.tools tables below: Item class 0 whose first use spell (ItemEffect, SpellEffect) only applies the eating or drinking aura (84 or 85), directly or through a spell it triggers, or makes you drunk (effect 100).
 		- Nightfin Soup (13931) is a row this test misses: besides the eating aura, its use spell triggers Mana Regeneration (18194), an aura that restores mana over time.
@@ -274,6 +280,8 @@ wago.tools
 	https://wago.tools/db2/ItemSparse?build=1.15.9.71313
 	https://wago.tools/db2/ItemEffect?build=1.15.9.71313
 	https://wago.tools/db2/SpellEffect?build=1.15.9.71313
+	https://wago.tools/db2/SpellMisc?build=1.15.9.71313
+	https://wago.tools/db2/SpellDuration?build=1.15.9.71313
 
 QuestieDB
 	None.

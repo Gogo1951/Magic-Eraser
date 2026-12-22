@@ -33,6 +33,7 @@ L["BAGS_FULL_NUDGE"] = "Vos sacs sont presque pleins. Il vous reste %d emplaceme
 L["BAGS_FULL_NUDGE_ONE"] = "Vos sacs sont presque pleins. Il vous reste 1 emplacement."
 L["BAGS_FULL_JUNK"] = "Vos sacs sont pleins, mais %d emplacements sont occupés par du rebut."
 L["BAGS_FULL_JUNK_ONE"] = "Vos sacs sont pleins, mais 1 emplacement est occupé par du rebut."
+L["LOOT_ERASE_TITLE"] = "Supprimer la plus faible valeur"
 L["LOOT_ERASE_BUTTON"] = "Supprimer %s"
 L["CURSOR_TOO_FAST"] = "Doucement ! Vous cliquez plus vite que le jeu ne peut supprimer les objets."
 L["ERASE_CANDIDATE_CHANGED"] =
@@ -198,7 +199,8 @@ L["OPTIONS_VERSION"] = "Version %s"
 -- Options: Erasing Panel
 --------------------------------------------------------------------------------
 
-L["TAB_ERASING_DESCRIPTION"] = "Chaque Supprimer retire le rebut le moins cher de vos sacs, une pile à la fois."
+L["TAB_ERASING_DESCRIPTION"] =
+	"Chaque Supprimer retire le rebut le moins cher de vos sacs, une pile à la fois. Supprimez depuis le bouton de la minicarte, avec une touche ou depuis la fenêtre de butin quand vos sacs sont pleins."
 L["TAB_ERASING_RESTORE_NOTE"] =
 	"Bon à savoir : presque tout objet supprimé par erreur peut encore être récupéré via le service de Restauration d'objets de Blizzard !"
 
@@ -214,7 +216,7 @@ L["OPTIONS_KIND_STARTER_DESCRIPTION"] =
 	"Objets qui démarrent une quête que votre race ou votre classe ne pourra jamais accepter."
 L["OPTIONS_KIND_FOOD"] = "Nourriture et boissons dépassées"
 L["OPTIONS_KIND_FOOD_DESCRIPTION"] =
-	"Nourriture et boissons une fois que vous dépassez de dix niveaux le niveau requis. Le pain et l'eau de départ partent au niveau 5."
+	"Nourriture et boissons une fois que vous dépassez de dix niveaux le niveau requis. Le pain et l'eau de départ partent au niveau 5. La meilleure nourriture et les meilleures boissons du jeu, ainsi que les meilleures vendues par les marchands, sont toujours conservées."
 L["OPTIONS_KIND_AMMO"] = "Flèches et balles dépassées"
 L["OPTIONS_KIND_AMMO_DESCRIPTION"] =
 	"Flèches et balles dès que vous pouvez utiliser un meilleur type vendu par les marchands. Les meilleures munitions de marchand pour votre niveau ne sont jamais supprimées."
@@ -263,14 +265,14 @@ L["OPTIONS_ERASE_CONFIRM_HEADER"] = "Confirmation de suppression"
 L["OPTIONS_ERASE_CONFIRM_DESCRIPTION"] = "Demande Oui ou Non avant toute suppression."
 L["OPTIONS_ENABLE_ERASE_CONFIRM"] = "Activer la confirmation de suppression"
 L["OPTIONS_ENABLE_ERASE_CONFIRM_DESCRIPTION"] =
-	"Affiche un Oui ou Non avant chaque suppression, depuis le bouton de la minicarte ou le raccourci clavier, y compris pour les objets de votre Liste de suppression."
+	"Affiche un Oui ou Non avant chaque suppression, depuis le bouton de la minicarte, le raccourci clavier ou la fenêtre de butin, y compris pour les objets de votre Liste de suppression."
 
 --------------------------------------------------------------------------------
 -- Options: Merchant & Bank Panel
 --------------------------------------------------------------------------------
 
 L["TAB_MERCHANT_BANK_DESCRIPTION"] =
-	"Vend votre rebut dès que vous ouvrez la fenêtre d'un marchand, et ramène dans vos sacs le rebut de votre banque pour qu'il parte avec le reste. Rien de ce qui figure sur votre Liste de protection n'est touché."
+	"Vend votre rebut dès que vous ouvrez la fenêtre d'un marchand, y répare votre équipement si vous le souhaitez, et ramène dans vos sacs le rebut de votre banque pour qu'il parte avec le reste. Rien de ce qui figure sur votre Liste de protection n'est touché."
 
 -- Auto-Vend
 L["OPTIONS_ENABLE_AUTO_VEND"] = "Activer la Vente auto"
@@ -279,6 +281,7 @@ L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 L["OPTIONS_AUTO_VEND_SUMMARY"] = "Résumé dans la discussion"
 L["OPTIONS_AUTO_VEND_LINE_ITEM"] = "Chaque vente dans la discussion"
 L["OPTIONS_AUTO_VEND_REPORT_OFF"] = "Aucun rapport dans la discussion"
+L["OPTIONS_AUTO_VEND_REPORT_TITLE"] = "Rapport dans la discussion"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE"] = "Vente sûre pour le rachat"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE_DESCRIPTION"] =
 	"Arrête chaque visite chez un marchand à 12 ventes, pour que tout ce que la Vente auto a vendu puisse encore être racheté. Le reste se vend chez votre prochain marchand."
@@ -295,12 +298,14 @@ L["OPTIONS_ENABLE_BANK_RETRIEVAL_DESCRIPTION"] =
 L["OPTIONS_BANK_CUSHION_NOTE"] = "Laisse %d emplacements de sac libres, car les Alertes d'espace de sac sont activées."
 L["OPTIONS_BANK_CUSHION_NOTE_ONE"] =
 	"Laisse 1 emplacement de sac libre, car les Alertes d'espace de sac sont activées."
+
+-- Auto-Repair
 L["OPTIONS_AUTO_REPAIR_HEADER"] = "Réparation auto"
 L["OPTIONS_AUTO_REPAIR_DESCRIPTION"] =
 	"Répare votre équipement avec votre propre or quand vous parlez à un marchand qui peut le faire. Si vous ne pouvez pas payer toute la facture, votre équipement n'est pas touché. Maintenez Maj à l'ouverture du marchand pour l'ignorer."
 L["OPTIONS_ENABLE_AUTO_REPAIR"] = "Activer la Réparation auto"
 L["OPTIONS_ENABLE_AUTO_REPAIR_DESCRIPTION"] =
-	"Active ou désactive la Réparation auto. Chaque réparation indique dans le chat ce qu'elle a coûté."
+	"Active ou désactive la Réparation auto. Chaque réparation indique dans la discussion ce qu'elle a coûté."
 
 --------------------------------------------------------------------------------
 -- Options: Alerts & Tints Panel
@@ -337,6 +342,8 @@ L["OPTIONS_ENABLE_BAGS_FULL_WARNINGS_DESCRIPTION"] = "Active ou désactive le d�
 L["OPTIONS_BAGS_FULL_THRESHOLD"] = "Seuil d'emplacements libres"
 L["OPTIONS_BAGS_FULL_THRESHOLD_DESCRIPTION"] =
 	"Nombre d'emplacements libres qui déclenche le décompte. Tant que les alertes sont activées, la Récupération à la banque laisse aussi ce nombre d'emplacements libres."
+
+-- Junk Item Tooltips
 L["OPTIONS_TOOLTIPS_HEADER"] = "Infobulles des rebuts"
 L["OPTIONS_TOOLTIPS_DESCRIPTION"] =
 	"Ajoute une ligne à l'infobulle de chaque objet de vos sacs indiquant pourquoi Magic Eraser le supprimerait, ou quelle Liste de protection le garde en sécurité."
@@ -379,7 +386,7 @@ L["OPTIONS_PROTECT_PROMOTE_DESCRIPTION"] =
 --------------------------------------------------------------------------------
 
 L["OPTIONS_ERASE_DESCRIPTION"] =
-	"Les objets d'une Liste de suppression sont toujours du rebut, quelle que soit leur valeur. Ils sont supprimés par le bouton de la minicarte et vendus chez les marchands. Votre Liste de protection l'emporte toujours, et une ligne qu'elle annule affiche Protégé."
+	"Les objets d'une Liste de suppression sont toujours du rebut, quelle que soit leur valeur. Ils sont supprimés et vendus comme tout autre rebut. Votre Liste de protection l'emporte toujours, et une ligne qu'elle annule affiche Protégé."
 L["OPTIONS_ERASE_PROMOTE_DESCRIPTION"] =
 	"Déplace cet objet vers la liste Tous les personnages, pour qu'il soit supprimé sur tous vos personnages, y compris ceux pour lesquels il n'a jamais été ajouté."
 L["OPTIONS_LIST_PROTECTED_TAG"] = "Protégé"

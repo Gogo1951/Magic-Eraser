@@ -108,7 +108,7 @@ ns.ALLOWED_DELETE_MEAT_FISH = {
 How We Got the Data
 
 Last Validated
-	2026-12-10, wago.tools, TBC Anniversary 2.5.6.71321
+	2026-12-22, wago.tools, TBC Anniversary 2.5.6.71321
 
 Notes
 	- Every item a Cooking recipe uses, from the wago.tools tables below, that is meat, fish, an egg or another animal part. These are kept by default: the Outgrown Meat & Fish kind is unchecked until the player turns it on.
@@ -126,8 +126,8 @@ Wowhead
 	None.
 
 wago.tools
-	https://wago.tools/db2/SkillLine?build=2.5.6.70577
-	https://wago.tools/db2/SkillLineAbility?build=2.5.6.70577
+	https://wago.tools/db2/SkillLine?build=2.5.6.71321
+	https://wago.tools/db2/SkillLineAbility?build=2.5.6.71321
 	https://wago.tools/db2/SpellReagents?build=2.5.6.71321
 	https://wago.tools/db2/Item?build=2.5.6.71321
 	https://wago.tools/db2/ItemSparse?build=2.5.6.71321

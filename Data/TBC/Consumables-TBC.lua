@@ -1,15 +1,15 @@
 local _, ns = ...
 
--- [itemId] = {Item Use Level}, -- Item Name
+-- [itemId] = { Item Use Level, Always Kept }, -- Item Name
 ns.ALLOWED_DELETE_CONSUMABLES = {
 	-- Food
-	[33254] = { 65 }, -- Forest Strider Drumstick
+	[33254] = { 65, true }, -- Forest Strider Drumstick
 	[8932] = { 45 }, -- Alterac Swiss
 	[13935] = { 45 }, -- Baked Salmon
 	[16166] = { 1 }, -- Bean Soup
 	[18635] = { 35 }, -- Bellara's Nutterbar
 	[27661] = { 55 }, -- Blackened Trout
-	[29449] = { 65 }, -- Bladespire Bagel
+	[29449] = { 65, true }, -- Bladespire Bagel
 	[13546] = { 25 }, -- Bloodbelly Fish
 	[1119] = { 15 }, -- Bottled Spirits
 	[6290] = { 1 }, -- Brilliant Smallfish
@@ -18,7 +18,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[17344] = { 1 }, -- Candy Cane
 	[2679] = { 1 }, -- Charred Wolf Meat
 	[5526] = { 10 }, -- Clam Chowder
-	[29451] = { 65 }, -- Clefthoof Ribs
+	[29451] = { 65, true }, -- Clefthoof Ribs
 	[1113] = { 5 }, -- Conjured Bread
 	[22895] = { 55 }, -- Conjured Cinnamon Roll
 	[22019] = { 65 }, -- Conjured Croissant
@@ -37,7 +37,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[19225] = { 45 }, -- Deep Fried Candybar
 	[8953] = { 45 }, -- Deep Fried Plantains
 	[17119] = { 5 }, -- Deeprun Rat Kabob
-	[35710] = { 65 }, -- Delicious Baked Ham
+	[35710] = { 65, true }, -- Delicious Baked Ham
 	[4607] = { 25 }, -- Delicious Cave Mold
 	[1321] = { 5 }, -- Deprecated Broiled Sunfish
 	[4418] = { 35 }, -- Deprecated Creeper Cakes
@@ -62,7 +62,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[17407] = { 25 }, -- Graccu's Homemade Meat Pie
 	[9681] = { 35 }, -- Grilled King Crawler Legs
 	[32563] = { 1 }, -- Grilled Picnic Treat
-	[30355] = { 65 }, -- Grilled Shadowmoon Tuber
+	[30355] = { 65, true }, -- Grilled Shadowmoon Tuber
 	[11444] = { 45 }, -- Grim Guzzler Boar
 	[2287] = { 5 }, -- Haunch of Meat
 	[961] = { 1 }, -- Healing Herb
@@ -76,9 +76,9 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[13933] = { 45 }, -- Lobster Stew
 	[6316] = { 5 }, -- Loch Frenzy Delight
 	[4592] = { 5 }, -- Longjaw Mud Snapper
-	[29394] = { 65 }, -- Lyribread
+	[29394] = { 65, true }, -- Lyribread
 	[27855] = { 55 }, -- Mag'har Grainbread
-	[29448] = { 65 }, -- Mag'har Mild Cheese
+	[29448] = { 65, true }, -- Mag'har Mild Cheese
 	[8364] = { 25 }, -- Mithril Head Trout
 	[11415] = { 45 }, -- Mixed Berries
 	[4542] = { 15 }, -- Moist Cornbread
@@ -87,7 +87,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[28486] = { 55 }, -- Moser's Magnificent Muffin
 	[4544] = { 25 }, -- Mulgore Spice Bread
 	[3770] = { 15 }, -- Mutton Chop
-	[32685] = { 65 }, -- Ogri'la Chicken Fingers
+	[32685] = { 65, true }, -- Ogri'la Chicken Fingers
 	[6458] = { 5 }, -- Oil Covered Fish
 	[38427] = { 55 }, -- Pickled Egg
 	[19305] = { 15 }, -- Pickled Kodo Foot
@@ -100,7 +100,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[5057] = { 1 }, -- Ripe Watermelon
 	[2681] = { 1 }, -- Roasted Boar Meat
 	[8952] = { 45 }, -- Roasted Quail
-	[38428] = { 65 }, -- Rock-Salted Pretzel
+	[38428] = { 65, true }, -- Rock-Salted Pretzel
 	[4594] = { 25 }, -- Rockscale Cod
 	[18255] = { 45 }, -- Runn Tum Tuber
 	[24072] = { 5 }, -- Sand Pear Pie
@@ -122,7 +122,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[17408] = { 35 }, -- Spicy Beefstick
 	[8957] = { 45 }, -- Spinefin Halibut
 	[4606] = { 15 }, -- Spongy Morel
-	[29453] = { 65 }, -- Sporeggar Mushroom
+	[29453] = { 65, true }, -- Sporeggar Mushroom
 	[6887] = { 35 }, -- Spotted Yellowtail
 	[23495] = { 1 }, -- Springpaw Appetizer
 	[16170] = { 15 }, -- Steamed Mandu
@@ -134,7 +134,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[2685] = { 10 }, -- Succulent Pork Ribs
 	[27858] = { 55 }, -- Sunspring Carp
 	[4537] = { 5 }, -- Tel'Abim Banana
-	[29450] = { 65 }, -- Telaari Grapes
+	[29450] = { 65, true }, -- Telaari Grapes
 	[7228] = { 15 }, -- Tigule's Strawberry Ice Cream
 	[4540] = { 1 }, -- Tough Hunk of Bread
 	[117] = { 1 }, -- Tough Jerky
@@ -147,11 +147,11 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[16169] = { 25 }, -- Wild Ricecake
 	[22324] = { 45 }, -- Winter Kimchi
 	[27859] = { 55 }, -- Zangar Caps
-	[29452] = { 65 }, -- Zangar Trout
+	[29452] = { 65, true }, -- Zangar Trout
 
 	-- Water
-	[33042] = { 65 }, -- Black Coffee
-	[38431] = { 65 }, -- Blackrock Fortified Water
+	[33042] = { 65, true }, -- Black Coffee
+	[38431] = { 65, true }, -- Blackrock Fortified Water
 	[38430] = { 60 }, -- Blackrock Mineral Water
 	[38429] = { 45 }, -- Blackrock Spring Water
 	[17404] = { 5 }, -- Blended Bean Brew
@@ -168,9 +168,9 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[5350] = { 1 }, -- Conjured Water
 	[2071] = { 1 }, -- Deprecated Mountain Spring Water
 	[3773] = { 35 }, -- Deprecated Murkwood Sap
-	[32668] = { 65 }, -- Dos Ogris
+	[32668] = { 65, true }, -- Dos Ogris
 	[4791] = { 25 }, -- Enchanted Water
-	[29395] = { 65 }, -- Ethermead
+	[29395] = { 65, true }, -- Ethermead
 	[28399] = { 60 }, -- Filtered Draenic Water
 	[19299] = { 15 }, -- Fizzy Faire Drink
 	[33236] = { 60 }, -- Fizzy Faire Drink "Classic"
@@ -178,18 +178,19 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[23161] = { 45 }, -- Freshly-Squeezed Lemonade
 	[30457] = { 65 }, -- Gilneas Sparkling Water
 	[10841] = { 25 }, -- Goldthorn Tea
+	[17405] = { 25 }, -- Green Garden Tea
 	[24006] = { 45 }, -- Grunt's Waterskin
 	[18300] = { 55 }, -- Hyjal Nectar
 	[1179] = { 5 }, -- Ice Cold Milk
 	[1205] = { 15 }, -- Melon Juice
 	[1645] = { 35 }, -- Moonberry Juice
 	[8766] = { 45 }, -- Morning Glory Dew
-	[27860] = { 65 }, -- Purified Draenic Water
+	[27860] = { 65, true }, -- Purified Draenic Water
 	[159] = { 1 }, -- Refreshing Spring Water
 	[29454] = { 60 }, -- Silverwine
-	[29401] = { 65 }, -- Sparkling Southshore Cider
+	[29401] = { 65, true }, -- Sparkling Southshore Cider
 	[32455] = { 55 }, -- Star's Lament
-	[32453] = { 65 }, -- Star's Tears
+	[32453] = { 65, true }, -- Star's Tears
 	[23585] = { 45 }, -- Stouthammer Lite
 	[1708] = { 25 }, -- Sweet Nectar
 
@@ -210,7 +211,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 	[20226] = { 25 }, -- Highlander's Field Ration
 	[20227] = { 35 }, -- Highlander's Iron Ration
 	[33053] = { 65 }, -- Hot Buttered Trout
-	[34780] = { 65 }, -- Naaru Ration
+	[34780] = { 65, true }, -- Naaru Ration
 	[13931] = { 35 }, -- Nightfin Soup
 	[3448] = { 5 }, -- Senggin Root
 	[28112] = { 60 }, -- Underspore Pod
@@ -263,7 +264,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 How We Got the Data
 
 Last Validated
-	2026-12-10, wago.tools, TBC Anniversary 2.5.6.71321
+	2026-12-22, wago.tools, TBC Anniversary 2.5.6.71321
 
 Notes
 	- Food, water, food-and-water, and alcohol, one section each: items whose use only restores health or mana, or makes you drunk, so outgrowing one costs nothing. Test and placeholder items are left out.
@@ -271,10 +272,18 @@ Notes
 	- Underspore Pod holds 60 by hand: it has no required level and an item level of 100.
 	- Edible Stalks holds 55 by hand: it has no required level and an item level of 0, and it casts the same food spell as the level-55 rows (Smoked Talbuk Venison, Sunspring Carp).
 	- Raw fish a cooking recipe uses are in Meat-Fish-TBC.lua instead, even though this query finds them: they go with the Outgrown Meat & Fish kind.
-	- A consumable becomes junk ten levels past its use level, or at level 5 for anything under level 5 (GetConsumableEraseLevel in Features/Junk-Rules.lua).
+	- A consumable becomes junk ten levels past its use level, or at level 5 for anything under level 5 (GetConsumableEraseLevel in Features/Junk-Rules.lua). A row marked Always Kept never does.
+	- Always Kept marks this client's best food, best water and best food-and-water, whatever the player's level: the one that restores the most, and the best a vendor sells. Among items tied for best, only vendor-sold ones are marked, unless no vendor sells any of them. Each expansion is judged on its own.
+	- What an item restores is its use spell's health or mana per 5 seconds over the spell's length (SpellEffect, SpellMisc, SpellDuration).
+		- Food: Delicious Baked Ham restores the most (7,800 health), and no vendor sells it. The best a vendor sells restores 7,500. Conjured Croissant, Giant Sunfish and Stewed Trout tie with it, but no vendor sells them.
+		- Water: the best restores 7,200 mana. Conjured Glacier Water and Gilneas Sparkling Water tie, but no vendor sells them.
+		- Both: Naaru Ration (7,500 health and 7,200 mana). Conjured Manna Biscuit and Hot Buttered Trout tie, but no vendor sells them.
+		- Every one of them has a use level of 65, so none would become junk by level 70 anyway.
+		- Vendors: CMaNGOS tbc-db (TBCDB_1.11.0, npc_vendor and npc_vendor_template) and QuestieDB v1.1.15, both read 2026-12-21.
 	- Rows outside the query were added from wago.tools build 2.5.6.69795.
 	- Found in the wago.tools tables below: Item class 0 whose first use spell (ItemEffect, SpellEffect) only applies the eating or drinking aura (84 or 85), directly or through a spell it triggers, or makes you drunk (effect 100).
 		- Raw Spinefin Halibut (8959) and Giant Sunfish (35285) are item class 7 (Trade Goods) subclass 8 on this client, which the SQL's class test takes and the class 0 test misses. No cooking recipe here uses either, so they stay in this file.
+		- Green Garden Tea (17405) is item class 15 (Miscellaneous) on this client, so the class 0 test misses it. It's an ordinary drink the Winter Veil vendors sell, added 2026-12-22.
 	- Elixirs, flasks and scrolls the same test finds, because their buff restores mana (the Mageblood line, Flask of Mighty Restoration), are left out: they're bought for their buff, not to eat or drink.
 	- Deprecated Cask of Merlot, Deprecated Bottle of Moonshine, Jessen's Special Slop OLD and zzOld - Brewfest Drink A are left out too: no player can get one.
 
@@ -347,7 +356,9 @@ wago.tools
 	https://wago.tools/db2/ItemSparse?build=2.5.6.71321
 	https://wago.tools/db2/ItemEffect?build=2.5.6.71321
 	https://wago.tools/db2/SpellEffect?build=2.5.6.71321
+	https://wago.tools/db2/SpellMisc?build=2.5.6.71321
+	https://wago.tools/db2/SpellDuration?build=2.5.6.71321
 
 QuestieDB
-	None.
+	https://raw.githubusercontent.com/Questie/QuestieDB/master/data/TBC/tbcItemDB.lua
 ]]

@@ -17,6 +17,7 @@ ns.KEEP_EQUIPMENT = {
 	[10036] = true, -- Tuxedo Jacket
 	[10035] = true, -- Tuxedo Pants
 	[10040] = true, -- White Wedding Dress
+	[6787] = true, -- White Woolen Dress
 	[7996] = true, -- Worn Fishing Hat
 
 	--------------------------------------------------------------------------------
@@ -50,7 +51,7 @@ ns.KEEP_EQUIPMENT = {
 How We Got the Data
 
 Last Validated
-	2026-12-10, wago.tools, Classic Era 1.15.9.71313
+	2026-12-22, wago.tools, Classic Era 1.15.9.71313
 
 Notes
 	- White weapons and armor are judged by rule in Features/Junk-Rules.lua, the way grays are, so this file lists no junk at all: only the white gear that rule would wrongly erase. The rule checks this table before anything else.
@@ -60,6 +61,7 @@ Notes
 	- The QUEST TURN-INS rows are Wowhead's white quest turn-in gear with a sell price for this client, from the listing below, read 2026-10-02.
 	- Rechecked against the tables below: white gear the rule would judge (its weapon and armor subclasses, item level above 1, no quest binding, no Use: spell) that a QuestieDB quest takes as an objective and that sells, or that has an Equip: effect. That finds every QUEST TURN-INS row, the Worn Fishing Hat and the Tuxedo Jacket. The test chests it also finds are left out, and so is Season of Discovery's Geode Hammer (220912).
 	- Item level 1 rechecked 2026-11-11 against Wowhead Forever's white weapons and armor at that level: Classic starter boots and the Worn Wooden Shield and Buckler are trash, and Black Tuxedo, Dress Shoes and the Fire Festival crown and mantle are kept above. The rest of that list is unobtainable developer gear.
+	- White Woolen Dress (6787) added 2026-12-22: tailors make it, and like the White Wedding Dress it's white cloth formal wear with real armor and nothing else to go on.
 
 SQL (CMaNGOS)
 	TODO: Add SQL Query
@@ -70,6 +72,7 @@ Wowhead
 wago.tools
 	https://wago.tools/db2/Item?build=1.15.9.71313
 	https://wago.tools/db2/ItemSparse?build=1.15.9.71313
+	https://wago.tools/db2/SpellEffect?build=1.15.9.71313
 	https://wago.tools/db2/ItemEffect?build=1.15.9.71313
 
 QuestieDB

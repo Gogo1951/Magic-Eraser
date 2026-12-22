@@ -57,7 +57,7 @@ ns.ALLOWED_DELETE_AMMO = {
 How We Got the Data
 
 Last Validated
-	2026-12-10, wago.tools, TBC Anniversary 2.5.6.71321
+	2026-12-22, wago.tools, TBC Anniversary 2.5.6.71321
 
 Notes
 	- Every arrow and bullet on this client, leaving out test, monster, deprecated and placeholder items.

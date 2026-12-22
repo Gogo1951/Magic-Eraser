@@ -30,8 +30,9 @@ L["CONFIRM_ERASE"] = "刪除 %s%s？"
 L["BAGS_FULL"] = "你的背包已滿！"
 L["BAGS_FULL_NUDGE"] = "你的背包快滿了。還剩 %d 個背包空格。"
 L["BAGS_FULL_NUDGE_ONE"] = "你的背包快滿了。還剩 1 個背包空格。"
-L["BAGS_FULL_JUNK"] = "你的背包已滿，但有 %d 個背包空格裝著雜物。"
-L["BAGS_FULL_JUNK_ONE"] = "你的背包已滿，但有 1 個背包空格裝著雜物。"
+L["BAGS_FULL_JUNK"] = "你的背包已滿，但有 %d 格裝著雜物。"
+L["BAGS_FULL_JUNK_ONE"] = "你的背包已滿，但有 1 格裝著雜物。"
+L["LOOT_ERASE_TITLE"] = "刪除最低價值"
 L["LOOT_ERASE_BUTTON"] = "刪除%s"
 L["CURSOR_TOO_FAST"] = "慢一點！你的點擊速度超過了遊戲刪除物品的速度。"
 L["ERASE_CANDIDATE_CHANGED"] =
@@ -43,9 +44,9 @@ L["QUEST_STARTER_UNAVAILABLE"] =
 
 -- Auto-Vend
 L["SOLD_ITEM"] = "已出售 %s%s，價值 %s。"
-L["SOLD_SUMMARY"] = "已出售 %s 件物品（%s 個背包空格），價值 %s。"
-L["SOLD_SUMMARY_ONE_SLOT"] = "已出售 %s 件物品（1 個背包空格），價值 %s。"
-L["SOLD_SUMMARY_ONE_ITEM"] = "已出售 1 件物品（1 個背包空格），價值 %s。"
+L["SOLD_SUMMARY"] = "已出售 %s 件物品（%s 格背包空間），價值 %s。"
+L["SOLD_SUMMARY_ONE_SLOT"] = "已出售 %s 件物品（1 格背包空間），價值 %s。"
+L["SOLD_SUMMARY_ONE_ITEM"] = "已出售 1 件物品（1 格背包空間），價值 %s。"
 L["AUTO_VEND_SHIFT_HINT"] = "開啟商人時按住 Shift 可略過自動售賣。"
 L["AUTO_VEND_COMBAT_DEFERRED"] = "戰鬥結束後，自動售賣就會開始出售。"
 
@@ -53,9 +54,9 @@ L["AUTO_VEND_COMBAT_DEFERRED"] = "戰鬥結束後，自動售賣就會開始出�
 L["REPAIRED_GEAR"] = "修理裝備花費了 %s。"
 
 -- Bank Retrieval
-L["BANK_RETRIEVED"] = "已從你的銀行取出 %s 件物品（%s 個背包空格），價值 %s。"
-L["BANK_RETRIEVED_ONE_SLOT"] = "已從你的銀行取出 %s 件物品（1 個背包空格），價值 %s。"
-L["BANK_RETRIEVED_ONE_ITEM"] = "已從你的銀行取出 1 件物品（1 個背包空格），價值 %s。"
+L["BANK_RETRIEVED"] = "已從你的銀行取出 %s 件物品（%s 格背包空間），價值 %s。"
+L["BANK_RETRIEVED_ONE_SLOT"] = "已從你的銀行取出 %s 件物品（1 格背包空間），價值 %s。"
+L["BANK_RETRIEVED_ONE_ITEM"] = "已從你的銀行取出 1 件物品（1 格背包空間），價值 %s。"
 
 -- Protect List & Erase List
 L["PROTECT_LIST_ADDED"] = "已將 %s 加入你的保護清單。"
@@ -75,8 +76,8 @@ L["LOWEST_VALUE_ITEM"] = "最低價值物品"
 L["CLUTTER_REPORT"] = "雜物報告"
 L["CLUTTER_ITEMS"] = "(%s 件物品)"
 L["CLUTTER_ITEMS_ONE"] = "(1 件物品)"
-L["CLUTTER_SLOTS"] = "%s 個背包空格"
-L["CLUTTER_SLOTS_ONE"] = "1 個背包空格"
+L["CLUTTER_SLOTS"] = "%s 格背包空間"
+L["CLUTTER_SLOTS_ONE"] = "1 格背包空間"
 L["NO_VALUE"] = "無價值"
 L["MENU_TOGGLE"] = "切換"
 L["ACTION_ERASE"] = "刪除"
@@ -193,7 +194,8 @@ L["OPTIONS_VERSION"] = "版本 %s"
 -- Options: Erasing Panel
 --------------------------------------------------------------------------------
 
-L["TAB_ERASING_DESCRIPTION"] = "每次刪除都會移除背包中最便宜的雜物，一次一個堆疊。"
+L["TAB_ERASING_DESCRIPTION"] =
+	"每次刪除都會移除背包中最便宜的雜物，一次一個堆疊。可以透過小地圖按鈕、按鍵，或在背包已滿時從拾取視窗刪除。"
 L["TAB_ERASING_RESTORE_NOTE"] =
 	"附註：幾乎所有誤刪的物品，仍可透過暴雪的物品恢復服務找回！"
 
@@ -208,7 +210,7 @@ L["OPTIONS_KIND_STARTER_DESCRIPTION"] =
 	"會開始任務，但你的種族或職業永遠無法接受該任務的物品。"
 L["OPTIONS_KIND_FOOD"] = "用不上的食物與飲料"
 L["OPTIONS_KIND_FOOD_DESCRIPTION"] =
-	"你的等級超過其需求等級十級後的食物與飲料。新手麵包和水在 5 級時就會被清掉。"
+	"你的等級超過其需求等級十級後的食物與飲料。新手麵包和水在 5 級時就會被清掉。遊戲中最好的食物與飲料，以及商人出售的最好的食物與飲料，一律保留。"
 L["OPTIONS_KIND_AMMO"] = "用不上的箭矢與子彈"
 L["OPTIONS_KIND_AMMO_DESCRIPTION"] =
 	"一旦你能使用商人出售的更好種類，舊的箭矢與子彈就會被清掉。適合你等級的最佳商人彈藥永遠不會被刪除。"
@@ -256,14 +258,14 @@ L["OPTIONS_ERASE_CONFIRM_HEADER"] = "刪除確認"
 L["OPTIONS_ERASE_CONFIRM_DESCRIPTION"] = "刪除任何物品前先詢問是或否。"
 L["OPTIONS_ENABLE_ERASE_CONFIRM"] = "啟用刪除確認"
 L["OPTIONS_ENABLE_ERASE_CONFIRM_DESCRIPTION"] =
-	"每次刪除前都顯示是或否確認，無論來自小地圖按鈕還是快速鍵，刪除清單中的物品也包含在內。"
+	"每次刪除前都顯示是或否確認，無論來自小地圖按鈕、快速鍵還是拾取視窗，刪除清單中的物品也包含在內。"
 
 --------------------------------------------------------------------------------
 -- Options: Merchant & Bank Panel
 --------------------------------------------------------------------------------
 
 L["TAB_MERCHANT_BANK_DESCRIPTION"] =
-	"一開啟商人視窗就出售你的雜物，並把銀行裡的雜物取回背包一起處理。保護清單中的物品都不會被動到。"
+	"一開啟商人視窗就出售你的雜物，如果你願意也會在那裡修理裝備，並把銀行裡的雜物取回背包一起處理。保護清單中的物品都不會被動到。"
 
 -- Auto-Vend
 L["OPTIONS_ENABLE_AUTO_VEND"] = "啟用自動售賣"
@@ -272,6 +274,7 @@ L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 L["OPTIONS_AUTO_VEND_SUMMARY"] = "在聊天框顯示總結"
 L["OPTIONS_AUTO_VEND_LINE_ITEM"] = "在聊天框顯示每筆出售"
 L["OPTIONS_AUTO_VEND_REPORT_OFF"] = "不在聊天框報告"
+L["OPTIONS_AUTO_VEND_REPORT_TITLE"] = "聊天框報告"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE"] = "可回購出售"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE_DESCRIPTION"] =
 	"每次拜訪商人最多出售 12 次，讓自動售賣賣掉的物品都還能回購。其餘的在下一個商人處出售。"
@@ -287,6 +290,8 @@ L["OPTIONS_ENABLE_BANK_RETRIEVAL_DESCRIPTION"] =
 	"開啟或關閉銀行取回。取出的數量絕不會超過你的背包空格所能容納的量。"
 L["OPTIONS_BANK_CUSHION_NOTE"] = "由於背包空間警告已開啟，會保留 %d 個背包空格。"
 L["OPTIONS_BANK_CUSHION_NOTE_ONE"] = "由於背包空間警告已開啟，會保留 1 個背包空格。"
+
+-- Auto-Repair
 L["OPTIONS_AUTO_REPAIR_HEADER"] = "自動修理"
 L["OPTIONS_AUTO_REPAIR_DESCRIPTION"] =
 	"與能修理的商人交談時，用你自己的金幣修理裝備。如果你付不起全部費用，裝備維持原樣。開啟商人時按住 Shift 可略過。"
@@ -327,6 +332,8 @@ L["OPTIONS_ENABLE_BAGS_FULL_WARNINGS_DESCRIPTION"] = "開啟或關閉聊天框�
 L["OPTIONS_BAGS_FULL_THRESHOLD"] = "空格閾值"
 L["OPTIONS_BAGS_FULL_THRESHOLD_DESCRIPTION"] =
 	"剩下多少空格時開始倒數。警告開啟時，銀行取回也會保留這麼多空格。"
+
+-- Junk Item Tooltips
 L["OPTIONS_TOOLTIPS_HEADER"] = "雜物物品提示"
 L["OPTIONS_TOOLTIPS_DESCRIPTION"] =
 	"在背包中每件物品的滑鼠提示裡加一行，說明 Magic Eraser 為什麼會刪除它，或是哪個保護清單在保護它。"
@@ -367,7 +374,7 @@ L["OPTIONS_PROTECT_PROMOTE_DESCRIPTION"] =
 --------------------------------------------------------------------------------
 
 L["OPTIONS_ERASE_DESCRIPTION"] =
-	"刪除清單中的物品無論價值多少都一律視為雜物。它們會由小地圖按鈕刪除，並在商人處出售。你的保護清單依然優先，被它否決的項目會標示為已保護。"
+	"刪除清單中的物品無論價值多少都一律視為雜物。它們會像其他雜物一樣被刪除和出售。你的保護清單依然優先，被它否決的項目會標示為已保護。"
 L["OPTIONS_ERASE_PROMOTE_DESCRIPTION"] =
 	"將此物品移到所有角色清單，使它在每個角色上都會被刪除，包括從未加入過它的角色。"
 L["OPTIONS_LIST_PROTECTED_TAG"] = "已保護"

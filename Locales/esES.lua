@@ -33,6 +33,7 @@ L["BAGS_FULL_NUDGE"] = "Tus bolsas están casi llenas. Te quedan %d espacios."
 L["BAGS_FULL_NUDGE_ONE"] = "Tus bolsas están casi llenas. Te queda 1 espacio."
 L["BAGS_FULL_JUNK"] = "Tus bolsas están llenas, pero tienes %d espacios ocupados por basura."
 L["BAGS_FULL_JUNK_ONE"] = "Tus bolsas están llenas, pero tienes 1 espacio ocupado por basura."
+L["LOOT_ERASE_TITLE"] = "Eliminar el de menor valor"
 L["LOOT_ERASE_BUTTON"] = "Eliminar %s"
 L["CURSOR_TOO_FAST"] = "¡Más despacio! Estás haciendo clic más rápido de lo que el juego puede eliminar objetos."
 L["ERASE_CANDIDATE_CHANGED"] =
@@ -196,7 +197,8 @@ L["OPTIONS_VERSION"] = "Versión %s"
 -- Options: Erasing Panel
 --------------------------------------------------------------------------------
 
-L["TAB_ERASING_DESCRIPTION"] = "Cada Eliminar quita la basura más barata de tus bolsas, un montón cada vez."
+L["TAB_ERASING_DESCRIPTION"] =
+	"Cada Eliminar quita la basura más barata de tus bolsas, un montón cada vez. Elimina desde el botón del minimapa, con una tecla o desde la ventana de botín cuando tus bolsas estén llenas."
 L["TAB_ERASING_RESTORE_NOTE"] =
 	"Nota: ¡casi todo lo que elimines por error se puede recuperar mediante el servicio de Restauración de objetos de Blizzard!"
 
@@ -210,7 +212,7 @@ L["OPTIONS_KIND_STARTER"] = "Iniciadores de misión sin salida"
 L["OPTIONS_KIND_STARTER_DESCRIPTION"] = "Objetos que inician una misión que tu raza o clase nunca puede aceptar."
 L["OPTIONS_KIND_FOOD"] = "Comida y bebida superadas"
 L["OPTIONS_KIND_FOOD_DESCRIPTION"] =
-	"Comida y bebida en cuanto superas en diez niveles el nivel que requieren. El pan y el agua iniciales se van al nivel 5."
+	"Comida y bebida en cuanto superas en diez niveles el nivel que requieren. El pan y el agua iniciales se van al nivel 5. La mejor comida y bebida del juego, y la mejor que venden los vendedores, se conservan siempre."
 L["OPTIONS_KIND_AMMO"] = "Flechas y balas superadas"
 L["OPTIONS_KIND_AMMO_DESCRIPTION"] =
 	"Flechas y balas en cuanto puedes usar un tipo mejor a la venta en los vendedores. La mejor munición de vendedor para tu nivel nunca se elimina."
@@ -258,14 +260,14 @@ L["OPTIONS_ERASE_CONFIRM_HEADER"] = "Confirmación de eliminación"
 L["OPTIONS_ERASE_CONFIRM_DESCRIPTION"] = "Pregunta Sí o No antes de eliminar cualquier cosa."
 L["OPTIONS_ENABLE_ERASE_CONFIRM"] = "Habilitar confirmación de eliminación"
 L["OPTIONS_ENABLE_ERASE_CONFIRM_DESCRIPTION"] =
-	"Muestra un Sí o No antes de cada eliminación, desde el botón del minimapa o la asignación de tecla, incluidos los objetos de tu Lista de eliminación."
+	"Muestra un Sí o No antes de cada eliminación, desde el botón del minimapa, la asignación de tecla o la ventana de botín, incluidos los objetos de tu Lista de eliminación."
 
 --------------------------------------------------------------------------------
 -- Options: Merchant & Bank Panel
 --------------------------------------------------------------------------------
 
 L["TAB_MERCHANT_BANK_DESCRIPTION"] =
-	"Vende tu basura en cuanto abres la ventana de un vendedor, y trae a tus bolsas la basura de tu banco para que se vaya con ella. No se toca nada de tu Lista de protegidos."
+	"Vende tu basura en cuanto abres la ventana de un vendedor, repara allí tu equipo si quieres y trae a tus bolsas la basura de tu banco para que se vaya con ella. No se toca nada de tu Lista de protegidos."
 
 -- Auto-Vend
 L["OPTIONS_ENABLE_AUTO_VEND"] = "Habilitar Auto-venta"
@@ -274,6 +276,7 @@ L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 L["OPTIONS_AUTO_VEND_SUMMARY"] = "Resumen en el chat"
 L["OPTIONS_AUTO_VEND_LINE_ITEM"] = "Cada venta en el chat"
 L["OPTIONS_AUTO_VEND_REPORT_OFF"] = "Sin informe en el chat"
+L["OPTIONS_AUTO_VEND_REPORT_TITLE"] = "Informe en el chat"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE"] = "Venta segura para recompra"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE_DESCRIPTION"] =
 	"Detiene cada visita al vendedor en 12 ventas, para que todo lo que vendió la Auto-venta se pueda recomprar. El resto se vende en tu próximo vendedor."
@@ -291,6 +294,8 @@ L["OPTIONS_BANK_CUSHION_NOTE"] =
 	"Deja %d espacios de bolsa libres, porque los Avisos de espacio en bolsas están activados."
 L["OPTIONS_BANK_CUSHION_NOTE_ONE"] =
 	"Deja 1 espacio de bolsa libre, porque los Avisos de espacio en bolsas están activados."
+
+-- Auto-Repair
 L["OPTIONS_AUTO_REPAIR_HEADER"] = "Auto-reparación"
 L["OPTIONS_AUTO_REPAIR_DESCRIPTION"] =
 	"Repara tu equipo con tu propio oro cuando hablas con un vendedor que puede hacerlo. Si no te alcanza para toda la factura, no toca tu equipo. Mantén pulsado Mayús al abrir el vendedor para omitirla."
@@ -333,6 +338,8 @@ L["OPTIONS_ENABLE_BAGS_FULL_WARNINGS_DESCRIPTION"] = "Activa o desactiva la cuen
 L["OPTIONS_BAGS_FULL_THRESHOLD"] = "Umbral de espacios libres"
 L["OPTIONS_BAGS_FULL_THRESHOLD_DESCRIPTION"] =
 	"Cuántos espacios libres inician la cuenta atrás. Mientras los avisos están activados, la Recuperación del banco también deja libres esos espacios."
+
+-- Junk Item Tooltips
 L["OPTIONS_TOOLTIPS_HEADER"] = "Descripciones de objetos basura"
 L["OPTIONS_TOOLTIPS_DESCRIPTION"] =
 	"Añade una línea a la descripción de cada objeto de tus bolsas que dice por qué Magic Eraser lo eliminaría, o qué Lista de protegidos lo mantiene a salvo."
@@ -375,7 +382,7 @@ L["OPTIONS_PROTECT_PROMOTE_DESCRIPTION"] =
 --------------------------------------------------------------------------------
 
 L["OPTIONS_ERASE_DESCRIPTION"] =
-	"Los objetos de una Lista de eliminación siempre son basura, valgan lo que valgan. Los elimina el botón del minimapa y se venden a los vendedores. Tu Lista de protegidos sigue teniendo prioridad, y una fila que esta anula indica Protegido."
+	"Los objetos de una Lista de eliminación siempre son basura, valgan lo que valgan. Se eliminan y se venden como cualquier otra basura. Tu Lista de protegidos sigue teniendo prioridad, y una fila que esta anula indica Protegido."
 L["OPTIONS_ERASE_PROMOTE_DESCRIPTION"] =
 	"Mueve este objeto a la lista de Todos los personajes, para que se elimine en todos los personajes, incluidos aquellos en los que nunca se añadió."
 L["OPTIONS_LIST_PROTECTED_TAG"] = "Protegido"

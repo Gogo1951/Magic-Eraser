@@ -91,11 +91,12 @@ ns.PALETTE = {
 	OFF = "CC3333", -- Red: Disabled / Off
 	SEPARATOR = "AAAAAA", -- Gray: Separators, Dividers
 	MUTED = "808080", -- Dark Gray: Meta-data, Version Numbers
+	VALUE = "FFFF99", -- Light Yellow: What a Setting Is Set To, in a Menu
 }
 
 --[[
     Class colors, keyed by the token UnitClass returns, covering classes
-    through Wrath so the table is the same on every flavor. The list panels
+    through Mists so the table is the same on every flavor. The list panels
     color each character's name with them.
 ]]
 ns.CLASS_COLORS = {
@@ -103,6 +104,7 @@ ns.CLASS_COLORS = {
 	DRUID = "FF7C0A",
 	HUNTER = "AAD372",
 	MAGE = "3FC7EB",
+	MONK = "00FF98",
 	PALADIN = "F48CBA",
 	PRIEST = "FFFFFF",
 	ROGUE = "FFF468",

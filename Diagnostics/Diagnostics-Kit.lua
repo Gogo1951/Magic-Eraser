@@ -15,7 +15,7 @@ local ADDON_NAME, ns = ...
     sync it.
 
     The kit knows nothing about the add-on. It reads what every add-on already
-    defines under one name (ns.ADDON_TITLE, ns.Version, ns.FLAVOR,
+    defines under one name (ns.L["ADDON_TITLE"], ns.Version, ns.FLAVOR,
     ns.IS_DISCOVERY, ns.DATA_FOLDER, ns.SAVED_VARIABLES_NAME, ns.EVENT_NAMES,
     ns.L, ns.GetColor, ns.OPTIONS_REGISTRY and, where it exists,
     ns.OPTIONS_ROW_WIDTH), and the add-on's own Diagnostics/Manifests.lua,
@@ -31,13 +31,17 @@ local ADDON_NAME, ns = ...
                                     for a report that runs over several
                                     frames), plus either note = fn(text) or
                                     count = { tag, none, some } for its status
-                                    note. Settings: the context probes and
+                                    note, and input = { field, description }
+                                    for a report that takes a typed value,
+                                    handed to build(value). Settings: the context probes and
                                     Display Context, ahead of Saved Variables
                                     and Other Add-ons. Code: code-health
                                     reports, after Options Tables. Localization:
                                     the Message Length reports, after Game
                                     Names.
       ns.DIAGNOSTIC_API_CHECKS      { { label, fn }, ... }: API Endpoints rows.
+                                    fn returns pass, then optionally what it
+                                    found, printed after the row.
       ns.DIAGNOSTIC_DATA_SOURCES    Validate Data's manifest; no data, no Data tab.
       ns.DIAGNOSTIC_NAME_LOOKUPS    Game Names' rows.
       ns.DIAGNOSTIC_EVENT_EXCLUDE   { [event] = true }: firehoses never logged.
@@ -48,8 +52,15 @@ local ADDON_NAME, ns = ...
                                     { reason, decode = fn(...) } }: firehoses
                                     whose handler acts on some firings only.
       ns.DIAGNOSTIC_EVENT_EXAMPLES  One sentence after the Event Log's intro.
+      ns.DIAGNOSTIC_EVENT_PRIVACY   One sentence: what the log holds that a
+                                    player should check before pasting it, in
+                                    place of the kit's chat-message warning.
       ns.DIAGNOSTIC_LIVE_TOOLS      { { build = fn(order, ui), reset = fn }, ... }:
                                     the add-on's own boxes on Run Tests.
+      ns.DIAGNOSTIC_SAVED_SUMMARIES { [key] = "noun" }: data the add-on fills
+                                    in itself. Saved Variables prints a table
+                                    under that key, at any depth, as
+                                    key = <N noun>.
 
     Every one is optional but ns.DIAGNOSTIC_REPORTS_OWN.settings, which holds
     at least the add-on's context probe. The kit hands the manifests what a
@@ -96,10 +107,15 @@ ns.diagnostics = ns.diagnostics
     zero player value. Every string the panel and its shared reports show lives
     here as plain English, never in Locales/. The add-on's own reports carry
     their title and description in their manifest rows. The one exception is
-    the add-on's own display name (ns.ADDON_TITLE), which is the add-on's
-    identity, not a diagnostics string.
+    the add-on's own display name (ns.L["ADDON_TITLE"]), which is the add-on's
+    identity, not a diagnostics string. Locales load before Diagnostics, so it
+    is there when this runs; rawget skips AceLocale's missing-key handling, and
+    the folder name stands in if the key is missing.
 ]]
-local TITLE = tostring(ns.ADDON_TITLE or ADDON_NAME)
+local TITLE = type(ns.L) == "table" and rawget(ns.L, "ADDON_TITLE")
+if type(TITLE) ~= "string" or TITLE == "" then
+	TITLE = ADDON_NAME
+end
 
 ns.DiagnosticsStrings = {
 	TAB = "Diagnostic Tools",
@@ -186,7 +202,7 @@ ns.DiagnosticsStrings = {
 	OPTIONS_TABLES_TITLE = "Options Tables",
 	OPTIONS_TABLES_DESCRIPTION = "Builds every "
 		.. TITLE
-		.. " options panel and checks it with AceConfig's validator, so a dropdown with no choices or another bad setting shows here instead of stopping the panel from opening.",
+		.. " options panel and checks it with AceConfig's validator, so a missing or wrongly typed setting shows here instead of stopping the panel from opening.",
 	OPTIONS_TABLES_ALL_PASS = "all validate",
 	OPTIONS_TABLES_SOME_FAIL = "%d failed to validate",
 	VALIDATE_TITLE = "Validate Data: %s",
@@ -383,6 +399,11 @@ function ns:SetDiagnosticsEnabled(value)
 		ns.diagnostics.outputs = {}
 		ns.diagnostics.status = {}
 		ns.diagnostics.progress = nil
+		for _, report in pairs(ns.DIAGNOSTIC_REPORTS or {}) do
+			if report.input then
+				ns.diagnostics[report.input.field] = nil
+			end
+		end
 		for _, tool in ipairs(ns.DIAGNOSTIC_LIVE_TOOLS or {}) do
 			if tool.reset then
 				pcall(tool.reset)
@@ -696,10 +717,39 @@ end
 --------------------------------------------------------------------------------
 
 --[[
-    The add-on's own rows (ns.DIAGNOSTIC_API_CHECKS), then the readers Validate
-    Data calls, which it adds only when the add-on ships data files. A [FAIL]
-    on one half of a modern/legacy pair is the report working, so the row
-    carries no count.
+    One API Endpoints row: whether namespace.name (or the global name) is a
+    function, labelled with who calls it.
+]]
+local function ApiCheck(namespace, name, caller)
+	local label = (namespace and (namespace .. "." .. name) or name) .. " (" .. caller .. ")"
+	return {
+		label,
+		function()
+			if not namespace then
+				return type(_G[name]) == "function"
+			end
+			local current = _G[namespace]
+			return type(current) == "table" and type(current[name]) == "function"
+		end,
+	}
+end
+
+-- The reads the kit itself makes in every add-on: Other Add-ons, Event Registration and the taint log toggle.
+local KIT_API_CHECKS = {
+	ApiCheck("C_AddOns", "GetNumAddOns", "Diagnostics"),
+	ApiCheck("C_AddOns", "GetAddOnInfo", "Diagnostics"),
+	ApiCheck("C_AddOns", "GetAddOnMetadata", "Diagnostics"),
+	ApiCheck("C_EventUtils", "IsEventValid", "Diagnostics"),
+	ApiCheck(nil, "SetCVar", "Diagnostics"),
+}
+
+--[[
+    The add-on's own rows (ns.DIAGNOSTIC_API_CHECKS), then the kit's own, then
+    the readers Validate Data calls, which it adds only when the add-on ships
+    data files. A check
+    returns pass, then optionally what it found, which follows the row after
+    " -- "; a check that throws shows its error there. A [FAIL] on one half of
+    a modern/legacy pair is the report working, so the row carries no count.
 ]]
 function ns:RunApiChecks()
 	local lines = { GetClientHeader(), "" }
@@ -707,12 +757,21 @@ function ns:RunApiChecks()
 	for _, check in ipairs(ns.DIAGNOSTIC_API_CHECKS or {}) do
 		checks[#checks + 1] = check
 	end
+	for _, check in ipairs(KIT_API_CHECKS) do
+		checks[#checks + 1] = check
+	end
 	for _, check in ipairs(ns:GetDataValidationApiChecks()) do
 		checks[#checks + 1] = check
 	end
 	for _, check in ipairs(checks) do
-		local ok, result = pcall(check[2])
-		lines[#lines + 1] = ((ok and result) and "[PASS] " or "[FAIL] ") .. check[1]
+		local ok, result, detail = pcall(check[2])
+		local line = ((ok and result) and "[PASS] " or "[FAIL] ") .. check[1]
+		if not ok then
+			line = line .. " -- " .. tostring(result)
+		elseif detail ~= nil then
+			line = line .. " -- " .. tostring(detail)
+		end
+		lines[#lines + 1] = line
 	end
 	return table.concat(lines, "\n")
 end
@@ -728,10 +787,14 @@ do
 	--[[
 	    Builds every options panel in ns.OPTIONS_REGISTRY as the Settings window
 	    would and runs AceConfigRegistry:ValidateOptionsTable over it, so a
-	    select with no values, or any other bad member, shows here instead of
-	    stopping the panel from opening. Validation runs directly, not through
-	    the getter's once-per-session cache, so a rerun checks the table as it is
-	    now. A panel this flavor never registers is skipped.
+	    missing or wrongly typed member shows here instead of stopping the panel
+	    from opening. The validator checks types only: it never calls a values
+	    function, and an empty values table passes. Validation runs directly,
+	    not through the getter's once-per-session cache, so a rerun checks the
+	    table as it is now. A panel this flavor never registers is skipped.
+	    ns.validatingOptions is true while a builder runs here, so it starts
+	    none of a panel's live behavior (Options-Kit's item warming, or a
+	    builder's own watchers) for a panel the player never opened.
 	]]
 	function ns:RunOptionsValidation()
 		local lines = { GetClientHeader(), "" }
@@ -747,10 +810,12 @@ do
 			if not getter then
 				lines[#lines + 1] = string.format("[SKIP] %s (not registered on this client)", appName)
 			else
+				ns.validatingOptions = true
 				local ok, problem = pcall(function()
 					local options = getter("dialog", VALIDATION_UI_NAME)
 					AceConfigRegistry:ValidateOptionsTable(options, appName)
 				end)
+				ns.validatingOptions = nil
 				if ok then
 					lines[#lines + 1] = "[PASS] " .. appName
 				else
@@ -810,6 +875,11 @@ end
 do
 	local MAX_DEPTH = 8
 
+	-- Pipes doubled, so a stored link or color code pastes as text.
+	local function Escaped(value)
+		return (tostring(value):gsub("|", "||"))
+	end
+
 	local function DumpTable(value, indent, depth, lines)
 		if depth > MAX_DEPTH then
 			lines[#lines + 1] = indent .. "<max depth>"
@@ -822,14 +892,18 @@ do
 		table.sort(keys, function(a, b)
 			return tostring(a) < tostring(b)
 		end)
+		local summaries = ns.DIAGNOSTIC_SAVED_SUMMARIES or {}
 		for _, key in ipairs(keys) do
 			local entry = value[key]
-			if type(entry) == "table" then
-				lines[#lines + 1] = indent .. tostring(key) .. " = {"
+			if type(entry) == "table" and summaries[key] then
+				lines[#lines + 1] =
+					string.format("%s%s = <%d %s>", indent, Escaped(key), CountKeys(entry), summaries[key])
+			elseif type(entry) == "table" then
+				lines[#lines + 1] = indent .. Escaped(key) .. " = {"
 				DumpTable(entry, indent .. "    ", depth + 1, lines)
 				lines[#lines + 1] = indent .. "}"
 			else
-				lines[#lines + 1] = indent .. tostring(key) .. " = " .. tostring(entry)
+				lines[#lines + 1] = indent .. Escaped(key) .. " = " .. Escaped(entry)
 			end
 		end
 	end
@@ -838,6 +912,8 @@ do
 	    Dumps the add-on's AceDB-managed table (profiles, profileKeys, char,
 	    global), named by ns.SAVED_VARIABLES_NAME, so a player can paste their
 	    exact configuration: every setting in each profile and every list row.
+	    A table under a key in ns.DIAGNOSTIC_SAVED_SUMMARIES is data the add-on
+	    fills in itself, printed as its key count.
 	]]
 	function ns:BuildSavedVariablesReport()
 		local name = tostring(ns.SAVED_VARIABLES_NAME)
@@ -886,7 +962,8 @@ do
 	local GetSpellName = C_Spell.GetSpellName
 	local DoesSpellExist = C_Spell.DoesSpellExist
 	local IsPlayerSpell = _G.IsPlayerSpell
-	local IsSpellKnown = _G.IsSpellKnown
+	-- Retail drops the legacy global for C_SpellBook's; read whichever the client ships
+	local IsSpellKnown = type(_G.C_SpellBook) == "table" and _G.C_SpellBook.IsSpellKnown or _G.IsSpellKnown
 	local GetAreaInfo = type(_G.C_Map) == "table" and _G.C_Map.GetAreaInfo or nil
 	local GetMapArtID = type(_G.C_Map) == "table" and _G.C_Map.GetMapArtID or nil
 	local GetMapChildrenInfo = type(_G.C_Map) == "table" and _G.C_Map.GetMapChildrenInfo or nil
@@ -901,7 +978,7 @@ do
 	    usability, whether it's equipped or on the cursor) and reads about one
 	    copy of an item rather than the record are left out. Each is resolved once
 	    at load, so a reader this client lacks leaves blank cells, and each gets an
-	    API Endpoints row of its own, added at the end of that list below. A table
+	    API Endpoints row of its own when a source uses its kind (below). A table
 	    return prints as sorted key=value pairs.
 	]]
 	local ITEM_READERS = {
@@ -1003,31 +1080,19 @@ do
 
 	--[[
 	    Validate Data's own API Endpoints rows, which ns:RunApiChecks lists after
-	    the add-on's, and only when the add-on ships data files.
+	    the add-on's and the kit's, and only when the add-on ships data files. Each
+	    reader's row is { kind, check } and shows only when a source uses its kind.
 	]]
 	local readerApiChecks = {}
 
-	local function ApiCheck(namespace, name)
-		local label = (namespace and (namespace .. "." .. name) or name) .. " (Validate Data)"
-		return {
-			label,
-			function()
-				if not namespace then
-					return type(_G[name]) == "function"
-				end
-				local current = _G[namespace]
-				return type(current) == "table" and type(current[name]) == "function"
-			end,
-		}
-	end
-
-	for _, readers in ipairs({ ITEM_READERS, SPELL_READERS, QUEST_READERS }) do
+	for _, group in ipairs({ { "item", ITEM_READERS }, { "spell", SPELL_READERS }, { "quest", QUEST_READERS } }) do
+		local kind, readers = group[1], group[2]
 		for _, reader in ipairs(readers) do
 			local namespace, name = reader[1], reader[2]
 			local library = _G[namespace]
 			reader.fn = type(library) == "table" and library[name] or nil
 			reader.count = type(reader[3]) == "table" and #reader[3] or 1
-			readerApiChecks[#readerApiChecks + 1] = ApiCheck(namespace, name)
+			readerApiChecks[#readerApiChecks + 1] = { kind, ApiCheck(namespace, name, "Validate Data") }
 		end
 	end
 
@@ -1060,6 +1125,7 @@ do
 		{ "spell", "C_Spell", "DoesSpellExist" },
 		{ "spell", "C_Spell", "GetSpellName" },
 		{ "spell", nil, "IsPlayerSpell" },
+		{ "spell", "C_SpellBook", "IsSpellKnown" },
 		{ "spell", nil, "IsSpellKnown" },
 		{ "area", "C_Map", "GetAreaInfo" },
 		{ "map", "C_Map", "GetMapInfo" },
@@ -1076,24 +1142,30 @@ do
 			return {}
 		end
 		local checks = {}
-		for _, check in ipairs(readerApiChecks) do
-			checks[#checks + 1] = check
-		end
-		-- The tooltip reader's getters; where either is missing, the scan tooltip reads instead.
-		checks[#checks + 1] = ApiCheck("C_TooltipInfo", "GetItemByID")
-		checks[#checks + 1] = ApiCheck("C_TooltipInfo", "GetSpellByID")
 		local kindsUsed = {}
 		for _, entry in ipairs(sources) do
 			for _, source in ipairs(entry.sources) do
 				kindsUsed[source.kind] = true
 			end
 		end
+		-- An item row reads the spell it casts, so item sources use the spell readers too.
+		local readersUsed =
+			{ item = kindsUsed.item, spell = kindsUsed.item or kindsUsed.spell, quest = kindsUsed.quest }
+		for _, entry in ipairs(readerApiChecks) do
+			if readersUsed[entry[1]] then
+				checks[#checks + 1] = entry[2]
+			end
+		end
+		-- The tooltip reader's getters; where either is missing, the scan tooltip reads instead.
+		checks[#checks + 1] = ApiCheck("C_TooltipInfo", "GetItemByID", "Validate Data")
+		checks[#checks + 1] = ApiCheck("C_TooltipInfo", "GetSpellByID", "Validate Data")
+		checks[#checks + 1] = ApiCheck("GameTooltip", "SetHyperlink", "Validate Data")
 		local added = {}
 		for _, check in ipairs(KIND_API_CHECKS) do
 			local key = tostring(check[2]) .. "." .. check[3]
 			if kindsUsed[check[1]] and not added[key] then
 				added[key] = true
-				checks[#checks + 1] = ApiCheck(check[2], check[3])
+				checks[#checks + 1] = ApiCheck(check[2], check[3], "Validate Data")
 			end
 		end
 		return checks
@@ -2376,7 +2448,9 @@ do
 	    frames (start, handed a callback taking the text, its note and any
 	    problem, with stop to cancel it). note turns a built report's text into
 	    the few words its status row shows; count = { tag, none, some } is the
-	    common case, counting [tag] lines.
+	    common case, counting [tag] lines. A report with input = { field,
+	    description } gets a box on its row; build is handed what the player
+	    typed there (ns.diagnostics[field]), or nil.
 	]]
 	local function CountNote(spec)
 		local pattern = "%[" .. spec[1] .. "%]"
@@ -2696,7 +2770,8 @@ do
 			if run.generation ~= runGeneration then
 				return
 			end
-			local ok, text = pcall(report.build)
+			local value = report.input and ns.diagnostics[report.input.field] or nil
+			local ok, text = pcall(report.build, value)
 			if not ok then
 				Complete(run, id, string.format(D.REPORT_ERROR, tostring(text)), D.REPORT_ERROR_NOTE)
 				return
@@ -2819,6 +2894,7 @@ do
 	local DEFAULT_ROW_WIDTH = 3.4
 	UI.ROW_SLACK = 0.05
 	UI.REPORT_BUTTON_WIDTH = 0.7
+	UI.REPORT_INPUT_WIDTH = 0.9
 	UI.LOG_BUTTON_WIDTH = 0.5
 	UI.TAINT_BUTTON_WIDTH = 0.6
 	UI.COPY_LABEL_WIDTH = 0.75
@@ -2943,6 +3019,7 @@ do
 
 	local function BuildEventLogBox(order)
 		local examples = ns.DIAGNOSTIC_EVENT_EXAMPLES
+		local privacy = ns.DIAGNOSTIC_EVENT_PRIVACY or (LogsChat() and D.EVENT_LOG_PRIVACY)
 		return UI.Box(D.EVENT_LOG_TITLE, order, {
 			descIntro = UI.HelpDesc(examples and (D.EVENT_LOG_INTRO .. " " .. examples) or D.EVENT_LOG_INTRO, 1),
 			rowControls = UI.Row(2, {
@@ -2968,7 +3045,7 @@ do
 				return ns.diagnostics.eventLogReport
 			end, 3, 8, NoEventLogReport),
 			descCopy = UI.HelpDesc(D.COPY_HINT, 4, NoEventLogReport),
-			descPrivacy = LogsChat() and UI.HelpDesc(D.EVENT_LOG_PRIVACY, 5) or nil,
+			descPrivacy = privacy and UI.HelpDesc(privacy, 5) or nil,
 		})
 	end
 
@@ -3091,22 +3168,53 @@ do
 			.. "|r"
 	end
 
+	--[[
+	    A report with input gets a box between its label and its button. What
+	    the player types is kept in ns.diagnostics[input.field], trimmed, with
+	    an empty box stored as nil, and is cleared when the panel is switched
+	    off.
+	]]
+	local function ReportInput(input)
+		return {
+			type = "input",
+			name = "",
+			desc = input.description,
+			width = UI.REPORT_INPUT_WIDTH,
+			disabled = Running,
+			get = function()
+				return ns.diagnostics[input.field] or ""
+			end,
+			set = function(_, value)
+				value = value and value:match("^%s*(.-)%s*$") or ""
+				ns.diagnostics[input.field] = value ~= "" and value or nil
+			end,
+		}
+	end
+
 	local function ReportRow(section, id, order)
 		local report = ns:GetDiagnosticReport(id)
-		return UI.Row(order, {
+		local labelWidth = UI.TAB_ROW_WIDTH - UI.REPORT_BUTTON_WIDTH - UI.ROW_SLACK
+		if report.input then
+			labelWidth = labelWidth - UI.REPORT_INPUT_WIDTH
+		end
+		local cells = {
 			UI.Desc(function()
 				return ReportLabel(id)
-			end, nil, nil, UI.TAB_ROW_WIDTH - UI.REPORT_BUTTON_WIDTH - UI.ROW_SLACK),
-			UI.Button(
-				report.dataIndex and D.REPORT_VALIDATE or D.REPORT_RUN,
-				report.description,
-				UI.REPORT_BUTTON_WIDTH,
-				function()
-					ns:RunDiagnosticReport(section.key, id)
-				end,
-				Running
-			),
-		})
+			end, nil, nil, labelWidth),
+		}
+		if report.input then
+			cells[#cells + 1] = ReportInput(report.input)
+		end
+		cells[#cells + 1] = UI.Button(
+			report.dataIndex and D.REPORT_VALIDATE or D.REPORT_RUN,
+			report.description,
+			UI.REPORT_BUTTON_WIDTH,
+			function()
+				ns:RunDiagnosticReport(section.key, id)
+			end,
+			Running
+		)
+		return UI.Row(order, cells)
 	end
 
 	local function BuildSectionGroup(section, order)

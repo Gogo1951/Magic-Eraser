@@ -49,6 +49,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[12815] = { 5097, 5098 }, -- Beacon Torch
 	[16408] = { 824 }, -- Befouled Water Globe
 	[4650] = { 736 }, -- Bel'dugur's Note
+	[3711] = { 544 }, -- Belamoore's Research Journal
 	[10575] = { 4024 }, -- Black Dragonflight Molt
 	[16786] = { 6569 }, -- Black Dragonspawn Eye
 	[18987] = { 7761 }, -- Blackhand's Command
@@ -73,6 +74,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[20461] = { 8308 }, -- Brann Bronzebeard's Lost Letter
 	[22056] = { 8996 }, -- Brazier of Beckoning
 	[5085] = { 899 }, -- Bristleback Quilboar Tusk
+	[7135] = { 1846 }, -- Broken Dragonmaw Shinbone
 	[16783] = { 6543 }, -- Bundle of Reports
 	[3499] = { 498 }, -- Burnished Gold Key
 	[14650] = { 5844 }, -- Camp Narache Gift Voucher
@@ -298,6 +300,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[15875] = { 6146 }, -- Rotten Apple
 	[20613] = { 8421 }, -- Rotting Wood
 	[12533] = { 4867 }, -- Roughshod Pike
+	[15696] = { 5154 }, -- Ruined Tome
 	[10621] = { 3513 }, -- Runed Scroll
 	[6284] = { 1471 }, -- Runes of Summoning
 	[19883] = { 8201 }, -- Sacred Cord
@@ -414,7 +417,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 How We Got the Data
 
 Last Validated
-	2026-12-10, wago.tools, Season of Discovery 1.15.9.71313
+	2026-12-22, wago.tools, Season of Discovery 1.15.9.71313
 
 Notes
 	- Quest items the player can still be holding once the quest is done, each keyed to the quest whose completion makes it safe to erase. The row fires on the first listed quest flagged complete (Features/Junk-Rules.lua); Features/Quest-Item-Alerts.lua reads it too.
@@ -438,6 +441,7 @@ Notes
 	- An item that starts a quest belongs in Quest-Starting-Items-Discovery.lua, whose rows also carry the race and class limits that make a wrong-faction starter erasable with no quest state. Every starter the second query found started the same quest that hands it out, so its row would only repeat that quest without the limits. The exception is a starter a later quest still needs: Ensorcelled Parchment (3706) starts 551 but is carried on to 554. Give one of those a row here, keyed like any other; while it has one, GetQuestStarterReason in Features/Junk-Rules.lua leaves quest state to this row and answers only for race and class. The overlap already in the two tables is deliberate and stays; the second query just doesn't propose new duplicates.
 	- Matching item names against quest text finds nothing useful. Short names swamp it (Boulder hits 44 quests, Stick 21, Holy Water 6), and the names that matter never match, because quest text abbreviates: Xiggs says "toss the flare gun", never "Standard Issue Flare Gun".
 	- Check every row from the second query on Wowhead before adding it. Nothing there proves the item is spent: use_quests is the only evidence, present for a minority of rows, and the rest are keyed to their lone granting quest as a guess. A row with more than one granting quest is never keyed without reading it.
+	- Belamoore's Research Journal (3711), Broken Dragonmaw Shinbone (7135) and Ruined Tome (15696) came on 2026-12-22, copied from the Classic Era list: old items from old quests, which no quest takes back.
 
 SQL (CMaNGOS)
 	CMaNGOS WotLK world DB (wotlk-db), MySQL 8. Two queries that find candidates; they never produce rows to paste.

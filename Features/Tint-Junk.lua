@@ -487,6 +487,18 @@ function ns:GetTintAdapterNames()
 	return names
 end
 
+-- How many bag buttons have been drawn and how many carry the tint now, for the Diagnostic Tools Eraser Context.
+function ns:GetTintButtonCounts()
+	local drawn, tinted = 0, 0
+	for _, record in pairs(paintedButtons) do
+		drawn = drawn + 1
+		if record.tint and record.tint:IsShown() then
+			tinted = tinted + 1
+		end
+	end
+	return drawn, tinted
+end
+
 --[[
     A bank button drawn while the bank was shut, or in the moment before
     BANKFRAME_OPENED reached this add-on, was remembered with no item, so every

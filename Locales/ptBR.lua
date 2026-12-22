@@ -32,6 +32,7 @@ L["BAGS_FULL_NUDGE"] = "Suas bolsas estão quase cheias. Você tem %d espaços r
 L["BAGS_FULL_NUDGE_ONE"] = "Suas bolsas estão quase cheias. Você tem 1 espaço restante."
 L["BAGS_FULL_JUNK"] = "Suas bolsas estão cheias, mas você tem %d espaços ocupados por lixo."
 L["BAGS_FULL_JUNK_ONE"] = "Suas bolsas estão cheias, mas você tem 1 espaço ocupado por lixo."
+L["LOOT_ERASE_TITLE"] = "Excluir o de menor valor"
 L["LOOT_ERASE_BUTTON"] = "Excluir %s"
 L["CURSOR_TOO_FAST"] = "Devagar! Você está clicando mais rápido do que o jogo consegue excluir itens."
 L["ERASE_CANDIDATE_CHANGED"] =
@@ -196,7 +197,8 @@ L["OPTIONS_VERSION"] = "Versão %s"
 -- Options: Erasing Panel
 --------------------------------------------------------------------------------
 
-L["TAB_ERASING_DESCRIPTION"] = "Cada Excluir remove o lixo mais barato das suas bolsas, uma pilha por vez."
+L["TAB_ERASING_DESCRIPTION"] =
+	"Cada Excluir remove o lixo mais barato das suas bolsas, uma pilha por vez. Exclua pelo botão do minimapa, com uma tecla ou pela janela de saque quando suas bolsas estiverem cheias."
 L["TAB_ERASING_RESTORE_NOTE"] =
 	"Bom saber: quase tudo que for excluído por engano ainda pode ser recuperado pelo serviço de Restauração de Itens da Blizzard!"
 
@@ -210,7 +212,7 @@ L["OPTIONS_KIND_STARTER"] = "Iniciadores de missão bloqueados"
 L["OPTIONS_KIND_STARTER_DESCRIPTION"] = "Itens que iniciam uma missão que sua raça ou classe nunca pode aceitar."
 L["OPTIONS_KIND_FOOD"] = "Comida e bebida superadas"
 L["OPTIONS_KIND_FOOD_DESCRIPTION"] =
-	"Comida e bebida quando você está dez níveis acima do nível que elas exigem. O pão e a água iniciais saem no nível 5."
+	"Comida e bebida quando você está dez níveis acima do nível que elas exigem. O pão e a água iniciais saem no nível 5. A melhor comida e bebida do jogo, e a melhor vendida por comerciantes, são sempre mantidas."
 L["OPTIONS_KIND_AMMO"] = "Flechas e balas superadas"
 L["OPTIONS_KIND_AMMO_DESCRIPTION"] =
 	"Flechas e balas assim que você puder usar um tipo melhor vendido por comerciantes. A melhor munição de comerciante para o seu nível nunca é excluída."
@@ -257,14 +259,14 @@ L["OPTIONS_ERASE_CONFIRM_HEADER"] = "Confirmação de exclusão"
 L["OPTIONS_ERASE_CONFIRM_DESCRIPTION"] = "Pergunta Sim ou Não antes de excluir qualquer coisa."
 L["OPTIONS_ENABLE_ERASE_CONFIRM"] = "Ativar confirmação de exclusão"
 L["OPTIONS_ENABLE_ERASE_CONFIRM_DESCRIPTION"] =
-	"Mostra um Sim ou Não antes de cada exclusão, pelo botão do minimapa ou pela tecla de atalho, incluindo itens da sua Lista de exclusão."
+	"Mostra um Sim ou Não antes de cada exclusão, pelo botão do minimapa, pela tecla de atalho ou pela janela de saque, incluindo itens da sua Lista de exclusão."
 
 --------------------------------------------------------------------------------
 -- Options: Merchant & Bank Panel
 --------------------------------------------------------------------------------
 
 L["TAB_MERCHANT_BANK_DESCRIPTION"] =
-	"Vende seu lixo assim que você abre a janela de um comerciante, e traz o lixo do seu banco de volta para as bolsas para ir junto. Nada na sua Lista de proteção é tocado."
+	"Vende seu lixo assim que você abre a janela de um comerciante, repara seu equipamento ali se você quiser e traz o lixo do seu banco de volta para as bolsas para ir junto. Nada na sua Lista de proteção é tocado."
 
 -- Auto-Vend
 L["OPTIONS_ENABLE_AUTO_VEND"] = "Ativar Venda automática"
@@ -273,9 +275,10 @@ L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 L["OPTIONS_AUTO_VEND_SUMMARY"] = "Resumo no chat"
 L["OPTIONS_AUTO_VEND_LINE_ITEM"] = "Cada venda no chat"
 L["OPTIONS_AUTO_VEND_REPORT_OFF"] = "Sem relatório no chat"
+L["OPTIONS_AUTO_VEND_REPORT_TITLE"] = "Relatório no chat"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE"] = "Venda segura para recompra"
 L["OPTIONS_AUTO_VEND_BUYBACK_SAFE_DESCRIPTION"] =
-	"Encerra cada visita ao mercador ao chegar a 12 vendas, para que tudo o que a Venda automática vendeu ainda possa ser recomprado. O resto é vendido no próximo mercador."
+	"Encerra cada visita ao comerciante ao chegar a 12 vendas, para que tudo o que a Venda automática vendeu ainda possa ser recomprado. O resto é vendido no próximo comerciante."
 L["OPTIONS_AUTO_VEND_MESSAGE_MODE_DESCRIPTION"] =
 	"O que a Venda automática mostra no chat. Resumo no chat mostra um total por visita. Cada venda no chat mostra o total e depois cada venda. Sem relatório no chat não mostra nada."
 
@@ -290,6 +293,8 @@ L["OPTIONS_BANK_CUSHION_NOTE"] =
 	"Deixa %d espaços de bolsa livres, porque os Avisos de espaço na bolsa estão ativados."
 L["OPTIONS_BANK_CUSHION_NOTE_ONE"] =
 	"Deixa 1 espaço de bolsa livre, porque os Avisos de espaço na bolsa estão ativados."
+
+-- Auto-Repair
 L["OPTIONS_AUTO_REPAIR_HEADER"] = "Reparo automático"
 L["OPTIONS_AUTO_REPAIR_DESCRIPTION"] =
 	"Repara seu equipamento com o seu próprio ouro quando você fala com um comerciante que pode fazer isso. Se você não puder pagar a conta inteira, seu equipamento fica como está. Segure Shift ao abrir o comerciante para pulá-lo."
@@ -318,7 +323,7 @@ L["TINT_BAGANATOR_WIDGET_LABEL"] = "Tingimento do lixo (Magic Eraser)"
 -- Quest Item Alerts
 L["OPTIONS_QUEST_ALERTS_HEADER"] = "Alertas de itens de missão"
 L["OPTIONS_QUEST_ALERTS_DESCRIPTION"] =
-	"Avisa você assim que um dos seus Itens de missões concluídas ou Iniciadores de missão bloqueados puder ser excluído com segurança."
+	"Avisa você assim que um dos Itens de missões concluídas ou Iniciadores de missão bloqueados nas suas bolsas puder ser excluído com segurança."
 L["OPTIONS_ENABLE_QUEST_ALERTS"] = "Ativar alertas de itens de missão"
 L["OPTIONS_ENABLE_QUEST_ALERTS_DESCRIPTION"] =
 	"Liga ou desliga os alertas no chat. Itens de missões concluídas e Iniciadores de missão bloqueados continuam sendo excluídos de qualquer forma."
@@ -332,6 +337,8 @@ L["OPTIONS_ENABLE_BAGS_FULL_WARNINGS_DESCRIPTION"] = "Liga ou desliga a contagem
 L["OPTIONS_BAGS_FULL_THRESHOLD"] = "Limite de espaços livres"
 L["OPTIONS_BAGS_FULL_THRESHOLD_DESCRIPTION"] =
 	"Quantos espaços livres iniciam a contagem regressiva. Com os avisos ativados, a Retirada do banco também deixa essa quantidade de espaços livres."
+
+-- Junk Item Tooltips
 L["OPTIONS_TOOLTIPS_HEADER"] = "Dicas de itens de lixo"
 L["OPTIONS_TOOLTIPS_DESCRIPTION"] =
 	"Adiciona uma linha à dica de cada item nas suas bolsas dizendo por que o Magic Eraser o excluiria, ou qual Lista de proteção o mantém seguro."
@@ -372,7 +379,7 @@ L["OPTIONS_PROTECT_PROMOTE_DESCRIPTION"] =
 --------------------------------------------------------------------------------
 
 L["OPTIONS_ERASE_DESCRIPTION"] =
-	"Itens em uma Lista de exclusão são sempre lixo, seja qual for o valor. Eles são excluídos pelo botão do minimapa e vendidos em comerciantes. Sua Lista de proteção continua tendo prioridade, e uma linha anulada por ela mostra Protegido."
+	"Itens em uma Lista de exclusão são sempre lixo, seja qual for o valor. Eles são excluídos e vendidos como qualquer outro lixo. Sua Lista de proteção continua tendo prioridade, e uma linha anulada por ela mostra Protegido."
 L["OPTIONS_ERASE_PROMOTE_DESCRIPTION"] =
 	"Move este item para a lista de Todos os personagens, para que ele seja excluído em todos os personagens, inclusive naqueles em que nunca foi adicionado."
 L["OPTIONS_LIST_PROTECTED_TAG"] = "Protegido"

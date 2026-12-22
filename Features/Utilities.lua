@@ -156,7 +156,7 @@ local format, insert, floor = string.format, table.insert, math.floor
 --[[
     An item link without the square brackets around its name, which is how
     Magic Eraser shows an item outside chat: the Erase Confirmation dialog
-    and the loot window's make-room button. Chat lines keep the
+    and the Erase Lowest window. Chat lines keep the
     brackets (ns:PrintMessage). Only the brackets inside a hyperlink's
     |h...|h text go; the link itself still hovers, clicks and shift-clicks as
     before, and any other text passes through untouched.
@@ -170,9 +170,10 @@ function ns:FormatCommaNumber(number)
 end
 
 --[[
-    Copper split into the coins shown, each with its digits: the first coin
-    shown takes no leading zero, and every coin after it takes two
-    (123g 00s 00c, 1s 12c, 3c). Both money formats below draw from this.
+    Copper split into the coins shown, each with its digits. A whole amount of
+    one coin stands alone (123g, 40s). Otherwise the first coin shown takes no
+    leading zero, and every coin after it takes two digits (1g 05s 00c,
+    1s 12c, 3c). Both money formats below draw from this.
 ]]
 local function MoneyParts(rawValue)
 	local value = math.max(rawValue or 0, 0)
@@ -184,12 +185,15 @@ local function MoneyParts(rawValue)
 
 	if gold > 0 then
 		insert(parts, { "GOLD", ns:FormatCommaNumber(gold) })
-	end
-
-	if gold > 0 then
+		if silver == 0 and copper == 0 then
+			return parts
+		end
 		insert(parts, { "SILVER", format("%02d", silver) })
 	elseif silver > 0 then
 		insert(parts, { "SILVER", format("%d", silver) })
+		if copper == 0 then
+			return parts
+		end
 	end
 
 	if gold > 0 or silver > 0 then
@@ -256,7 +260,7 @@ local BAG_SLOTS = ns.LAST_BAG_INDEX
     answering at all, means nothing is loaded yet.
 
     Shared by the bag-space warning (Bag-Warnings.lua), the bank-retrieval
-    budget (Bank-Retrieval.lua) and the loot window's make-room button
+    budget (Bank-Retrieval.lua) and the Erase Lowest window
     (Loot-Make-Room.lua), which is what puts it here rather than in any one.
 ]]
 function ns:CountFreeBagSlots()
