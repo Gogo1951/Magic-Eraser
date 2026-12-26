@@ -6,7 +6,7 @@ Delete and auto-sell junk to free up bag space. Erase completed quest items, out
 
 ### Erasing
 
-<img width="800" alt="README-Infographic-Erasing" src="https://github.com/user-attachments/assets/5f6b57bf-deb4-40f5-9b9a-b8246c59c4af" />
+<img width="800" alt="README-Infographic-Erasing" src="https://github.com/user-attachments/assets/a4b65ded-42a2-453a-9ad1-77eb5bd4c20d" />
 
 * **One Click, One Free Slot** // The mini-map button wears the icon of your cheapest junk. Right-Click it and it's gone.
 * **Room for That Drop** // Bags full at the loot window? A button right beside it erases your cheapest junk so the loot fits.
@@ -18,7 +18,7 @@ Delete and auto-sell junk to free up bag space. Erase completed quest items, out
 
 ### Alerts & Tints
 
-<img width="800" alt="README-Infographic-Alerts-Tints" src="https://github.com/user-attachments/assets/c94eb0ee-48bd-4f47-98ea-94601f4ec13d" />
+<img width="800" alt="README-Infographic-Alerts-Tints" src="https://github.com/user-attachments/assets/febbc858-8b75-4273-addd-17283d3daf26" />
 
 * **Spot Junk at a Glance** // A tint marks the junk in your bags and bank, in Baganator, Bagnon, AdiBags, ArkInventory, BetterBags and ElvUI too.
 * **Know Why It's Junk** // Item tooltips say why something counts as junk, or which Protect List keeps it safe.
@@ -28,7 +28,7 @@ Delete and auto-sell junk to free up bag space. Erase completed quest items, out
 
 ### Merchant & Bank
 
-<img width="800" alt="README-Infographic-Merchant-Bank" src="https://github.com/user-attachments/assets/245d5324-de46-463a-af76-39796b0e3067" />
+<img width="800" alt="README-Infographic-Merchant-Bank" src="https://github.com/user-attachments/assets/244e59be-5440-4316-8dbb-7be10c85533a" />
 
 * **Junk Sells Itself** // Open any merchant and your junk is sold, and chat says what it made.
 * **Bank Junk Comes Home** // Junk hiding in your bank hops back into your bags to sell with the rest.
@@ -38,7 +38,7 @@ Delete and auto-sell junk to free up bag space. Erase completed quest items, out
 
 ### Skip Typing DELETE
 
-<img width="800" alt="README-Infographic-Skip-Typing-DELETE" src="https://github.com/user-attachments/assets/8c4ebe28-c5e2-44d9-aef1-4cc587aedb25" />
+<img width="800" alt="README-Infographic-Skip-Typing-DELETE" src="https://github.com/user-attachments/assets/6b8ef444-4b11-4f16-91b7-5a465a2279a9" />
 
 * **No More Typing DELETE** // Deleting a Rare or better item that no merchant will buy takes a simple Yes or No.
 * **Your Call** // Stretch it to every item, or switch it off.
