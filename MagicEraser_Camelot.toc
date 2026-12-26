@@ -61,6 +61,8 @@ Data/Camelot/Consumables-Camelot.lua
 Data/Camelot/Meat-Fish-Camelot.lua
 Data/Camelot/Ammo-Camelot.lua
 Data/Camelot/Equipment-Camelot.lua
+Data/Camelot/Undestroyable-Camelot.lua
+Data/Camelot/Holiday-Toys-Camelot.lua
 Data/Camelot/Class-Reagents-Camelot.lua
 Data/Camelot/Game-IDs-Camelot.lua
 Data/Default-Settings.lua
@@ -72,6 +74,7 @@ Features/Tooltip-Kit.lua
 Features/Announcements.lua
 Features/Ignore-List.lua
 Features/Erase-List.lua
+Features/Known-Items.lua
 Features/Junk-Rules.lua
 Features/Eraser.lua
 Features/Quest-Item-Alerts.lua

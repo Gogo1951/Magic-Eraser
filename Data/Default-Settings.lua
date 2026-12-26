@@ -62,6 +62,10 @@ ns.DATABASE_DEFAULTS = {
 			gray = true,
 			-- Off: a fisher or cook keeps the meat and fish they gather unless asked.
 			meatFish = false,
+			knownRecipe = true,
+			knownCollectible = true,
+			-- Off: many players keep their holiday toys for next year.
+			holidayToy = false,
 		},
 		eraseConfirmEnabled = false,
 		manualDeleteAutoFillEnabled = true,

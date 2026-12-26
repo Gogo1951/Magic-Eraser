@@ -31,13 +31,15 @@ L["CONFIRM_ERASE"] = "Supprimer %s%s ?"
 L["BAGS_FULL"] = "Vos sacs sont pleins !"
 L["BAGS_FULL_NUDGE"] = "Vos sacs sont presque pleins. Il vous reste %d emplacements."
 L["BAGS_FULL_NUDGE_ONE"] = "Vos sacs sont presque pleins. Il vous reste 1 emplacement."
-L["BAGS_FULL_JUNK"] = "Vos sacs sont pleins, mais %d emplacements sont occupés par du rebut."
-L["BAGS_FULL_JUNK_ONE"] = "Vos sacs sont pleins, mais 1 emplacement est occupé par du rebut."
+L["BAGS_FULL_JUNK"] =
+	"Vos sacs sont pleins, mais %d emplacements sont occupés par du rebut. Faites un clic droit sur le bouton de la minicarte pour en supprimer."
+L["BAGS_FULL_JUNK_ONE"] =
+	"Vos sacs sont pleins, mais 1 emplacement est occupé par du rebut. Faites un clic droit sur le bouton de la minicarte pour le supprimer."
 L["LOOT_ERASE_TITLE"] = "Supprimer la plus faible valeur"
 L["LOOT_ERASE_BUTTON"] = "Supprimer %s"
 L["CURSOR_TOO_FAST"] = "Doucement ! Vous cliquez plus vite que le jeu ne peut supprimer les objets."
 L["ERASE_CANDIDATE_CHANGED"] =
-	"Cet objet a changé avant de pouvoir être supprimé, rien n'a donc été supprimé. Vérifiez le bouton de la minicarte et réessayez."
+	"Cet objet a changé avant de pouvoir être supprimé, rien n'a donc été supprimé. Vérifiez votre Objet de plus faible valeur et réessayez."
 L["ERASED_ITEM"] = "%s%s supprimé."
 L["QUEST_ITEM_READY"] =
 	"%s%s peut maintenant être supprimé en toute sécurité. C'est un reste d'une quête que vous avez terminée."
@@ -54,6 +56,8 @@ L["AUTO_VEND_COMBAT_DEFERRED"] = "La Vente auto s'effectuera à la fin du combat
 
 -- Auto-Repair
 L["REPAIRED_GEAR"] = "Votre équipement a été réparé pour %s."
+L["REPAIR_TOO_EXPENSIVE"] =
+	"Les réparations coûtent %s, plus que ce que vous avez, votre équipement n'a donc pas été réparé."
 
 -- Bank Retrieval
 L["BANK_RETRIEVED"] = "%s objets (%s emplacements de sac) retirés de votre banque, valeur %s."
@@ -231,6 +235,15 @@ L["OPTIONS_KIND_GRAY_DESCRIPTION"] = "Tout objet gris qu'un marchand achète."
 L["OPTIONS_KIND_MEAT_FISH"] = "Viande et poisson dépassés"
 L["OPTIONS_KIND_MEAT_FISH_DESCRIPTION"] =
 	"Viande et poisson utilisés par une recette de cuisine, poisson cru comestible compris, une fois que vous les dépassez de dix niveaux. Le poisson comestible qu'aucune recette n'utilise compte comme Nourriture et boissons dépassées."
+L["OPTIONS_KIND_KNOWN_RECIPE"] = "Recettes liées déjà connues"
+L["OPTIONS_KIND_KNOWN_RECIPE_DESCRIPTION"] =
+	"Recettes, patrons, plans et livres de classe liés que vous connaissez déjà. Ceux qui ne sont pas liés sont conservés pour vos rerolls, tout comme ceux que vous pouvez encore échanger ou vous faire rembourser."
+L["OPTIONS_KIND_KNOWN_COLLECTIBLE"] = "Objets de collection liés déjà connus"
+L["OPTIONS_KIND_KNOWN_COLLECTIBLE_DESCRIPTION"] =
+	"Jouets, montures et mascottes liés que vous avez déjà appris. Une mascotte que vous pouvez apprendre à nouveau est conservée, tout comme ce que vous pouvez encore échanger ou vous faire rembourser."
+L["OPTIONS_KIND_HOLIDAY_TOY"] = "Jouets de fête"
+L["OPTIONS_KIND_HOLIDAY_TOY_DESCRIPTION"] =
+	"Objets de fête purement décoratifs, comme les feux d'artifice, le gui et les baguettes de déguisement, une fois leur fête terminée. Ceux qui expirent d'eux-mêmes sont du rebut tout de suite. Les vêtements, mascottes, boules de neige, nourriture, boissons et tout ce qui aide en combat sont conservés. La récupération à la banque retire aussi ces jouets de votre banque."
 L["OPTIONS_KIND_UNCHECKED_DESCRIPTION"] =
 	"Décoché, ce n'est pas du rebut. Ce n'est jamais supprimé, vendu ni retiré de la banque."
 L["OPTIONS_KINDS_NONE_CHECKED"] =
@@ -275,6 +288,8 @@ L["TAB_MERCHANT_BANK_DESCRIPTION"] =
 	"Vend votre rebut dès que vous ouvrez la fenêtre d'un marchand, y répare votre équipement si vous le souhaitez, et ramène dans vos sacs le rebut de votre banque pour qu'il parte avec le reste. Rien de ce qui figure sur votre Liste de protection n'est touché."
 
 -- Auto-Vend
+L["OPTIONS_AUTO_VEND_DESCRIPTION"] =
+	"Vend votre rebut dès que vous ouvrez la fenêtre d'un marchand, en commençant par le moins cher. Maintenez Maj à l'ouverture du marchand pour ignorer la vente."
 L["OPTIONS_ENABLE_AUTO_VEND"] = "Activer la Vente auto"
 L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 	"Active ou désactive la vente chez les marchands. Les objets de votre Liste de protection ne sont jamais vendus."
@@ -302,7 +317,7 @@ L["OPTIONS_BANK_CUSHION_NOTE_ONE"] =
 -- Auto-Repair
 L["OPTIONS_AUTO_REPAIR_HEADER"] = "Réparation auto"
 L["OPTIONS_AUTO_REPAIR_DESCRIPTION"] =
-	"Répare votre équipement avec votre propre or quand vous parlez à un marchand qui peut le faire. Si vous ne pouvez pas payer toute la facture, votre équipement n'est pas touché. Maintenez Maj à l'ouverture du marchand pour l'ignorer."
+	"Répare votre équipement avec votre propre or quand vous parlez à un marchand qui peut le faire. Si vous ne pouvez pas payer toute la facture, votre équipement n'est pas touché et un message vous le dit dans la discussion. Maintenez Maj à l'ouverture du marchand pour ignorer la réparation."
 L["OPTIONS_ENABLE_AUTO_REPAIR"] = "Activer la Réparation auto"
 L["OPTIONS_ENABLE_AUTO_REPAIR_DESCRIPTION"] =
 	"Active ou désactive la Réparation auto. Chaque réparation indique dans la discussion ce qu'elle a coûté."

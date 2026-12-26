@@ -30,14 +30,16 @@ L["CONFIRM_ERASE"] = "%s%s 삭제하시겠습니까?"
 L["BAGS_FULL"] = "가방이 가득 찼습니다!"
 L["BAGS_FULL_NUDGE"] = "가방이 거의 찼습니다. %d칸 남았습니다."
 L["BAGS_FULL_NUDGE_ONE"] = "가방이 거의 찼습니다. 1칸 남았습니다."
-L["BAGS_FULL_JUNK"] = "가방이 가득 찼지만, 잡동사니가 %d칸을 차지하고 있습니다."
-L["BAGS_FULL_JUNK_ONE"] = "가방이 가득 찼지만, 잡동사니가 1칸을 차지하고 있습니다."
+L["BAGS_FULL_JUNK"] =
+	"가방이 가득 찼지만, 잡동사니가 %d칸을 차지하고 있습니다. 미니맵 버튼을 오른쪽 클릭하면 일부를 삭제할 수 있습니다."
+L["BAGS_FULL_JUNK_ONE"] =
+	"가방이 가득 찼지만, 잡동사니가 1칸을 차지하고 있습니다. 미니맵 버튼을 오른쪽 클릭하면 삭제할 수 있습니다."
 L["LOOT_ERASE_TITLE"] = "최저가 삭제"
 L["LOOT_ERASE_BUTTON"] = "%s 삭제"
 L["CURSOR_TOO_FAST"] =
 	"천천히 하세요! 게임이 아이템을 삭제하는 속도보다 빠르게 클릭하고 있습니다."
 L["ERASE_CANDIDATE_CHANGED"] =
-	"삭제하기 전에 아이템이 바뀌어 아무것도 삭제하지 않았습니다. 미니맵 버튼을 확인하고 다시 시도하세요."
+	"삭제하기 전에 아이템이 바뀌어 아무것도 삭제하지 않았습니다. 최저가 아이템을 확인하고 다시 시도하세요."
 L["ERASED_ITEM"] = "%s%s 삭제됨."
 L["QUEST_ITEM_READY"] =
 	"%s%s 아이템은 이제 안전하게 삭제할 수 있습니다. 완료한 퀘스트에서 남은 아이템입니다."
@@ -54,6 +56,8 @@ L["AUTO_VEND_COMBAT_DEFERRED"] = "전투가 끝나면 자동 판매가 진행됩
 
 -- Auto-Repair
 L["REPAIRED_GEAR"] = "%s에 장비를 수리했습니다."
+L["REPAIR_TOO_EXPENSIVE"] =
+	"수리 비용이 %s입니다. 가진 돈보다 많아서 장비를 수리하지 않았습니다."
 
 -- Bank Retrieval
 L["BANK_RETRIEVED"] = "은행에서 %s개 아이템 (가방 %s칸) 꺼냄, 가치 %s."
@@ -232,6 +236,15 @@ L["OPTIONS_KIND_GRAY_DESCRIPTION"] = "상인이 구매하는 모든 회색 아�
 L["OPTIONS_KIND_MEAT_FISH"] = "저레벨 고기 및 생선"
 L["OPTIONS_KIND_MEAT_FISH_DESCRIPTION"] =
 	"요리법에 쓰이는 고기와 생선입니다. 날로 먹을 수 있는 생선도 포함되며, 10레벨 이상 높아지면 삭제됩니다. 요리법에 쓰이지 않는 먹을 수 있는 생선은 저레벨 음식 및 음료로 취급됩니다."
+L["OPTIONS_KIND_KNOWN_RECIPE"] = "이미 배운 귀속 제조법"
+L["OPTIONS_KIND_KNOWN_RECIPE_DESCRIPTION"] =
+	"이미 배운 귀속 제조법, 도안, 도면, 직업 책입니다. 귀속되지 않은 것은 부캐릭터를 위해 남겨 두며, 아직 거래하거나 환불받을 수 있는 것도 남겨 둡니다."
+L["OPTIONS_KIND_KNOWN_COLLECTIBLE"] = "이미 배운 귀속 수집품"
+L["OPTIONS_KIND_KNOWN_COLLECTIBLE_DESCRIPTION"] =
+	"이미 배운 귀속 장난감, 탈것, 애완동물입니다. 다시 배울 수 있는 애완동물은 남겨 두며, 아직 거래하거나 환불받을 수 있는 것도 남겨 둡니다."
+L["OPTIONS_KIND_HOLIDAY_TOY"] = "축제 장난감"
+L["OPTIONS_KIND_HOLIDAY_TOY_DESCRIPTION"] =
+	"폭죽, 겨우살이, 변장 마법봉처럼 장식용일 뿐인 축제 아이템이며, 해당 축제가 끝나면 잡동사니가 됩니다. 저절로 사라지는 아이템은 바로 잡동사니가 됩니다. 옷, 애완동물, 눈덩이, 음식, 음료, 전투에 도움이 되는 아이템은 남겨 둡니다. 은행에서 가져오기는 은행에 있는 이 장난감도 꺼냅니다."
 L["OPTIONS_KIND_UNCHECKED_DESCRIPTION"] =
 	"체크하지 않으면 잡동사니가 아닙니다. 삭제하거나 판매하거나 은행에서 꺼내지 않습니다."
 L["OPTIONS_KINDS_NONE_CHECKED"] =
@@ -276,6 +289,8 @@ L["TAB_MERCHANT_BANK_DESCRIPTION"] =
 	"상인 창을 여는 즉시 잡동사니를 판매하고, 원하면 그 자리에서 장비를 수리하며, 은행에 있는 잡동사니도 가방으로 가져와 함께 처리합니다. 보호 목록에 있는 아이템은 건드리지 않습니다."
 
 -- Auto-Vend
+L["OPTIONS_AUTO_VEND_DESCRIPTION"] =
+	"상인 창을 여는 즉시 잡동사니를 가장 싼 것부터 판매합니다. 상인 창을 열 때 Shift를 누르고 있으면 건너뜁니다."
 L["OPTIONS_ENABLE_AUTO_VEND"] = "자동 판매 활성화"
 L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 	"상인에게 판매하는 기능을 켜거나 끕니다. 보호 목록에 있는 아이템은 절대 판매하지 않습니다."
@@ -302,7 +317,7 @@ L["OPTIONS_BANK_CUSHION_NOTE_ONE"] = "가방 공간 경고가 켜져 있으므�
 -- Auto-Repair
 L["OPTIONS_AUTO_REPAIR_HEADER"] = "자동 수리"
 L["OPTIONS_AUTO_REPAIR_DESCRIPTION"] =
-	"수리할 수 있는 상인과 대화하면 내 골드로 장비를 수리합니다. 전체 비용을 낼 수 없으면 장비를 그대로 둡니다. 상인 창을 열 때 Shift를 누르고 있으면 건너뜁니다."
+	"수리할 수 있는 상인과 대화하면 내 골드로 장비를 수리합니다. 전체 비용을 낼 수 없으면 장비를 그대로 두고 대화창에 알립니다. 상인 창을 열 때 Shift를 누르고 있으면 건너뜁니다."
 L["OPTIONS_ENABLE_AUTO_REPAIR"] = "자동 수리 활성화"
 L["OPTIONS_ENABLE_AUTO_REPAIR_DESCRIPTION"] =
 	"자동 수리를 켜거나 끕니다. 수리할 때마다 든 비용을 대화창에 알려 줍니다."

@@ -164,7 +164,7 @@ ns.ALLOWED_DELETE_QUEST_STARTING_ITEMS = {
 How We Got the Data
 
 Last Validated
-	2026-12-22, wago.tools, WoW Forever 1.60.1.71542
+	2026-12-26, wago.tools, WoW Forever 1.60.1.71619
 
 Notes
 	- Items that hand you a quest when you right-click them. Unlike Quest-Items, which a turn-in consumes, these create the quest, so they're safe to erase for two separate reasons:
@@ -294,10 +294,10 @@ Wowhead
 	https://www.wowhead.com/forever/quest=96265
 
 wago.tools
-	https://wago.tools/db2/ItemSparse?build=1.60.1.71542
-	https://wago.tools/db2/QuestV2?build=1.60.1.71542
-	https://wago.tools/db2/SpellEffect?build=1.60.1.71542
-	https://wago.tools/db2/Item?build=1.60.1.71542
+	https://wago.tools/db2/ItemSparse?build=1.60.1.71619
+	https://wago.tools/db2/QuestV2?build=1.60.1.71619
+	https://wago.tools/db2/SpellEffect?build=1.60.1.71619
+	https://wago.tools/db2/Item?build=1.60.1.71619
 
 QuestieDB
 	https://raw.githubusercontent.com/Questie/QuestieDB/master/data/Forever/foreverQuestDB.lua

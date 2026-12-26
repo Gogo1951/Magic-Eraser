@@ -60,7 +60,7 @@ ns.KEEP_EQUIPMENT = {
 How We Got the Data
 
 Last Validated
-	2026-12-22, wago.tools, TBC Anniversary 2.5.6.71321
+	2026-12-26, wago.tools, TBC Anniversary 2.5.6.71321
 
 Notes
 	- White weapons and armor are judged by rule in Features/Junk-Rules.lua, the way grays are, so this file lists no junk at all: only the white gear that rule would wrongly erase. The rule checks this table before anything else.

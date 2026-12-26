@@ -27,24 +27,15 @@ local function ProtectedBy(itemId)
 end
 
 --[[
-    Junk the eraser's scan skips because the stack is over Maximum Value to
-    Erase still sells at the next merchant: Auto-Vend's rule has no cap. Read
-    without bag and slot, so white weapons and armor (the crafted check) get no
-    line. Erase List entries are never capped, so they show above already.
+    Junk the eraser's scan passes over, because the stack is over Maximum Value
+    to Erase or the game won't destroy it, still sells at the next merchant:
+    Auto-Vend's rule has neither limit.
 ]]
 local function SoldNotErasedLabel(itemId)
-	local profile = ns.db.profile
-	if not (profile.autoVendEnabled and profile.valueCapEnabled) then
+	if not ns.db.profile.autoVendEnabled then
 		return nil
 	end
-	local name, _, rarity, _, _, _, _, _, _, _, sellPrice = C_Item.GetItemInfo(itemId)
-	if not name or not sellPrice or sellPrice <= 0 then
-		return nil
-	end
-	local reason = ns:GetItemDeleteReason(itemId, rarity, sellPrice)
-	if reason == "manual" then
-		return nil
-	end
+	local reason = ns:GetSoldOnlyReason(itemId)
 	return reason and KIND_LABELS[reason]
 end
 

@@ -18,7 +18,11 @@ function ns:RepairAtMerchant()
 	end
 
 	local cost, canRepair = GetRepairAllCost()
-	if not (canRepair and cost and cost > 0 and cost <= GetMoney()) then
+	if not (canRepair and cost and cost > 0) then
+		return
+	end
+	if cost > GetMoney() then
+		ns:PrintMessage(string.format(L["REPAIR_TOO_EXPENSIVE"], ns:FormatCurrency(cost)))
 		return
 	end
 

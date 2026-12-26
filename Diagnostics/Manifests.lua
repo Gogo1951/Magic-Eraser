@@ -253,6 +253,67 @@ ns.DIAGNOSTIC_API_CHECKS = {
 			return type(ITEM_CREATED_BY) == "string" and ITEM_CREATED_BY:find("%s", 1, true) ~= nil
 		end,
 	},
+	--[[
+	    The known-item check's reads (Features/Known-Items.lua): the client's own
+	    lines that say a copy is soulbound, known, still tradeable or still
+	    refundable, and a pet's collected count. Without the first four every
+	    known recipe, toy, mount and pet is kept. The Toy Box and Mount Journal
+	    calls are asked only on WoW Forever (ns.HAS_COLLECTIONS).
+	]]
+	{
+		"ITEM_SOULBOUND",
+		function()
+			return type(ITEM_SOULBOUND) == "string"
+		end,
+	},
+	{
+		"ITEM_SPELL_KNOWN",
+		function()
+			return type(ITEM_SPELL_KNOWN) == "string"
+		end,
+	},
+	{
+		"BIND_TRADE_TIME_REMAINING",
+		function()
+			return type(BIND_TRADE_TIME_REMAINING) == "string" and BIND_TRADE_TIME_REMAINING:find("%%%d?%$?s") ~= nil
+		end,
+	},
+	{
+		"REFUND_TIME_REMAINING",
+		function()
+			return type(REFUND_TIME_REMAINING) == "string" and REFUND_TIME_REMAINING:find("%%%d?%$?s") ~= nil
+		end,
+	},
+	{
+		"ITEM_PET_KNOWN",
+		function()
+			return type(ITEM_PET_KNOWN) == "string" and ITEM_PET_KNOWN:find("%%%d?%$?d") ~= nil
+		end,
+	},
+	{
+		"GetServerTime and date (holiday toys)",
+		function()
+			return type(GetServerTime) == "function" and type(date) == "function"
+		end,
+	},
+	{
+		"PlayerHasToy",
+		function()
+			return type(PlayerHasToy) == "function"
+		end,
+	},
+	{
+		"C_MountJournal.GetMountFromItem",
+		function()
+			return type(C_MountJournal) == "table" and type(C_MountJournal.GetMountFromItem) == "function"
+		end,
+	},
+	{
+		"C_MountJournal.GetMountInfoByID",
+		function()
+			return type(C_MountJournal) == "table" and type(C_MountJournal.GetMountInfoByID) == "function"
+		end,
+	},
 	{
 		"GetCursorInfo",
 		function()
@@ -615,10 +676,10 @@ end
     (ns:IsIgnored, then ns:GetItemDeleteReason), tallying each stack the way
     the features would see it: protected by a list, still loading its item
     info (every scan skips these and retries a bounded number of times),
-    flagged by reason, flagged but held back by the value cap (the eraser and
-    the junk tint honor it, Auto-Vend and Bank Retrieval don't), and flagged
-    with or without a vendor price (Auto-Vend sells only what has one). Read
-    only: nothing is requested.
+    flagged by reason, flagged but passed over by the eraser and the junk tint
+    because the game won't destroy it or it is over the value cap (Auto-Vend
+    and Bank Retrieval mind neither), and flagged with or without a vendor
+    price (Auto-Vend sells only what has one). Read only: nothing is requested.
 ]]
 local function TallyContainers(containers)
 	local tally = {
@@ -627,6 +688,7 @@ local function TallyContainers(containers)
 		loading = 0,
 		flagged = 0,
 		overCap = 0,
+		undestroyable = 0,
 		sellable = 0,
 		sellValue = 0,
 		noPrice = 0,
@@ -650,7 +712,9 @@ local function TallyContainers(containers)
 				elseif reason then
 					tally.flagged = tally.flagged + 1
 					tally.reasons[reason] = (tally.reasons[reason] or 0) + 1
-					if ns:IsOverValueCap(value, reason) then
+					if (ns.UNDESTROYABLE_ITEMS or {})[info.itemID] then
+						tally.undestroyable = tally.undestroyable + 1
+					elseif ns:IsOverValueCap(value, reason) then
 						tally.overCap = tally.overCap + 1
 					end
 					if (sellPrice or 0) > 0 then
@@ -778,12 +842,62 @@ local function ReasonBreakdown(tally)
 end
 
 --[[
+    Whether the known-item check can judge anything, by the same reads
+    GetKnownSlotState makes (Features/Known-Items.lua): missing any one, every
+    known recipe, toy, mount and pet reads as unreadable and is kept. Toys,
+    mounts and pets are judged only where the client has collections.
+]]
+local function KnownItemReadout()
+	local missing = {}
+	for _, constant in ipairs({ "ITEM_SOULBOUND", "ITEM_SPELL_KNOWN" }) do
+		if not _G[constant] then
+			missing[#missing + 1] = constant
+		end
+	end
+	for _, constant in ipairs({ "BIND_TRADE_TIME_REMAINING", "REFUND_TIME_REMAINING" }) do
+		if not ns.BuildLinePattern(_G[constant], ".+") then
+			missing[#missing + 1] = constant
+		end
+	end
+	return string.format(
+		"client strings %s, judges %s",
+		missing[1] and ("MISSING " .. table.concat(missing, ", ") .. " (every known item is kept)") or "present",
+		ns.HAS_COLLECTIONS and "recipes, toys, mounts and pets" or "recipes only"
+	)
+end
+
+--[[
+    The day the holiday toy rule reads and what it makes of each holiday
+    (IsHolidayRunning in Features/Junk-Rules.lua). A toy is kept while its
+    holiday runs, and one whose holiday has no dates is always kept.
+]]
+local function HolidayReadout()
+	if not (type(GetServerTime) == "function" and type(date) == "function") then
+		return "(GetServerTime or date MISSING)"
+	end
+	local holidays = {}
+	for holiday in pairs(ns.HOLIDAY_DATES or {}) do
+		holidays[#holidays + 1] = holiday
+	end
+	table.sort(holidays)
+	for index, holiday in ipairs(holidays) do
+		holidays[index] = holiday .. (ns:IsHolidayRunning(holiday) and " running" or " over")
+	end
+	return string.format(
+		"today %s; %s",
+		date("%Y-%m-%d", GetServerTime()),
+		holidays[1] and table.concat(holidays, ", ") or "NO DATES (every untimed holiday toy is kept)"
+	)
+end
+
+--[[
     The state most likely to explain a "nothing gets erased" report: the player
     context the rules read (level, combat, and the race and class bits the
     quest-starter gate compares), the profile every switch is read from, every
     switch that can quiet a feature, the route the item tooltips hook in by,
-    whether the white-gear rule has its two reads and the crafted check its
-    pattern, the key bindings, which bag windows the junk tint hooked, how many
+    whether the white-gear rule has its two reads, the crafted check its
+    pattern and the known-item check its strings, which holidays the holiday
+    toy rule sees running, the key bindings, which bag windows the junk tint hooked, how many
     buttons it has drawn and which loaded bag add-ons it didn't hook, where
     /eraser goes, what Skip Typing DELETE sees, what the bags hold by verdict,
     the crafted check's reading of every white weapon and armor piece, the
@@ -862,6 +976,8 @@ function ns:BuildEraserContextReport()
 		type(ns.GetItemStats) == "function" and "present" or "MISSING"
 	)
 	lines[#lines + 1] = "Crafted check pattern: " .. (ns:GetCraftedLinePattern() or "MISSING (every white is kept)")
+	lines[#lines + 1] = "Known-item check: " .. KnownItemReadout()
+	lines[#lines + 1] = "Holidays: " .. HolidayReadout()
 
 	lines[#lines + 1] = "Key bindings:"
 	for _, bindingName in ipairs(BINDING_NAMES) do
@@ -896,10 +1012,11 @@ function ns:BuildEraserContextReport()
 		retryPending and "yes" or "no"
 	)
 	lines[#lines + 1] = string.format(
-		"  Flagged: %d (%s), %d of them over the value cap",
+		"  Flagged: %d (%s), %d of them over the value cap, %d the game won't destroy",
 		bags.flagged,
 		ReasonBreakdown(bags),
-		bags.overCap
+		bags.overCap,
+		bags.undestroyable
 	)
 	lines[#lines + 1] = CraftedSlotsLine("  White weapons and armor", TallyCraftedSlots(ns.CARRIED_BAGS))
 
@@ -924,13 +1041,15 @@ function ns:BuildEraserContextReport()
 		tostring((ns.db and ns.db.char.eraseListSeeded) and true or false)
 	)
 	lines[#lines + 1] = string.format(
-		"Databases: quest=%d, questStarting=%d, consumables=%d, meatFish=%d, ammo=%d, keepEquipment=%d",
+		"Databases: quest=%d, questStarting=%d, consumables=%d, meatFish=%d, ammo=%d, keepEquipment=%d, undestroyable=%d, holidayToys=%d",
 		CountKeys(ns.ALLOWED_DELETE_QUEST_ITEMS),
 		CountKeys(ns.ALLOWED_DELETE_QUEST_STARTING_ITEMS),
 		CountKeys(ns.ALLOWED_DELETE_CONSUMABLES),
 		CountKeys(ns.ALLOWED_DELETE_MEAT_FISH),
 		CountKeys(ns.ALLOWED_DELETE_AMMO),
-		CountKeys(ns.KEEP_EQUIPMENT)
+		CountKeys(ns.KEEP_EQUIPMENT),
+		CountKeys(ns.UNDESTROYABLE_ITEMS),
+		CountKeys(ns.HOLIDAY_TOYS)
 	)
 	-- Seed data only. Nothing filters on this at scan time; see ns.CLASS_REAGENTS.
 	local reagents = ns.CLASS_REAGENTS and ns.CLASS_REAGENTS[class]
@@ -979,7 +1098,7 @@ function ns:BuildEraserContextReport()
 			lines[#lines + 1] = "  tooltip  = " .. (tooltipLine:gsub("|", "||"))
 		end
 	else
-		lines[#lines + 1] = "Current erase candidate: (none -- no flagged items in bags)"
+		lines[#lines + 1] = "Current erase candidate: (none -- nothing flagged above that the eraser can take)"
 	end
 
 	return table.concat(lines, "\n")
@@ -1037,13 +1156,38 @@ local function WhiteGearFacts(itemId, reason)
 	return "white, but not gear the white-gear rule takes"
 end
 
+-- The known-item check's kinds and answers (GetKnownSlotState in Features/Known-Items.lua), in words.
+local KNOWN_KIND_TEXT = { knownRecipe = "recipe", knownCollectible = "toy, mount or pet" }
+local KNOWN_STATE_TEXT = {
+	spent = "already known and soulbound",
+	notSoulbound = "not soulbound",
+	notKnown = "soulbound, its tooltip doesn't say it's known",
+	learnable = "a pet you can learn again",
+	tradeable = "still tradeable to the group",
+	refundable = "still refundable",
+	unreadable = "its slot tooltip unreadable",
+}
+
+local function KnownItemFacts(itemId, sellPrice, kind, state)
+	local facts = KNOWN_KIND_TEXT[kind] .. ", " .. KNOWN_STATE_TEXT[state]
+	if (ns.UNDESTROYABLE_ITEMS or {})[itemId] then
+		facts = facts .. ", the game won't destroy it"
+		if (sellPrice or 0) == 0 then
+			facts = facts .. " and no merchant buys it"
+		end
+	end
+	return facts
+end
+
 -- What the rules read about an item, in the order they read it (GetRuleDeleteReason in Features/Junk-Rules.lua).
-local function RuleFacts(itemId, rarity, sellPrice, reason)
+local function RuleFacts(itemId, rarity, sellPrice, reason, bag, slot)
+	local knownKind, knownState = ns:GetKnownItemState(itemId, bag, slot)
 	local starterRow = (ns.ALLOWED_DELETE_QUEST_STARTING_ITEMS or {})[itemId]
 	local questRow = (ns.ALLOWED_DELETE_QUEST_ITEMS or {})[itemId]
 	local meatFishRow = (ns.ALLOWED_DELETE_MEAT_FISH or {})[itemId]
 	local consumableRow = (ns.ALLOWED_DELETE_CONSUMABLES or {})[itemId]
 	local ammoRow = (ns.ALLOWED_DELETE_AMMO or {})[itemId]
+	local holidayRow = (ns.HOLIDAY_TOYS or {})[itemId]
 	if starterRow or questRow then
 		return QuestFacts(starterRow, questRow)
 	elseif meatFishRow then
@@ -1056,6 +1200,16 @@ local function RuleFacts(itemId, rarity, sellPrice, reason)
 		)
 	elseif ammoRow then
 		return "ammo, next vendor tier at level " .. tostring(ammoRow[2] or "none")
+	elseif holidayRow then
+		return string.format(
+			"holiday toy, %s %s%s",
+			holidayRow[1],
+			ns:IsHolidayRunning(holidayRow[1]) and "running now" or "not running",
+			holidayRow[2] and ", expires on its own" or ""
+		)
+	elseif knownKind and (not reason or reason == knownKind) then
+		-- A gray one the known-item check keeps can still go as a gray, so that falls through.
+		return KnownItemFacts(itemId, sellPrice, knownKind, knownState)
 	elseif (rarity == 0 or rarity == 1) and (sellPrice or 0) == 0 then
 		return "no vendor price"
 	elseif rarity == 1 then
@@ -1076,14 +1230,18 @@ local function StackVerdict(info, bag, slot)
 		return "LOADING (item data not here yet)"
 	end
 	local reason = ns:GetRuleDeleteReason(itemId, rarity, sellPrice, bag, slot)
+	local isUndestroyable = (ns.UNDESTROYABLE_ITEMS or {})[itemId]
 	if reason == "manual" then
-		return "JUNK manual (Erase List)"
+		return isUndestroyable and "JUNK manual, never erased because the game won't destroy it (Erase List)"
+			or "JUNK manual (Erase List)"
 	end
-	local facts = RuleFacts(itemId, rarity, sellPrice, reason)
+	local facts = RuleFacts(itemId, rarity, sellPrice, reason, bag, slot)
 	if not reason then
 		return "KEPT (" .. facts .. ")"
 	elseif not ns:IsJunkKind(reason) then
 		return string.format("KEPT (%s is unchecked; %s)", reason, facts)
+	elseif isUndestroyable then
+		return string.format("JUNK %s, sold but never erased (%s)", reason, facts)
 	elseif ns:IsOverValueCap((sellPrice or 0) * (info.stackCount or 1), reason) then
 		return string.format("JUNK %s, over the value cap so never erased (%s)", reason, facts)
 	end
@@ -1453,7 +1611,7 @@ ns.DIAGNOSTIC_REPORTS_OWN = {
 		{
 			id = "eraser",
 			title = "Eraser Context",
-			description = "Shows your character and profile, every switch that can stop an erase, how item tooltips hook in, your key bindings, what your bags hold, list sizes and the item the eraser would take next.",
+			description = "Shows your character and profile, every switch that can stop an erase, how item tooltips hook in, which holidays are running, your key bindings, what your bags hold, list sizes and the item the eraser would take next.",
 			build = function()
 				return ns:BuildEraserContextReport()
 			end,
@@ -1518,6 +1676,11 @@ ns.DIAGNOSTIC_NAME_LOOKUPS = {
 	UiLabel("DELETE_GOOD_ITEM"),
 	UiLabel("DELETE_ITEM_CONFIRM_STRING"),
 	UiLabel("ITEM_CREATED_BY"),
+	UiLabel("ITEM_SOULBOUND"),
+	UiLabel("ITEM_SPELL_KNOWN"),
+	UiLabel("ITEM_PET_KNOWN"),
+	UiLabel("BIND_TRADE_TIME_REMAINING"),
+	UiLabel("REFUND_TIME_REMAINING"),
 	UiLabel("ITEM_QUALITY3_DESC"),
 	UiLabel("KEY_BINDINGS"),
 	UiLabel("SETTINGS_KEYBINDINGS_LABEL"),
@@ -1564,7 +1727,8 @@ ns.DIAGNOSTIC_NAME_LOOKUPS = {
     (Diagnostics/Diagnostics-Kit.lua). Each entry's label is the table-name part of
     its file name, so ns.DataSourceFileName can name the file this client's
     folder built. Each source names the static table on ns, or a single-ID
-    constant, and its kind, "item" or "quest". Ids are reached through rowId(key, row) over the table's pairs, or through collect(tbl) for a table not keyed by the id it
+    constant, and its kind: "item", "quest", or "other" for a table with no ids
+    to look up, which reports its row count alone. Ids are reached through rowId(key, row) over the table's pairs, or through collect(tbl) for a table not keyed by the id it
     holds, which returns { id, key, row } entries. dataColumns carries the
     shipped row's own values as { header, getter(key, row) }, so the export sets
     what the file says beside what the client says. Adding a data file adds an
@@ -1720,6 +1884,25 @@ ns.DIAGNOSTIC_DATA_SOURCES = {
 	{
 		label = "Equipment",
 		sources = { { table = "KEEP_EQUIPMENT", kind = "item", rowId = KeyIsId } },
+	},
+	{
+		label = "Undestroyable",
+		sources = { { table = "UNDESTROYABLE_ITEMS", kind = "item", rowId = KeyIsId } },
+	},
+	{
+		label = "Holiday-Toys",
+		sources = {
+			{
+				table = "HOLIDAY_TOYS",
+				kind = "item",
+				rowId = KeyIsId,
+				dataColumns = {
+					{ "DATA_HOLIDAY", RowField(1) },
+					{ "DATA_IS_TIMED", RowField(2) },
+				},
+			},
+			{ table = "HOLIDAY_DATES", kind = "other" },
+		},
 	},
 	{
 		label = "Class-Reagents",

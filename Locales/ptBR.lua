@@ -30,13 +30,15 @@ L["CONFIRM_ERASE"] = "Excluir %s%s?"
 L["BAGS_FULL"] = "Suas bolsas estão cheias!"
 L["BAGS_FULL_NUDGE"] = "Suas bolsas estão quase cheias. Você tem %d espaços restantes."
 L["BAGS_FULL_NUDGE_ONE"] = "Suas bolsas estão quase cheias. Você tem 1 espaço restante."
-L["BAGS_FULL_JUNK"] = "Suas bolsas estão cheias, mas você tem %d espaços ocupados por lixo."
-L["BAGS_FULL_JUNK_ONE"] = "Suas bolsas estão cheias, mas você tem 1 espaço ocupado por lixo."
+L["BAGS_FULL_JUNK"] =
+	"Suas bolsas estão cheias, mas você tem %d espaços ocupados por lixo. Clique com o botão direito no botão do minimapa para excluir uma parte."
+L["BAGS_FULL_JUNK_ONE"] =
+	"Suas bolsas estão cheias, mas você tem 1 espaço ocupado por lixo. Clique com o botão direito no botão do minimapa para excluí-lo."
 L["LOOT_ERASE_TITLE"] = "Excluir o de menor valor"
 L["LOOT_ERASE_BUTTON"] = "Excluir %s"
 L["CURSOR_TOO_FAST"] = "Devagar! Você está clicando mais rápido do que o jogo consegue excluir itens."
 L["ERASE_CANDIDATE_CHANGED"] =
-	"Esse item mudou antes de poder ser excluído, então nada foi excluído. Confira o botão do minimapa e tente de novo."
+	"Esse item mudou antes de poder ser excluído, então nada foi excluído. Confira o seu Item de menor valor e tente de novo."
 L["ERASED_ITEM"] = "%s%s excluído."
 L["QUEST_ITEM_READY"] = "%s%s agora pode ser excluído com segurança. É sobra de uma missão que você concluiu."
 L["QUEST_STARTER_UNAVAILABLE"] =
@@ -52,6 +54,7 @@ L["AUTO_VEND_COMBAT_DEFERRED"] = "A Venda automática vai vender assim que o com
 
 -- Auto-Repair
 L["REPAIRED_GEAR"] = "Seu equipamento foi reparado por %s."
+L["REPAIR_TOO_EXPENSIVE"] = "O reparo custa %s, mais do que você tem, então seu equipamento não foi reparado."
 
 -- Bank Retrieval
 L["BANK_RETRIEVED"] = "%s itens (%s espaços de bolsa) retirados do seu banco, no valor de %s."
@@ -227,6 +230,15 @@ L["OPTIONS_KIND_GRAY_DESCRIPTION"] = "Qualquer item cinza que um comerciante com
 L["OPTIONS_KIND_MEAT_FISH"] = "Carne e peixe superados"
 L["OPTIONS_KIND_MEAT_FISH_DESCRIPTION"] =
 	"Carne e peixe usados em alguma receita de culinária, incluindo peixe cru comestível, quando você está dez níveis acima deles. Peixe comestível que nenhuma receita usa conta como Comida e bebida superadas."
+L["OPTIONS_KIND_KNOWN_RECIPE"] = "Receitas vinculadas já conhecidas"
+L["OPTIONS_KIND_KNOWN_RECIPE_DESCRIPTION"] =
+	"Receitas, moldes, projetos e livros de classe vinculados que você já conhece. Os que não estão vinculados são mantidos para seus personagens alternativos, assim como os que você ainda pode negociar ou devolver com reembolso."
+L["OPTIONS_KIND_KNOWN_COLLECTIBLE"] = "Colecionáveis vinculados já conhecidos"
+L["OPTIONS_KIND_KNOWN_COLLECTIBLE_DESCRIPTION"] =
+	"Brinquedos, montarias e mascotes vinculados que você já aprendeu. Um mascote que você pode aprender de novo é mantido, assim como tudo o que você ainda pode negociar ou devolver com reembolso."
+L["OPTIONS_KIND_HOLIDAY_TOY"] = "Brinquedos festivos"
+L["OPTIONS_KIND_HOLIDAY_TOY_DESCRIPTION"] =
+	"Itens festivos puramente decorativos, como fogos de artifício, visco e varinhas de fantasia, quando o festival deles termina. Os que expiram sozinhos são lixo na hora. Roupas, mascotes, bolas de neve, comida, bebida e tudo o que ajuda em combate são mantidos. A retirada do banco também tira esses brinquedos do seu banco."
 L["OPTIONS_KIND_UNCHECKED_DESCRIPTION"] = "Desmarcado, não é lixo. Nunca é excluído, vendido nem retirado do banco."
 L["OPTIONS_KINDS_NONE_CHECKED"] =
 	"Nenhum tipo está marcado, então só os itens da sua Lista de exclusão são excluídos ou vendidos."
@@ -269,6 +281,8 @@ L["TAB_MERCHANT_BANK_DESCRIPTION"] =
 	"Vende seu lixo assim que você abre a janela de um comerciante, repara seu equipamento ali se você quiser e traz o lixo do seu banco de volta para as bolsas para ir junto. Nada na sua Lista de proteção é tocado."
 
 -- Auto-Vend
+L["OPTIONS_AUTO_VEND_DESCRIPTION"] =
+	"Vende seu lixo assim que você abre a janela de um comerciante, do mais barato para o mais caro. Segure Shift ao abrir o comerciante para pular a venda."
 L["OPTIONS_ENABLE_AUTO_VEND"] = "Ativar Venda automática"
 L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 	"Liga ou desliga a venda em comerciantes. Itens na sua Lista de proteção nunca são vendidos."
@@ -297,7 +311,7 @@ L["OPTIONS_BANK_CUSHION_NOTE_ONE"] =
 -- Auto-Repair
 L["OPTIONS_AUTO_REPAIR_HEADER"] = "Reparo automático"
 L["OPTIONS_AUTO_REPAIR_DESCRIPTION"] =
-	"Repara seu equipamento com o seu próprio ouro quando você fala com um comerciante que pode fazer isso. Se você não puder pagar a conta inteira, seu equipamento fica como está. Segure Shift ao abrir o comerciante para pulá-lo."
+	"Repara seu equipamento com o seu próprio ouro quando você fala com um comerciante que pode fazer isso. Se você não puder pagar a conta inteira, seu equipamento fica como está e um aviso aparece no chat. Segure Shift ao abrir o comerciante para pular o reparo."
 L["OPTIONS_ENABLE_AUTO_REPAIR"] = "Ativar Reparo automático"
 L["OPTIONS_ENABLE_AUTO_REPAIR_DESCRIPTION"] =
 	"Liga ou desliga o Reparo automático. Cada reparo informa no chat quanto custou."

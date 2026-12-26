@@ -60,7 +60,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[13140] = { 5202 }, -- Blood Red Key
 	[12848] = { 5127 }, -- Blood Stained Pike
 	[22094] = { 8970 }, -- Bloodkelp
-	[11316] = { 4141, 4142 }, -- Bloodpetal
+	[11316] = { 4142 }, -- Bloodpetal
 	[7668] = { 2201, 2339 }, -- Bloodstained Journal
 	[6928] = { 1689 }, -- Bloodstone Choker
 	[9282] = { 2930 }, -- Blue Punch Card
@@ -366,7 +366,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[11286] = { 4121 }, -- Thorium Shackles
 	[7587] = { 1838 }, -- Thun'grim's Instructions
 	[5415] = { 758 }, -- Thunderhorn Cleansing Totem
-	[5168] = { 918, 922 }, -- Timberling Seed
+	[5168] = { 922 }, -- Timberling Seed
 	[6775] = { 1642 }, -- Tome of Divinity
 	[6916] = { 1646 }, -- Tome of Divinity
 	[6999] = { 1795 }, -- Tome of the Cabal
@@ -417,7 +417,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 How We Got the Data
 
 Last Validated
-	2026-12-22, wago.tools, Season of Discovery 1.15.9.71313
+	2026-12-26, wago.tools, Season of Discovery 1.15.9.71313
 
 Notes
 	- Quest items the player can still be holding once the quest is done, each keyed to the quest whose completion makes it safe to erase. The row fires on the first listed quest flagged complete (Features/Junk-Rules.lua); Features/Quest-Item-Alerts.lua reads it too.
@@ -427,7 +427,7 @@ Notes
 		- Where sibling quests that exclude each other meet in a final quest, key to the final quest and list no sibling, so one ID covers every branch. Black Dragonflight Molt (10575) is keyed to 4024, not its sibling 4023: finishing 4023 is what spawns the dragon the molt drops from.
 		- Where the quest that hands the item out is itself the last step, key to it, not the step before, which would erase the item as it's handed over.
 		- Never key to a quest that hands the item out while a later quest still needs it. Divination Scryer comes from both 7647 Judgment and Redemption and 7668 The Darkreaver Menace; keyed to 7647, it would be erased before Scholomance.
-		- Two different quests in one chain on one row still erase at the first one done.
+		- Two different quests in one chain on one row still erase at the first one done. Timberling Seed (5168) and Bloodpetal (11316) each listed their chain's earlier quest too, until 2026-12-26: they now wait for 922 and 4142 alone.
 		- Once a chain is done, every item on it can go, so key to the chain's final quest, never a middle step that hands the item on. Befouled Water Globe (16408) was keyed to 1918 The Befouled Element and got erased while 824 Je'neu of the Earthen Ring still needed it; checking every row against Questie's quest chains then moved eight rows to their chains' ends, among them Extra-Dimensional Ghost Revealer (22115) and Top Piece of Lord Valthalak's Amulet (22047), now keyed to every class's Saving the Best for Last.
 		- A chain that ends in a repeatable quest is never done, since the game never flags a repeatable quest complete, so its items get no row: Zorbin's Ultra-Shrinker (18904) is absent because its chain ends in 7725 Again With the Zapped Giants.
 		- Evergreen Pouch (11020), Dawn's Gambit (12368) and Blood of Innocents (13523) are left out on the maintainer's ruling: each can still be wanted after its quest is done, and the Evergreen Pouch keeps growing Morrowgrain for the repeatable Morrowgrain turn-ins.
@@ -645,5 +645,5 @@ wago.tools
 	https://wago.tools/db2/ItemSparse?build=1.15.9.71313
 
 QuestieDB
-	None.
+	https://raw.githubusercontent.com/Questie/QuestieDB/master/data/Classic/classicQuestDB.lua
 ]]

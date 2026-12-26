@@ -19,6 +19,9 @@ local GetItemInfo = C_Item.GetItemInfo
 local BANK_SETTLE_SECONDS = 0.5
 local MOVE_INTERVAL_SECONDS = 0.1
 
+-- The last wait before the summary, for moves the server hasn't answered yet.
+local CONFIRM_SECONDS = 0.4
+
 -- Bounded retry for cold item-data misses; reset on each BANKFRAME_OPENED.
 local MAX_SCAN_RETRIES = 5
 local SCAN_RETRY_SECONDS = 0.5
@@ -28,7 +31,9 @@ local moveQueue = {}
 local moveIndex = 0
 local moveBudget = 0
 local isRetrieving = false
-local pendingMove = nil
+
+-- Queue entries tried but not yet seen to leave their bank slot, as a set.
+local pendingMoves = {}
 
 --[[
     Bumped on every BANKFRAME_OPENED that starts a pass. Each timer this file sets
@@ -41,7 +46,7 @@ local pendingMove = nil
 local passGeneration = 0
 
 --[[
-    Totals for the closing summary, accrued only for moves ConfirmPendingMove has
+    Totals for the closing summary, accrued only for moves ConfirmPendingMoves has
     seen leave their bank slot, so a call the server drops is never reported.
     movedSlots counts one per moved stack (each one empties a bank slot and fills
     a bag slot); movedCount counts stacked quantity, so a stack of five is one
@@ -116,17 +121,17 @@ end
     The single end of a pass, however it ended: budget spent, queue exhausted,
     combat, or the bank window closing. Prints one summary line when anything was
     confirmed moved and nothing at all when nothing was, then resets the totals
-    and drops any still-unconfirmed move so a second call (the pass finishing and
+    and drops any still-unconfirmed moves so a second call (the pass finishing and
     then BANKFRAME_CLOSED arriving) stays silent and nothing leaks into the next
     pass. A pass cut short by combat or the window closing therefore leaves its
-    last move uncounted rather than claiming one it could not verify.
+    unconfirmed moves uncounted rather than claiming any it could not verify.
 ]]
 local function FinishPass()
 	isRetrieving = false
 	wipe(moveQueue)
 	moveIndex = 0
 	moveBudget = 0
-	pendingMove = nil
+	wipe(pendingMoves)
 
 	if movedSlots > 0 then
 		local message
@@ -163,23 +168,21 @@ end
 
 --[[
     UseContainerItem is optimistic: the server can drop the call, so a move only
-    counts once the bank slot it came from no longer holds that item. The next
-    tick makes that check, and the exhaustion branch below schedules one extra
-    tick so the last move of a pass gets the same chance.
+    counts once the bank slot it came from no longer holds that item. The slot
+    empties when the server answers, which can take longer than one tick, so a
+    move stays pending and every later tick checks it again. The exhaustion
+    branch below waits CONFIRM_SECONDS for whatever is still pending then.
 ]]
-local function ConfirmPendingMove()
-	if not pendingMove then
-		return
+local function ConfirmPendingMoves()
+	for item in pairs(pendingMoves) do
+		local currentItemInfo = GetContainerItemInfo(item.bag, item.slot)
+		if not currentItemInfo or currentItemInfo.itemID ~= item.itemId then
+			movedCount = movedCount + item.count
+			movedSlots = movedSlots + 1
+			movedValue = movedValue + item.value
+			pendingMoves[item] = nil
+		end
 	end
-
-	local currentItemInfo = GetContainerItemInfo(pendingMove.bag, pendingMove.slot)
-	if not currentItemInfo or currentItemInfo.itemID ~= pendingMove.itemId then
-		movedCount = movedCount + pendingMove.count
-		movedSlots = movedSlots + 1
-		movedValue = movedValue + pendingMove.value
-	end
-
-	pendingMove = nil
 end
 
 local function ProcessMoveQueue(generation)
@@ -198,15 +201,17 @@ local function ProcessMoveQueue(generation)
 		return
 	end
 
+	ConfirmPendingMoves()
+
 	moveIndex = moveIndex + 1
 
 	if moveIndex > #moveQueue or moveBudget <= 0 then
-		if pendingMove then
-			C_Timer.After(MOVE_INTERVAL_SECONDS, function()
-				if generation ~= passGeneration then
+		if next(pendingMoves) then
+			C_Timer.After(CONFIRM_SECONDS, function()
+				if not isRetrieving or generation ~= passGeneration then
 					return
 				end
-				ConfirmPendingMove()
+				ConfirmPendingMoves()
 				FinishPass()
 			end)
 			return
@@ -214,8 +219,6 @@ local function ProcessMoveQueue(generation)
 		FinishPass()
 		return
 	end
-
-	ConfirmPendingMove()
 
 	local item = moveQueue[moveIndex]
 
@@ -231,7 +234,7 @@ local function ProcessMoveQueue(generation)
 		UseContainerItem(item.bag, item.slot)
 
 		moveBudget = moveBudget - 1
-		pendingMove = item
+		pendingMoves[item] = true
 	end
 
 	C_Timer.After(MOVE_INTERVAL_SECONDS, function()
@@ -382,6 +385,7 @@ function ns:OnBankframeOpened()
 	movedCount = 0
 	movedSlots = 0
 	movedValue = 0
+	wipe(pendingMoves)
 	isRetrieving = true
 
 	C_Timer.After(BANK_SETTLE_SECONDS, function()

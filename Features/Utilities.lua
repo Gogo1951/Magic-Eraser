@@ -147,6 +147,37 @@ function ns.GetSlotTooltipLines(bag, slot)
 	return CollectScanLines()
 end
 
+--[[
+    A client tooltip string turned into a pattern that finds its line, each
+    placeholder (%s, %d, %1$s) read as match. Nil when the client has no such
+    string or it holds no placeholder, and whatever needs the pattern then
+    keeps the item.
+]]
+local PLACEHOLDER = "%%%d?%$?[sd]"
+
+function ns.BuildLinePattern(template, match)
+	if type(template) ~= "string" or not template:find(PLACEHOLDER) then
+		return nil
+	end
+	local pattern = template:gsub(PLACEHOLDER, "\001")
+	pattern = pattern:gsub("[%^%$%(%)%.%[%]%*%+%-%?%%]", "%%%0")
+	return (pattern:gsub("\001", function()
+		return match
+	end))
+end
+
+-- One slot's tooltip lines, or nil when they can't be read: no slot, a read that throws, or an empty tooltip.
+function ns.ReadSlotLines(bag, slot)
+	if not (bag and slot and ns.GetSlotTooltipLines) then
+		return nil
+	end
+	local isRead, lines = pcall(ns.GetSlotTooltipLines, bag, slot)
+	if not (isRead and type(lines) == "table" and lines[1] and lines[1] ~= "") then
+		return nil
+	end
+	return lines
+end
+
 --------------------------------------------------------------------------------
 -- Formatting
 --------------------------------------------------------------------------------

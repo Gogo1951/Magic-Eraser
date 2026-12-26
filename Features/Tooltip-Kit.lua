@@ -50,6 +50,8 @@ local _, ns = ...
       block:Requirement(label, value, met) White, or red on both sides when met is false
       block:Line(text)                     A silver sentence that wraps
       block:List(rows, max)                Every row, or up to max, then "%d more" gray
+      block:Roster(you, others, max)       This character, then the others, each part (and the
+                                           Total) set apart by a blank line, one after the block
       block:Total(label, value)            The bottom row, like a sum (Total … 25), whenever it's called
       block:Done() -> drawn                Draws the block and resizes the tooltip
 
@@ -66,6 +68,9 @@ local _, ns = ...
                                            away from the nearer edges, side to side and up and down
       Tip.Own(tooltip, owner, anchor)      SetOwner, placed by Tip.Anchor unless anchor is given
 
+    A value may be a list of counts, { { 3, "Mail" }, { 12, "Bag" } }: the
+    block lines them up in columns, zeros included.
+
     Small helpers: Tip.Color(color, text), Tip.Count(number, word) ("7 Bag":
     the number white, the word gray) and Tip.Counts(pairs) ("7 Bag, 18 Bank").
 ]]
@@ -79,6 +84,7 @@ local floor = math.floor
 local INDENT = "  " -- Every row under a header sits two spaces in, so it reads as sitting under its header
 local LIST_MAX = 8
 local SPACER = " "
+local COLUMN_GAP = "    " -- Between two columns of counts
 
 Tip.INDENT = INDENT
 Tip.LIST_MAX = LIST_MAX
@@ -250,9 +256,10 @@ function Tip.Block(tooltip, opts)
 	}, Block)
 end
 
+-- A list of counts stays a list until Done, when every row's are in and can be lined up.
 local function Value(value)
-	if value == nil then
-		return nil
+	if value == nil or type(value) == "table" then
+		return value
 	end
 	return Color("TEXT", value)
 end
@@ -261,6 +268,10 @@ end
 local function AddRow(block, left, right)
 	block.rows[#block.rows + 1] = { left = INDENT .. left, right = right }
 	return block
+end
+
+local function AddSpacer(block)
+	block.rows[#block.rows + 1] = { left = SPACER }
 end
 
 function Block:Header(title)
@@ -331,6 +342,23 @@ function Block:List(rows, max)
 end
 
 --[[
+    Characters holding a thing: this one, always, then the others (up to max
+    when given). Each is { name = , class = , value = }. A blank line sets the
+    header, this character, the others and the Total apart, and one closes the
+    block.
+]]
+function Block:Roster(you, others, max)
+	self.roster = true
+	AddSpacer(self)
+	self:Player(you.name, you.class, you.value)
+	if others and #others > 0 then
+		AddSpacer(self)
+		self:List(others, max)
+	end
+	return self
+end
+
+--[[
     The bottom row, like a sum: drawn last however early it's called. The label
     white on the left, the value white on the right (Total … 25), or a state
     word when value is true or false.
@@ -360,6 +388,51 @@ local function AddDoubleLine(tooltip, left, right, leftColor, rightColor)
 	local r, g, b = RGB(Hex(leftColor))
 	local r2, g2, b2 = RGB(Hex(rightColor))
 	tooltip:AddDoubleLine(left, right, r, g, b, r2, g2, b2)
+end
+
+-- A string's width in the tooltip's own font, measured on a font string nobody sees.
+local ruler
+local function Width(text)
+	ruler = ruler or CreateFrame("Frame", nil, UIParent):CreateFontString(nil, "ARTWORK", "GameTooltipText")
+	ruler:SetText(text)
+	return ruler:GetStringWidth()
+end
+
+--[[
+    Lines up every row whose value is a list of counts, the numbers right-aligned
+    in their columns. The font is proportional, so each number is padded by its
+    measured width, not its digits. The right side of a tooltip is right-aligned,
+    so columns are placed from the right, carrying what a whole space couldn't
+    cover into the next: no column is ever off by more than half a space. Every
+    row names the same places in the same order.
+]]
+local function AlignCounts(rows)
+	local widest, widths = {}, {}
+	for _, row in ipairs(rows) do
+		if type(row.right) == "table" then
+			widths[row] = {}
+			for column, pair in ipairs(row.right) do
+				local width = Width(tostring(pair[1]))
+				widths[row][column] = width
+				widest[column] = math.max(widest[column] or 0, width)
+			end
+		end
+	end
+	if not next(widths) then
+		return
+	end
+	local space = Width("0 0") - Width("00") -- A space alone may measure as nothing
+	for row, own in pairs(widths) do
+		local parts, short = {}, 0
+		for column = #own, 1, -1 do
+			short = short + widest[column] - own[column]
+			local pad = space > 0 and floor(short / space + 0.5) or 0
+			short = short - pad * space
+			local pair = row.right[column]
+			parts[column] = (" "):rep(pad) .. Tip.Count(pair[1], pair[2])
+		end
+		row.right = table.concat(parts, COLUMN_GAP)
+	end
 end
 
 --[[
@@ -394,8 +467,15 @@ function Block:Done()
 	end
 	local rows = self.rows
 	if self.total then
+		if self.roster then
+			AddSpacer(self)
+		end
 		rows[#rows + 1] = self.total
 	end
+	if self.roster then
+		AddSpacer(self)
+	end
+	AlignCounts(rows)
 	for _, row in ipairs(rows) do
 		if row.right then
 			AddDoubleLine(tooltip, row.left, row.right, "BODY", "TEXT")

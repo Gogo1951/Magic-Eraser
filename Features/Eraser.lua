@@ -40,6 +40,9 @@ local cachedJunkSlots = {}
 -- The same scan's verdicts by item id, for the item tooltips (Features/Item-Tooltips.lua).
 local cachedJunkReasons = {}
 
+-- Junk Auto-Vend sells but the eraser passes over, by item id, for the same tooltips.
+local cachedSoldOnlyReasons = {}
+
 --[[
     Cold item-data misses reschedule a rescan. Without a cap, an item whose
     item info never resolves would reschedule forever; without a pending
@@ -60,6 +63,7 @@ function ns:InvalidateCache()
 	cachedReclaimValue = 0
 	cachedJunkSlots = {}
 	cachedJunkReasons = {}
+	cachedSoldOnlyReasons = {}
 	if not inScanRetry then
 		scanRetries = 0
 	end
@@ -112,10 +116,16 @@ end
 
 --[[
     One walk of the carried bags, handing each erasable stack to visit, for the
-    cached single-best scan below. Returns true when some item's data was still
-    loading.
+    cached single-best scan below. Junk the eraser passes over but a merchant
+    would buy goes to visitSoldOnly instead, as an item id and its reason.
+    Returns true when some item's data was still loading.
+
+    An item the game refuses to destroy (ns.UNDESTROYABLE_ITEMS) is never a
+    candidate, the Erase List included. PerformErase prints as soon as it has
+    asked for the delete, so it would report the item erased and then pick the
+    same one again.
 ]]
-local function ForEachCandidate(visit)
+local function ForEachCandidate(visit, visitSoldOnly)
 	local isDataMissing = false
 
 	for _, bag in ipairs(ns.CARRIED_BAGS) do
@@ -138,7 +148,14 @@ local function ForEachCandidate(visit)
 						local totalValue = (sellPrice or 0) * count
 						local deleteReason = ns:GetItemDeleteReason(itemId, rarity, sellPrice, bag, slot)
 
-						if deleteReason and not ns:IsOverValueCap(totalValue, deleteReason) then
+						local isPassedOver = (ns.UNDESTROYABLE_ITEMS or {})[itemId]
+							or ns:IsOverValueCap(totalValue, deleteReason)
+
+						if deleteReason and isPassedOver then
+							if totalValue > 0 then
+								visitSoldOnly(itemId, deleteReason)
+							end
+						elseif deleteReason then
 							visit({
 								link = itemInfo.hyperlink,
 								itemId = itemId,
@@ -169,6 +186,7 @@ function ns:FindItemToDelete()
 	local reclaimSlots, reclaimItems, reclaimValue = 0, 0, 0
 	local junkSlots = {}
 	local junkReasons = {}
+	local soldOnlyReasons = {}
 
 	local isDataMissing = ForEachCandidate(function(candidate)
 		junkSlots[candidate.bag * SLOT_KEY_STRIDE + candidate.slot] = candidate.itemId
@@ -179,6 +197,8 @@ function ns:FindItemToDelete()
 		if not best or IsBetterDeletionCandidate(candidate, best) then
 			best = candidate
 		end
+	end, function(itemId, deleteReason)
+		soldOnlyReasons[itemId] = deleteReason
 	end)
 
 	if isDataMissing then
@@ -191,6 +211,7 @@ function ns:FindItemToDelete()
 	cachedReclaimValue = reclaimValue
 	cachedJunkSlots = junkSlots
 	cachedJunkReasons = junkReasons
+	cachedSoldOnlyReasons = soldOnlyReasons
 	isCacheValid = true
 	return best
 end
@@ -211,6 +232,12 @@ end
 function ns:GetJunkReason(itemId)
 	ns:FindItemToDelete()
 	return cachedJunkReasons[itemId]
+end
+
+-- Junk a merchant buys but the eraser won't take: over the value cap, or the game won't destroy it.
+function ns:GetSoldOnlyReason(itemId)
+	ns:FindItemToDelete()
+	return cachedSoldOnlyReasons[itemId]
 end
 
 --[[
