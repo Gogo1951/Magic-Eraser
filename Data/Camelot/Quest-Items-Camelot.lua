@@ -57,7 +57,8 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[12848] = { 5127 }, -- Blood Stained Pike
 	[14650] = { 5844 }, -- Camp Narache Gift Voucher
 	[22094] = { 8970 }, -- Bloodkelp
-	[11316] = { 4141, 4142 }, -- Bloodpetal
+	[11316] = { 4142 }, -- Bloodpetal
+	[11320] = { 4148 }, -- Bloodpetal Zapper
 	[7668] = { 2201, 2339 }, -- Bloodstained Journal
 	[6928] = { 1689 }, -- Bloodstone Choker
 	[9282] = { 2930 }, -- Blue Punch Card
@@ -117,7 +118,6 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[23182] = { 9330 }, -- Flame of Stormwind
 	[23181] = { 9326 }, -- Flame of the Undercity
 	[23180] = { 9325 }, -- Flame of Thunder Bluff
-	[22727] = { 9250 }, -- Frame of Atiesh
 	[22719] = { 9233 }, -- Omarion's Handbook
 	[14648] = { 5842 }, -- Shadowglen Gift Voucher
 	[7131] = { 1846 }, -- Dragonmaw Shinbone
@@ -362,7 +362,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[11286] = { 4121 }, -- Thorium Shackles
 	[7587] = { 1838 }, -- Thun'grim's Instructions
 	[5415] = { 758 }, -- Thunderhorn Cleansing Totem
-	[5168] = { 918, 922 }, -- Timberling Seed
+	[5168] = { 922 }, -- Timberling Seed
 	[6775] = { 1642 }, -- Tome of Divinity
 	[6916] = { 1646 }, -- Tome of Divinity
 	[6999] = { 1795 }, -- Tome of the Cabal
@@ -387,7 +387,6 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[19850] = { 8149 }, -- Uther's Tribute
 	[12339] = { 4743 }, -- Vaelan's Gift
 	[4904] = { 812 }, -- Venomtail Antidote
-	[19016] = { 7785 }, -- Vessel of Rebirth
 	[8149] = { 2561 }, -- Voodoo Charm
 	[6074] = { 1380, 1381 }, -- War Horn Mouthpiece
 	[12563] = { 4903 }, -- Warlord Goretooth's Command
@@ -411,9 +410,13 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	-- 02. WoW Forever
 	--------------------------------------------------------------------------------
 
+	[285356] = { 93963 }, -- Advisor Emerson's Instructions
+	[285357] = { 93739 }, -- Advisor Nazgrel's Instructions
 	[262818] = { 93831 }, -- Bear Berries
+	[279935] = { 91775 }, -- Book Bag
 	[267091] = { 94975 }, -- Cultist Ear
 	[286214] = { 99131 }, -- Duskweed Petal
+	[286176] = { 99134 }, -- Executor's Motivator
 	[277936] = { 86576 }, -- Glittering Sunstone
 	[274979] = { 96616 }, -- Hyjal Silphium
 	[268580] = { 92421 }, -- Intact Limbs
@@ -421,14 +424,18 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[268520] = { 95124 }, -- Lamora's Key
 	[15851] = { 6125 }, -- Lunar Fungus
 	[274077] = { 96337 }, -- Mason's Note
+	[281149] = { 96138 }, -- Memories of Valor
 	[278201] = { 97538 }, -- Mirkweed Pods
 	[262802] = { 93825 }, -- Moonveil Moss
 	[281040] = { 97485 }, -- Prepared Incense
 	[265140] = { 94486 }, -- Pristine Shriekling Feather
 	[276242] = { 1046 }, -- Replica Dartol's Rod of Transformation
+	[274981] = { 95066 }, -- Rog'mar Report
 	[268344] = { 95121 }, -- Saltwater Murloc Eye
+	[283389] = { 79678 }, -- Skonk's List
 	[265358] = { 94535 }, -- Stolen Ore
 	[275927] = { 96957 }, -- Sun-Bleached Bone
+	[274483] = { 79442, 96016 }, -- The Walks of Shaman
 	[263227] = { 93547 }, -- Thorn Seed
 	[266425] = { 94881 }, -- Twilight Charm
 	[267073] = { 94963 }, -- Twilight Finger Bone
@@ -436,13 +443,14 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[271823] = { 95975 }, -- Wildflower
 	[258772] = { 93552 }, -- Windstone Cluster
 	[268997] = { 92147 }, -- Wormwing Pinfeather
+	[276101] = { 95988 }, -- Zizplink's Grocery List
 }
 
 --[[
 How We Got the Data
 
 Last Validated
-	2026-12-22, wago.tools, WoW Forever 1.60.1.71542
+	2026-12-26, wago.tools, WoW Forever 1.60.1.71619
 
 Notes
 	- Quest items the player can still be holding once the quest is done, each keyed to the quest whose completion makes it safe to erase. The row fires on the first listed quest flagged complete (Features/Junk-Rules.lua); Features/Quest-Item-Alerts.lua reads it too.
@@ -452,7 +460,7 @@ Notes
 		- Where sibling quests that exclude each other meet in a final quest, key to the final quest and list no sibling, so one ID covers every branch. Black Dragonflight Molt (10575) is keyed to 4024, not its sibling 4023: finishing 4023 is what spawns the dragon the molt drops from.
 		- Where the quest that hands the item out is itself the last step, key to it, not the step before, which would erase the item as it's handed over.
 		- Never key to a quest that hands the item out while a later quest still needs it. Divination Scryer comes from both 7647 Judgment and Redemption and 7668 The Darkreaver Menace; keyed to 7647, it would be erased before Scholomance.
-		- Two different quests in one chain on one row still erase at the first one done.
+		- Two different quests in one chain on one row still erase at the first one done. Timberling Seed (5168) and Bloodpetal (11316) each listed their chain's earlier quest too, until 2026-12-26: they now wait for 922 and 4142 alone.
 		- Once a chain is done, every item on it can go, so key to the chain's final quest, never a middle step that hands the item on. Befouled Water Globe (16408) was keyed to 1918 The Befouled Element and got erased while 824 Je'neu of the Earthen Ring still needed it; checking every row against Questie's quest chains then moved eight rows to their chains' ends, among them Extra-Dimensional Ghost Revealer (22115) and Top Piece of Lord Valthalak's Amulet (22047), now keyed to every class's Saving the Best for Last.
 		- A chain that ends in a repeatable quest is never done, since the game never flags a repeatable quest complete, so its items get no row: Zorbin's Ultra-Shrinker (18904) is absent because its chain ends in 7725 Again With the Zapped Giants.
 		- Evergreen Pouch (11020), Dawn's Gambit (12368) and Blood of Innocents (13523) are left out on the maintainer's ruling: each can still be wanted after its quest is done, and the Evergreen Pouch keeps growing Morrowgrain for the repeatable Morrowgrain turn-ins.
@@ -463,6 +471,7 @@ Notes
 		- Items no quest ever takes back, found by the second query: signal gear you fire to call someone (Standard Issue Flare Gun, Brave's Flare, Horn of Kamagua; in a group only one player fires, and everyone else keeps theirs), read-me props handed over just to say where to go (Crafty's Shopping List, Greatmother's List of Herbs, Nitrin's Instructions), and tools used on the world while something else is the turn-in (Empty Cleansing Bowl, Divination Scryer, Arcanometer).
 		- Superseded items, which neither query finds: an item no quest takes, retired by a better one a quest pays out. Argent Dawn Commission (12846) is keyed to 5213 The Active Agent, which neither hands it out nor takes it, but pays Seal of the Dawn or Rune of the Dawn; both collect scourgestones in its place and carry real stats. The quests that hand the Commission out (5401, 5405, 5503) are repeatable, so erasing one early costs little: the player takes another. Rows like this are keyed by hand, so an audit against either query reports them as orphans, and that's expected.
 	- Containers holding a quest's payload stay in (Covert Ops Pack, Smokywood Satchel, Box of Empty Vials): the row fires only once the quest is done, when their contents are spent too, and in a group only one player's container ever gets opened. A real bag stays out, because it holds the player's own loot, and so does anything the game won't let you destroy.
+		- Frame of Atiesh (22727) and Vessel of Rebirth (19016) left on 2026-12-26: this client marks both as items a player can't destroy (ItemSparse.Flags_0 bit 0x20). Classic Era and TBC don't, so their rows stay there.
 	- An item that starts a quest belongs in Quest-Starting-Items-Camelot.lua, whose rows also carry the race and class limits that make a wrong-faction starter erasable with no quest state. Every starter the second query found started the same quest that hands it out, so its row would only repeat that quest without the limits. The exception is a starter a later quest still needs: Ensorcelled Parchment (3706) starts 551 but is carried on to 554. Give one of those a row here, keyed like any other; while it has one, GetQuestStarterReason in Features/Junk-Rules.lua leaves quest state to this row and answers only for race and class. The overlap already in the two tables is deliberate and stays; the second query just doesn't propose new duplicates.
 	- Matching item names against quest text finds nothing useful. Short names swamp it (Boulder hits 44 quests, Stick 21, Holy Water 6), and the names that matter never match, because quest text abbreviates: Xiggs says "toss the flare gun", never "Standard Issue Flare Gun".
 	- Check every row from the second query on Wowhead before adding it. Nothing there proves the item is spent: use_quests is the only evidence, present for a minority of rows, and the rest are keyed to their lone granting quest as a guess. A row with more than one granting quest is never keyed without reading it.
@@ -474,6 +483,13 @@ Notes
 		- Stolen Blasting Powder (267415) matches too and stays out: EG Link's quest data gives its quest, 95214, the flag TrinityCore names REMOVE_SURPLUS_ITEMS (0x2000000), which takes every copy at turn-in, not just the 16 asked for. The same flag sits on the quest behind eighteen rows already here, most of the surplus rows above among them (Bear Berries, Cultist Ear, Thorn Seed and Wormwing Pinfeather, for example). They stay whatever an in-game turn-in shows, on the maintainer's ruling: if the spares vanish, those rows never fire, which costs nothing, and if they linger, the rows catch them.
 		- Added 2026-12-01 from fyllemyran's report (Discord) that each stays in the bag after its quest; the next release notes' Special Thanks reads: **fyllemyran** // Fixing Admiral Lamora and More Valuable Than Gold. The two rows: Lamora's Key (268520), which drops from Admiral Lamora and opens his stash while the stash's loot (268506) is the turn-in, keyed to 95124 Admiral Lamora; and Mason's Note (274077), the item 96337 More Valuable Than Gold hands out to find a treasure, which no objective takes back.
 		- Quest rewards, which neither query nor the surplus rule looks at. Added 2026-12-10 on the maintainer's ruling: Prepared Incense (281040), five that 97485 Traditions of the Bluff pays out to scatter for show, with no charges, so they're never used up and no quest takes them; and Replica Dartol's Rod of Transformation (276242), a reusable toy paid out beside Raene's Ring by 1046 Raene's Cleansing, the end of its chain. The scan that finds its kind: a Forever item (ID above 200000) a quest pays out as a reward, white or gray, selling for nothing, class Quest or Miscellaneous, the objective of no quest. Of the fourteen it found on build 1.60.1.71139, most are containers you open at once (Big Bag o' Gold, Undermine Satchel, A Winter Veil Gift) or books a later quest may read; each candidate is kept or keyed by the maintainer, never by the scan alone, since a reward is something the player earned.
+		- Added 2026-12-26 from Wowhead comments (issue #70), each one checked against its quest and then approved by the maintainer. A comment only nominates an item; it never keys or approves a row.
+			- Handed out by a quest, and players say it stays behind: Rog'mar Report (274981), Skonk's List (283389), Advisor Nazgrel's Instructions (285357), Advisor Emerson's Instructions (285356), Zizplink's Grocery List (276101), The Walks of Shaman (274483) and Executor's Motivator (286176, the thinnest evidence: one reply is "pretty sure"). Skonk's List comes from 79677 and waits for 79678 Taste Testing. The Walks of Shaman comes from Storm, Earth, and Fire (79358, 79361) and waits for The Tempest's Weapons, the end of the chain, one ID per faction.
+			- Memories of Valor (281149) is a book 96139 The Valor Family pays out, and it points to four more quests: 79362 Grant's Shield, 79363 Silvia's Sword, 96137 Ira's Dagger and 96138 Merrick's Bow. Keyed to 96139, as its top comment suggests, it would be erased as it's handed over. A row can't wait for all four, so it waits for Merrick's Bow, the highest level of them, on the maintainer's ruling.
+			- Book Bag (279935) is the quest item 91775 Book Return hands out, with no slots. The reward is a second Book Bag (279936), a real 6-slot bag that must never get a row. Blizzard's beta notes say the turn-in now takes the first one; if so, its row never fires.
+			- Bloodpetal Zapper (11320) is an old item, in section 01: 4148's reward, which still works afterward. Added on the maintainer's ruling.
+			- Left out: SI:7 Disguise Kit (269000), which a comment says the turn-in takes; Hollee's Note (281243), which its quest needs; Scribbled I.O.U. (249905), a gray that sells; and Bloody Map (271745), which no comment found calls safe.
+			- The search: Wowhead's item list filtered to items with comments, then each item's and its quest's comments, for "safe to delete", "can I delete this", "still in my bags", "stays in inventory", "destroy", "trash" and "useless". Wowhead started refusing pages after about twenty, so most of the roughly 540 commented Forever items are unread; the rest of this batch came from a web search limited to wowhead.com, which sees only some comments.
 		- Not added yet: about a hundred Forever items a quest hands out that no objective takes back. Server cores destroy a quest's start and provided items at turn-in, so each needs an in-game check that it's still in the bag after the turn-in. ForeverCore's world database (TDB 2026-10-14) covers too few Forever quests to answer that.
 	- EG Link: Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Facts only: objective counts and loot drop counts, unchanged. Source: https://github.com/JIVESCORP/eg-link-output-wowf/tree/main/data/wowf/1.60.1.71346 (quests.enUS.json and loot.json, plus quests.enUS.json from 1.60.1.71139 and 1.60.1.71309 and loot.json from every earlier build), read 2026-12-10, and both files from 1.60.1.71427 and 1.60.1.71542, read 2026-12-22.
 
@@ -672,12 +688,14 @@ SQL (CMaNGOS)
 	ORDER BY confidence, section, it.name;
 
 Wowhead
-	None.
+	https://www.wowhead.com/forever/items/quest?filter=130:151;1:2;0:200000
+	https://www.wowhead.com/forever/items/miscellaneous?filter=130:151;1:2;0:200000
+	https://www.wowhead.com/forever/latest-comments
 
 wago.tools
-	https://wago.tools/db2/ItemSparse?build=1.60.1.71542
-	https://wago.tools/db2/QuestV2?build=1.60.1.71542
-	https://wago.tools/db2/Item?build=1.60.1.71542
+	https://wago.tools/db2/ItemSparse?build=1.60.1.71619
+	https://wago.tools/db2/QuestV2?build=1.60.1.71619
+	https://wago.tools/db2/Item?build=1.60.1.71619
 
 QuestieDB
 	https://raw.githubusercontent.com/Questie/QuestieDB/master/data/Classic/classicQuestDB.lua

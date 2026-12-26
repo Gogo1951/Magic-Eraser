@@ -1066,7 +1066,8 @@ local ArmRest, CancelRest -- The rest on a button before its menu opens (Rest, F
       })
 
     A sub-menu with nothing to show doesn't open, and its row has no arrow.
-    Sub-menus go MAX_DEPTH - 1 deep, each on the side the menu opened toward.
+    Sub-menus go MAX_DEPTH - 1 deep, each on the side the menu opened toward;
+    off a window's line, one with no room there opens on the other side.
 
     The first menu an add-on creates without publish = false is its mini-map
     menu, and sets v1's public names: ns.ShowMenu(anchor, flyoutKey, how),
@@ -1078,7 +1079,7 @@ function Kit.CreateMenu(spec)
 		spec = spec,
 		flyouts = spec.flyouts or {},
 		panels = {},
-		state = { open = {}, aim = {}, idle = 0, openLeft = true, openDown = true },
+		state = { open = {}, aim = {}, idle = 0, openDown = true },
 	}, Menu)
 	menu.record = {
 		menu = true,
@@ -1202,17 +1203,18 @@ end
 
 --[[
     The field a dropdown hangs from: a read-only line on the plate, width wide
-    and Kit.ROW_HEIGHT tall, its value on the left and the kit's arrow on the
-    right. A click opens the kit's list under it (Kit.CreateDropdownMenu), or
-    closes it; a pick writes the entry's left text into the field before its
-    own onClick runs. entries is a list or a function returning one, read on
+    and 26 tall like Kit.CreateWindowDropdown's box, its value on the left and
+    the kit's arrow on the right. A click opens the kit's list under it
+    (Kit.CreateDropdownMenu), or closes it; a pick writes the entry's left text
+    into the field before its own onClick runs. entries is a list or a function returning one, read on
     every open so the check follows the pick. field:SetText(text) and
     field:GetText() read and write what it shows.
 ]]
+local DROPDOWN_HEIGHT = 26
 local dropdownList
 function Kit.CreateDropdownField(parent, width, entries)
 	local field = CreateFrame("Button", nil, parent)
-	field:SetSize(width, Kit.ROW_HEIGHT)
+	field:SetSize(width, DROPDOWN_HEIGHT)
 	Kit.AddPlate(field)
 	field.arrow = field:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 	field.arrow:SetPoint("RIGHT", -TEXT_INSET, 0)
@@ -1405,58 +1407,71 @@ local function LineInset(line, openLeft)
 	return ROW_INSET
 end
 
---[[
-    Where a menu opens (MINIMAP MENU → Placement, MENUS → Opening and Closing),
-    decided once by which half of the screen it opens in:
-      "hover", "click"  off a button's corner, the menu's corner MENU_GAP from the opposite one
-      "line"            off a window's line, overlapping the window's edge by FLYOUT_OVERLAP
-      "cursor"          a right-click menu, at the cursor, as the game opens its own
-]]
-function Menu:Place(anchor, how)
-	local main, state = self.frame, self.state
-	local width, height = UIParent:GetWidth(), UIParent:GetHeight()
-	main:ClearAllPoints()
-	if how == "cursor" or not anchor then
-		local scale = UIParent:GetEffectiveScale()
-		local x, y = GetCursorPosition()
-		x, y = x / scale, y / scale
-		state.openLeft, state.openDown = x > width / 2, y > height / 2
-		local point = (state.openDown and "TOP" or "BOTTOM") .. (state.openLeft and "RIGHT" or "LEFT")
-		main:SetPoint(point, UIParent, "BOTTOMLEFT", x, y)
-	else
-		local x, y = anchor:GetCenter()
-		local scale = anchor:GetEffectiveScale() / UIParent:GetEffectiveScale()
-		state.openLeft = (x or 0) * scale > width / 2
-		state.openDown = (y or 0) * scale > height / 2
-		if how == "line" then
-			local inside = Kit.FLYOUT_OVERLAP - LineInset(anchor, state.openLeft)
-			if state.openLeft then
-				main:SetPoint("TOPRIGHT", anchor, "TOPLEFT", inside, Kit.FLYOUT_RISE)
-			else
-				main:SetPoint("TOPLEFT", anchor, "TOPRIGHT", -inside, Kit.FLYOUT_RISE)
-			end
-		else
-			local point = (state.openDown and "TOP" or "BOTTOM") .. (state.openLeft and "RIGHT" or "LEFT")
-			local relative = (state.openDown and "BOTTOM" or "TOP") .. (state.openLeft and "LEFT" or "RIGHT")
-			main:SetPoint(
-				point,
-				anchor,
-				relative,
-				state.openLeft and -MENU_GAP or MENU_GAP,
-				state.openDown and -MENU_GAP or MENU_GAP
-			)
-		end
-	end
-end
-
--- A sub-menu beside the row that opened it, overlapping its panel, its first row level with that row.
-local function PlaceFlyout(panel, row, openLeft)
-	local inside = Kit.FLYOUT_OVERLAP - ROW_INSET
+-- Beside a row or a window's line, its first row level with it, inside points over that row's end.
+local function PlaceBeside(panel, row, inside, openLeft)
+	panel.openLeft = openLeft
 	panel:ClearAllPoints()
 	if openLeft then
 		panel:SetPoint("TOPRIGHT", row, "TOPLEFT", inside, Kit.FLYOUT_RISE)
 	else
 		panel:SetPoint("TOPLEFT", row, "TOPRIGHT", -inside, Kit.FLYOUT_RISE)
+	end
+end
+
+-- True when a drawn panel, placed as PlaceBeside would, stays on the screen on that side.
+local function FitsBeside(panel, row, inside, openLeft)
+	local left, right = row:GetLeft(), row:GetRight()
+	if not (left and right) then
+		return true
+	end
+	local scale = row:GetEffectiveScale()
+	local reach = (panel:GetWidth() - inside) * panel:GetEffectiveScale()
+	if openLeft then
+		return left * scale - reach >= 0
+	end
+	return right * scale + reach <= UIParent:GetWidth() * UIParent:GetEffectiveScale()
+end
+
+--[[
+    Where a menu opens (MINIMAP MENU → Placement, MENUS → Sub-menus, Opening
+    and Closing), decided once as it opens:
+      "hover", "click"  off a button's corner, the menu's corner MENU_GAP from the opposite one,
+                        by which half of the screen the button is in
+      "line"            off a window's line, overlapping the window's edge by FLYOUT_OVERLAP: on
+                        the right, where the arrow is, unless Render finds it doesn't fit there
+      "cursor"          a right-click menu, at the cursor, as the game opens its own, by halves
+]]
+function Menu:Place(anchor, how)
+	local main, state = self.frame, self.state
+	local width, height = UIParent:GetWidth(), UIParent:GetHeight()
+	state.fitting = false
+	if how == "line" and anchor then
+		state.fitting = true -- Its width is known only once it's drawn
+		PlaceBeside(main, anchor, Kit.FLYOUT_OVERLAP - LineInset(anchor, false), false)
+		return
+	end
+	main:ClearAllPoints()
+	if how == "cursor" or not anchor then
+		local scale = UIParent:GetEffectiveScale()
+		local x, y = GetCursorPosition()
+		x, y = x / scale, y / scale
+		main.openLeft, state.openDown = x > width / 2, y > height / 2
+		local point = (state.openDown and "TOP" or "BOTTOM") .. (main.openLeft and "RIGHT" or "LEFT")
+		main:SetPoint(point, UIParent, "BOTTOMLEFT", x, y)
+	else
+		local x, y = anchor:GetCenter()
+		local scale = anchor:GetEffectiveScale() / UIParent:GetEffectiveScale()
+		main.openLeft = (x or 0) * scale > width / 2
+		state.openDown = (y or 0) * scale > height / 2
+		local point = (state.openDown and "TOP" or "BOTTOM") .. (main.openLeft and "RIGHT" or "LEFT")
+		local relative = (state.openDown and "BOTTOM" or "TOP") .. (main.openLeft and "LEFT" or "RIGHT")
+		main:SetPoint(
+			point,
+			anchor,
+			relative,
+			main.openLeft and -MENU_GAP or MENU_GAP,
+			state.openDown and -MENU_GAP or MENU_GAP
+		)
 	end
 end
 
@@ -1584,7 +1599,7 @@ function Menu:CloseFrom(depth)
 end
 
 function Menu:Render()
-	local main = self.frame
+	local main, state = self.frame, self.state
 	if not main:IsShown() then
 		return
 	end
@@ -1594,8 +1609,14 @@ function Menu:Render()
 		end,
 	}
 	main:Render(self.spec.build(self) or {}, context)
+	if state.fitting then
+		state.fitting = false
+		if not FitsBeside(main, state.anchor, Kit.FLYOUT_OVERLAP - LineInset(state.anchor, false), false) then
+			PlaceBeside(main, state.anchor, Kit.FLYOUT_OVERLAP - LineInset(state.anchor, true), true)
+		end
+	end
 	for depth = 2, MAX_DEPTH do
-		local key = self.state.open[depth]
+		local key = state.open[depth]
 		local parent = self.panels[depth - 1]
 		local row = key ~= nil and parent and parent:IsShown() and parent:SubmenuRow(key)
 		local builder = row and self:Builder(row.entry)
@@ -1605,11 +1626,24 @@ function Menu:Render()
 			return
 		end
 		local panel = self:Panel(depth)
+		local opening = panel.shownFor ~= key or not panel:IsShown()
 		if panel.shownFor ~= key then
 			panel.scroll, panel.shownFor = 1, key
 		end
 		panel:Render(entries, context)
-		PlaceFlyout(panel, row, self.state.openLeft)
+		-- The way its menu opened; off a window's line, the other way when only that has room. A redraw keeps its side.
+		local inside, openLeft = Kit.FLYOUT_OVERLAP - ROW_INSET, panel.openLeft
+		if opening then
+			openLeft = parent.openLeft
+			if
+				state.how == "line"
+				and not FitsBeside(panel, row, inside, openLeft)
+				and FitsBeside(panel, row, inside, not openLeft)
+			then
+				openLeft = not openLeft
+			end
+		end
+		PlaceBeside(panel, row, inside, openLeft)
 		panel:Show()
 		row:LockHighlight()
 	end
@@ -1658,12 +1692,12 @@ function Menu:AimingAt(depth)
 		if state.engaged or state.how == "cursor" then
 			return false
 		end
-		if state.openLeft == state.openDown then
+		if panel.openLeft == state.openDown then
 			return InTriangle(x, y, apex[1], apex[2], left, top, right, bottom)
 		end
 		return InTriangle(x, y, apex[1], apex[2], right, top, left, bottom)
 	end
-	local edge, pad = state.openLeft and right or left, AIM_PAD * scale
+	local edge, pad = panel.openLeft and right or left, AIM_PAD * scale
 	return InTriangle(x, y, apex[1], apex[2], edge, top + pad, edge, bottom - pad)
 end
 
@@ -2967,10 +3001,13 @@ end
     flyout's switches, "3 Off | 4 On" (Off count gray, bar white, On count
     green), then the arrow; its flyout holds the switches. Nothing is added when
     no feature is left after the gates. features defaults to ns.FEATURES.
+    extraRows is an optional function returning entries of the add-on's own (an
+    action, say), read each time the flyout is built: when it returns any, they
+    follow the switches after a spacer and a separator, and are never counted.
 ]]
 Kit.MORE_FEATURES = "moreFeatures"
 
-function Kit.MoreFeatures(entries, features)
+function Kit.MoreFeatures(entries, features, extraRows)
 	local list = Compact(features)
 	if #list == 0 then
 		return
@@ -2998,7 +3035,16 @@ function Kit.MoreFeatures(entries, features)
 		right = right,
 		submenu = Kit.MORE_FEATURES,
 		flyout = function()
-			return MoreFeaturesRows(features)
+			local rows = MoreFeaturesRows(features)
+			local extra = extraRows and extraRows() or {}
+			if #extra > 0 then
+				rows[#rows + 1] = { kind = "spacer" }
+				rows[#rows + 1] = { kind = "separator" }
+				for _, entry in ipairs(extra) do
+					rows[#rows + 1] = entry
+				end
+			end
+			return rows
 		end,
 	}
 end

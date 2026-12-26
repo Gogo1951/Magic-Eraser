@@ -61,6 +61,8 @@ Data/Vanilla/Consumables-Vanilla.lua
 Data/Vanilla/Meat-Fish-Vanilla.lua
 Data/Vanilla/Ammo-Vanilla.lua
 Data/Vanilla/Equipment-Vanilla.lua
+Data/Vanilla/Undestroyable-Vanilla.lua
+Data/Vanilla/Holiday-Toys-Vanilla.lua
 Data/Vanilla/Class-Reagents-Vanilla.lua
 Data/Vanilla/Game-IDs-Vanilla.lua
 Data/Discovery/Quest-Items-Discovery.lua
@@ -69,6 +71,8 @@ Data/Discovery/Consumables-Discovery.lua
 Data/Discovery/Meat-Fish-Discovery.lua
 Data/Discovery/Ammo-Discovery.lua
 Data/Discovery/Equipment-Discovery.lua
+Data/Discovery/Undestroyable-Discovery.lua
+Data/Discovery/Holiday-Toys-Discovery.lua
 Data/Discovery/Class-Reagents-Discovery.lua
 Data/Discovery/Game-IDs-Discovery.lua
 Data/Default-Settings.lua
@@ -80,6 +84,7 @@ Features/Tooltip-Kit.lua
 Features/Announcements.lua
 Features/Ignore-List.lua
 Features/Erase-List.lua
+Features/Known-Items.lua
 Features/Junk-Rules.lua
 Features/Eraser.lua
 Features/Quest-Item-Alerts.lua

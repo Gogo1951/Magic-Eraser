@@ -32,13 +32,15 @@ L["CONFIRM_ERASE"] = "Eliminare %s%s?"
 L["BAGS_FULL"] = "Le tue borse sono piene!"
 L["BAGS_FULL_NUDGE"] = "Le tue borse sono quasi piene. Ti restano %d slot."
 L["BAGS_FULL_NUDGE_ONE"] = "Le tue borse sono quasi piene. Ti resta 1 slot."
-L["BAGS_FULL_JUNK"] = "Le tue borse sono piene, ma hai %d slot occupati da spazzatura."
-L["BAGS_FULL_JUNK_ONE"] = "Le tue borse sono piene, ma hai 1 slot occupato da spazzatura."
+L["BAGS_FULL_JUNK"] =
+	"Le tue borse sono piene, ma hai %d slot occupati da spazzatura. Fai clic destro sul pulsante della minimappa per eliminarne un po'."
+L["BAGS_FULL_JUNK_ONE"] =
+	"Le tue borse sono piene, ma hai 1 slot occupato da spazzatura. Fai clic destro sul pulsante della minimappa per eliminarla."
 L["LOOT_ERASE_TITLE"] = "Elimina il minor valore"
 L["LOOT_ERASE_BUTTON"] = "Elimina %s"
 L["CURSOR_TOO_FAST"] = "Piano! Stai cliccando più velocemente di quanto il gioco possa eliminare gli oggetti."
 L["ERASE_CANDIDATE_CHANGED"] =
-	"Quell'oggetto è cambiato prima di poter essere eliminato, quindi non è stato eliminato nulla. Controlla il pulsante della minimappa e riprova."
+	"Quell'oggetto è cambiato prima di poter essere eliminato, quindi non è stato eliminato nulla. Controlla il tuo Oggetto di minor valore e riprova."
 L["ERASED_ITEM"] = "%s%s eliminato."
 L["QUEST_ITEM_READY"] = "%s%s ora può essere eliminato in sicurezza. È avanzato da una missione che hai completato."
 L["QUEST_STARTER_UNAVAILABLE"] =
@@ -54,6 +56,8 @@ L["AUTO_VEND_COMBAT_DEFERRED"] = "La Vendita automatica venderà al termine del 
 
 -- Auto-Repair
 L["REPAIRED_GEAR"] = "Equipaggiamento riparato per %s."
+L["REPAIR_TOO_EXPENSIVE"] =
+	"La riparazione costa %s, più di quanto hai, quindi il tuo equipaggiamento non è stato riparato."
 
 -- Bank Retrieval
 L["BANK_RETRIEVED"] = "%s oggetti (%s slot borse) prelevati dalla tua banca, valore %s."
@@ -230,6 +234,15 @@ L["OPTIONS_KIND_GRAY_DESCRIPTION"] = "Qualsiasi oggetto grigio che un mercante c
 L["OPTIONS_KIND_MEAT_FISH"] = "Carne e pesce superati"
 L["OPTIONS_KIND_MEAT_FISH_DESCRIPTION"] =
 	"Carne e pesce usati da una ricetta di cucina, compreso il pesce crudo commestibile, quando li superi di dieci livelli. Il pesce commestibile che nessuna ricetta usa conta come Cibo e bevande superati."
+L["OPTIONS_KIND_KNOWN_RECIPE"] = "Ricette vincolate già conosciute"
+L["OPTIONS_KIND_KNOWN_RECIPE_DESCRIPTION"] =
+	"Ricette, modelli, progetti e libri di classe vincolati che conosci già. Quelli non vincolati vengono tenuti per i tuoi alt, così come quelli che puoi ancora scambiare o restituire con rimborso."
+L["OPTIONS_KIND_KNOWN_COLLECTIBLE"] = "Collezionabili vincolati già conosciuti"
+L["OPTIONS_KIND_KNOWN_COLLECTIBLE_DESCRIPTION"] =
+	"Giocattoli, cavalcature e mascotte vincolati che hai già imparato. Una mascotte che puoi imparare di nuovo viene tenuta, così come tutto ciò che puoi ancora scambiare o restituire con rimborso."
+L["OPTIONS_KIND_HOLIDAY_TOY"] = "Giocattoli delle festività"
+L["OPTIONS_KIND_HOLIDAY_TOY_DESCRIPTION"] =
+	"Oggetti delle festività puramente decorativi, come fuochi d'artificio, vischio e bacchette per travestimenti, quando la loro festività finisce. Quelli che scadono da soli sono subito spazzatura. Vestiti, mascotte, palle di neve, cibo, bevande e tutto ciò che aiuta in combattimento vengono tenuti. Il prelievo dalla banca preleva anche questi giocattoli dalla tua banca."
 L["OPTIONS_KIND_UNCHECKED_DESCRIPTION"] =
 	"Se non è spuntato, non è spazzatura. Non viene mai eliminato, venduto o prelevato dalla banca."
 L["OPTIONS_KINDS_NONE_CHECKED"] =
@@ -273,6 +286,8 @@ L["TAB_MERCHANT_BANK_DESCRIPTION"] =
 	"Vende la tua spazzatura non appena apri la finestra di un mercante, ripara lì il tuo equipaggiamento se lo desideri e riporta nelle borse la spazzatura che hai in banca perché venga venduta insieme. Niente di ciò che è nella tua Lista protetti viene toccato."
 
 -- Auto-Vend
+L["OPTIONS_AUTO_VEND_DESCRIPTION"] =
+	"Vende la tua spazzatura non appena apri la finestra di un mercante, a partire da quella di minor valore. Tieni premuto Maiusc mentre apri il mercante per saltare la vendita."
 L["OPTIONS_ENABLE_AUTO_VEND"] = "Abilita Vendita automatica"
 L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 	"Attiva o disattiva la vendita ai mercanti. Gli oggetti nella tua Lista protetti non vengono mai venduti."
@@ -299,7 +314,7 @@ L["OPTIONS_BANK_CUSHION_NOTE_ONE"] = "Lascia libero 1 slot borsa, perché gli Av
 -- Auto-Repair
 L["OPTIONS_AUTO_REPAIR_HEADER"] = "Riparazione automatica"
 L["OPTIONS_AUTO_REPAIR_DESCRIPTION"] =
-	"Ripara il tuo equipaggiamento con il tuo oro quando parli con un mercante che può farlo. Se non puoi pagare tutto il conto, il tuo equipaggiamento resta com'è. Tieni premuto Maiusc mentre apri il mercante per saltarla."
+	"Ripara il tuo equipaggiamento con il tuo oro quando parli con un mercante che può farlo. Se non puoi pagare tutto il conto, il tuo equipaggiamento resta com'è e un messaggio in chat te lo dice. Tieni premuto Maiusc mentre apri il mercante per saltare la riparazione."
 L["OPTIONS_ENABLE_AUTO_REPAIR"] = "Abilita Riparazione automatica"
 L["OPTIONS_ENABLE_AUTO_REPAIR_DESCRIPTION"] =
 	"Attiva o disattiva la Riparazione automatica. Ogni riparazione indica in chat quanto è costata."

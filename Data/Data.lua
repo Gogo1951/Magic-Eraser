@@ -211,6 +211,9 @@ ns.DELETE_PRIORITY = {
 	ammo = 3,
 	equipment = 3,
 	crafted = 3,
+	knownRecipe = 3,
+	knownCollectible = 3,
+	holidayToy = 3,
 }
 
 --------------------------------------------------------------------------------
@@ -248,13 +251,33 @@ ns.VALUE_CAP_CHOICES = { 1, 2, 3, 5, 8, 13, 21 }
     included, split out of food and drink so a fisher or cook keeps what they
     gather. Also unchecked by default.
 
+    "knownRecipe" and "knownCollectible" are soulbound copies of a recipe, or
+    of a toy, mount or pet, the player has already learned. Their captions say
+    Soulbound because that is what makes them junk: a copy that isn't can still
+    go to an alt. The second is listed only where the client has a collection
+    to learn them into (ns.HAS_COLLECTIONS), so nowhere else draws a checkbox
+    that could never do anything.
+
+    "holidayToy" is a holiday item that is only for show, junk once its holiday
+    is over. Unchecked by default, since many players keep them.
+
     The rows are listed in the order the panel draws them, each with the locale
     keys for its caption and its tooltip. The panel lays them out two to a
     line, so each pair is a kind and its closest relative: the two quest kinds,
-    the two outgrown-food kinds, the two white-gear kinds, then ammo and grays.
+    the two outgrown-food kinds, the two white-gear kinds, ammo and grays, then
+    the two known kinds. Holiday toys go last, so they never split the known pair.
     They are string values rather than literal L["..."] reads; search the key
     name, not the L[] form.
 ]]
+
+--[[
+    WoW Forever keeps toys, mounts and pets in account-wide Collections, so the
+    item is spent once learned. On Classic Era and TBC Anniversary the item in
+    the bag is the mount or the pet itself and must never count as junk; those
+    clients ship the journal calls too, so the calls being there proves nothing.
+]]
+ns.HAS_COLLECTIONS = ns.FLAVOR == "Camelot"
+
 ns.ERASE_KINDS = {
 	-- { deleteReason, labelKey, descKey }
 	{ "quest", "OPTIONS_KIND_QUEST", "OPTIONS_KIND_QUEST_DESCRIPTION" },
@@ -265,4 +288,13 @@ ns.ERASE_KINDS = {
 	{ "crafted", "OPTIONS_KIND_CRAFTED", "OPTIONS_KIND_CRAFTED_DESCRIPTION" },
 	{ "ammo", "OPTIONS_KIND_AMMO", "OPTIONS_KIND_AMMO_DESCRIPTION" },
 	{ "gray", "OPTIONS_KIND_GRAY", "OPTIONS_KIND_GRAY_DESCRIPTION" },
+	{ "knownRecipe", "OPTIONS_KIND_KNOWN_RECIPE", "OPTIONS_KIND_KNOWN_RECIPE_DESCRIPTION" },
 }
+if ns.HAS_COLLECTIONS then
+	table.insert(ns.ERASE_KINDS, {
+		"knownCollectible",
+		"OPTIONS_KIND_KNOWN_COLLECTIBLE",
+		"OPTIONS_KIND_KNOWN_COLLECTIBLE_DESCRIPTION",
+	})
+end
+table.insert(ns.ERASE_KINDS, { "holidayToy", "OPTIONS_KIND_HOLIDAY_TOY", "OPTIONS_KIND_HOLIDAY_TOY_DESCRIPTION" })

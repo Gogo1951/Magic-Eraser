@@ -192,7 +192,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 How We Got the Data
 
 Last Validated
-	2026-12-22, wago.tools, Classic Era 1.15.9.71313
+	2026-12-26, wago.tools, Classic Era 1.15.9.71313
 
 Notes
 	- Food, water, food-and-water, and alcohol, one section each: items whose use only restores health or mana, or makes you drunk, so outgrowing one costs nothing. Test and placeholder items are left out.

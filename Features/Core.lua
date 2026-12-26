@@ -39,6 +39,10 @@ ns.EVENT_NAMES = {
 	"PLAYER_ENTERING_WORLD",
 	"PLAYER_LEVEL_UP",
 	"BAG_UPDATE_DELAYED",
+	"NEW_RECIPE_LEARNED",
+	"NEW_TOY_ADDED",
+	"NEW_MOUNT_ADDED",
+	"NEW_PET_ADDED",
 	"QUEST_TURNED_IN",
 	"DELETE_ITEM_CONFIRM",
 	"MERCHANT_SHOW",
@@ -60,6 +64,10 @@ local EVENT_HANDLERS = {
 	PLAYER_ENTERING_WORLD = "OnPlayerEnteringWorld",
 	PLAYER_LEVEL_UP = "OnPlayerLevelUp",
 	BAG_UPDATE_DELAYED = "OnBagUpdateDelayed",
+	NEW_RECIPE_LEARNED = "OnNewRecipeLearned",
+	NEW_TOY_ADDED = "OnNewToyAdded",
+	NEW_MOUNT_ADDED = "OnNewMountAdded",
+	NEW_PET_ADDED = "OnNewPetAdded",
 	QUEST_TURNED_IN = "OnQuestTurnedIn",
 	DELETE_ITEM_CONFIRM = "OnDeleteItemConfirm",
 	MERCHANT_SHOW = "OnMerchantShow",
@@ -300,8 +308,8 @@ end
 
 --[[
     A repaint that holds its bag walk for PLAYER_REGEN_ENABLED when asked in
-    combat, the same way a bag update does, for the level-up, the quest
-    turn-in and the item-data retry.
+    combat, the same way a bag update does, for the level-up, a newly learned
+    recipe, toy, mount or pet, the quest turn-in and the item-data retry.
 ]]
 function ns:RefreshWhenOutOfCombat()
 	ns:InvalidateCache()

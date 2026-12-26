@@ -317,7 +317,7 @@ end
     The "crafted" kind is unchecked by default, so that gear is kept.
 
     The line belongs to one copy, not to the item id, so it is read off the
-    bag slot (ns.GetSlotTooltipLines) on every ask rather than remembered: the
+    bag slot (ns.ReadSlotLines) on every ask rather than remembered: the
     same slot can hold a crafted copy one moment and a looted one the next.
     Only items the white-gear rule already took are read, which is a handful
     per scan. The pattern comes from the client's own string, so every locale
@@ -327,15 +327,7 @@ end
     a tooltip that came back empty answers nil, and the rule then names no
     reason at all, so the item is kept until a later scan can read it.
 ]]
-local CREATED_BY_PATTERN
-do
-	local createdBy = type(ITEM_CREATED_BY) == "string" and ITEM_CREATED_BY
-	if createdBy and createdBy:find("%%%d?%$?s") then
-		createdBy = createdBy:gsub("%%%d?%$?s", "\001")
-		createdBy = createdBy:gsub("[%^%$%(%)%.%[%]%*%+%-%?%%]", "%%%0")
-		CREATED_BY_PATTERN = (createdBy:gsub("\001", ".+"))
-	end
-end
+local CREATED_BY_PATTERN = ns.BuildLinePattern(ITEM_CREATED_BY, ".+")
 
 -- The pattern the crafted check matches, for the Diagnostic Tools Eraser Context and Game Names report.
 function ns:GetCraftedLinePattern()
@@ -344,11 +336,8 @@ end
 
 -- True when the copy in this slot was crafted, false when it wasn't, nil when that can't be told yet.
 local function IsCraftedSlot(bag, slot)
-	if not (CREATED_BY_PATTERN and bag and slot and ns.GetSlotTooltipLines) then
-		return nil
-	end
-	local isRead, lines = pcall(ns.GetSlotTooltipLines, bag, slot)
-	if not (isRead and type(lines) == "table" and lines[1] and lines[1] ~= "") then
+	local lines = CREATED_BY_PATTERN and ns.ReadSlotLines(bag, slot)
+	if not lines then
 		return nil
 	end
 	for _, line in ipairs(lines) do
@@ -357,6 +346,50 @@ local function IsCraftedSlot(bag, slot)
 		end
 	end
 	return false
+end
+
+--------------------------------------------------------------------------------
+-- Holiday Toys
+--------------------------------------------------------------------------------
+
+--[[
+    Holiday items that are only for show, from the flavor folder's Holiday-Toys
+    file. One with a timer of its own is junk right away, since it's gone within
+    days whatever the player does. Any other is junk only while its holiday
+    isn't running, so last year's leftovers are safe again once it comes back.
+
+    The dates are stored rather than asked of the in-game calendar, which has to
+    be opened and answered before it knows anything. The day comes from the
+    server's clock, read in the player's own time zone. A holiday with no dates
+    reads as running, which keeps its toys.
+]]
+local function IsHolidayRunning(holiday)
+	local dates = (ns.HOLIDAY_DATES or {})[holiday]
+	if not dates then
+		return true
+	end
+	local now = date("*t", GetServerTime())
+	local range = dates[now.year] or dates
+	local firstDay, lastDay = range[1], range[2]
+	local today = now.month * 100 + now.day
+	if firstDay > lastDay then
+		-- Winter Veil runs past New Year.
+		return today >= firstDay or today <= lastDay
+	end
+	return today >= firstDay and today <= lastDay
+end
+
+local function GetHolidayToyReason(itemId)
+	local holiday, isTimed = unpack(ns.HOLIDAY_TOYS[itemId])
+	if isTimed or not IsHolidayRunning(holiday) then
+		return "holidayToy"
+	end
+	return nil
+end
+
+-- Whether a toy's holiday is running today, for the Diagnostic Tools Bag Items report.
+function ns:IsHolidayRunning(holiday)
+	return IsHolidayRunning(holiday)
 end
 
 --------------------------------------------------------------------------------
@@ -369,9 +402,8 @@ local DEFAULT_JUNK_KINDS = ns.DATABASE_DEFAULTS.profile.junkKinds
     Whether the player counts one kind as junk, from the Erasing panel's
     checkboxes: see ns.ERASE_KINDS in Data/Data.lua. An Erase List entry has no
     checkbox and is always junk. A kind with no saved answer takes its default
-    from Data/Default-Settings.lua, which is junk for every kind but "crafted"
-    and "meatFish",
-    and anything else unreadable counts as junk.
+    from Data/Default-Settings.lua, which is junk for every kind but "crafted",
+    "meatFish" and "holidayToy", and anything else unreadable counts as junk.
 ]]
 function ns:IsJunkKind(deleteReason)
 	if deleteReason == "manual" then
@@ -388,7 +420,7 @@ end
 --[[
     The rules half of the verdict. ns:GetItemDeleteReason below drops the kinds
     the player unchecked, so this only ever answers what the curated data and
-    the gray and white-gear rules say.
+    the known-item, gray and white-gear rules say.
 ]]
 local function GetRuleDeleteReason(itemId, rarity, sellPrice, bag, slot)
 	--[[
@@ -414,6 +446,9 @@ local function GetRuleDeleteReason(itemId, rarity, sellPrice, bag, slot)
 	local consumableDatabase = ns.ALLOWED_DELETE_CONSUMABLES or {}
 	local meatFishDatabase = ns.ALLOWED_DELETE_MEAT_FISH or {}
 	local ammoDatabase = ns.ALLOWED_DELETE_AMMO or {}
+	local holidayToyDatabase = ns.HOLIDAY_TOYS or {}
+	-- Used below the data tables, so a quest item is never judged by it, and above the gray and white rules, whatever its quality.
+	local knownReason = ns:GetKnownItemReason(itemId, sellPrice, bag, slot)
 
 	--[[
 	    Starters are checked alongside quest items rather than after them: most
@@ -448,6 +483,10 @@ local function GetRuleDeleteReason(itemId, rarity, sellPrice, bag, slot)
 		if eraseLevel and playerLevel >= eraseLevel then
 			return "ammo"
 		end
+	elseif holidayToyDatabase[itemId] then
+		return GetHolidayToyReason(itemId)
+	elseif knownReason then
+		return knownReason
 	elseif rarity == 1 and (sellPrice or 0) > 0 and IsWhiteGearTrash(itemId) then
 		local isCrafted = IsCraftedSlot(bag, slot)
 		if isCrafted == nil then
@@ -477,9 +516,11 @@ end
     each caller: never erased, never sold, never pulled from the bank, and
     never tinted in the bags.
 
-    bag and slot name the container slot the item sits in. Only the crafted
-    check reads them, and a white weapon or armor piece asked about without
-    them is kept, since nothing else can tell a crafted copy from a looted one.
+    bag and slot name the container slot the item sits in. The crafted check
+    and the known-item check read them. Asked about without them, a white
+    weapon or armor piece is kept, since nothing else can tell a crafted copy
+    from a looted one, and so is a known recipe, toy, mount or pet, since
+    nothing else can tell a soulbound copy from one an alt could use.
 ]]
 function ns:GetItemDeleteReason(itemId, rarity, sellPrice, bag, slot)
 	local deleteReason = GetRuleDeleteReason(itemId, rarity, sellPrice, bag, slot)

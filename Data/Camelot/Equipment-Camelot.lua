@@ -34,7 +34,7 @@ ns.KEEP_EQUIPMENT = {
 How We Got the Data
 
 Last Validated
-	2026-12-22, wago.tools, WoW Forever 1.60.1.71542
+	2026-12-26, wago.tools, WoW Forever 1.60.1.71619
 
 Notes
 	- White weapons and armor are judged by rule in Features/Junk-Rules.lua, the way grays are, so this file lists no junk at all: only the white gear that rule would wrongly erase. The rule checks this table before anything else.
@@ -46,6 +46,7 @@ Notes
 	- Simple Dress (6786) and Simple Black Dress (10053) added 2026-12-01: build 1.60.1.71139 moved them from armor subclass 0 (Miscellaneous) to 1 (Cloth), so the rule judges them for the first time. Like the White Wedding Dress, each is white cloth formal wear that sells, with no spell and no quest to go on.
 	- Exotic Silk Dress (7066) is white cloth formal wear the rule would judge, and is left out as likely unobtainable: QuestieDB, EG Link and its Wowhead page (read 2026-12-22) list no source, and no spell in the tables creates it.
 	- Tuxedo Jacket moved from QUEST TURN-INS to FORMAL WEAR AND EFFECTS on 2026-12-22: no quest takes it, and its Equip: effect (Sharp Dresser) is why it's kept.
+	- Toughened Leather Armor (2314) is green on this client (ItemSparse.OverallQualityID 2), so the white-gear rule never judges it. Its row stays, harmless, in case a later build turns it white again.
 
 SQL (CMaNGOS)
 	TODO: Add SQL Query
@@ -55,11 +56,11 @@ Wowhead
 	https://www.wowhead.com/forever/item=7066
 
 wago.tools
-	https://wago.tools/db2/Item?build=1.60.1.71542
-	https://wago.tools/db2/ItemSparse?build=1.60.1.71542
-	https://wago.tools/db2/SpellEffect?build=1.60.1.71542
-	https://wago.tools/db2/ItemEffect?build=1.60.1.71542
-	https://wago.tools/db2/ItemXItemEffect?build=1.60.1.71542
+	https://wago.tools/db2/Item?build=1.60.1.71619
+	https://wago.tools/db2/ItemSparse?build=1.60.1.71619
+	https://wago.tools/db2/SpellEffect?build=1.60.1.71619
+	https://wago.tools/db2/ItemEffect?build=1.60.1.71619
+	https://wago.tools/db2/ItemXItemEffect?build=1.60.1.71619
 
 QuestieDB
 	https://raw.githubusercontent.com/Questie/QuestieDB/master/data/Forever/foreverQuestDB.lua

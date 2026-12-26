@@ -61,6 +61,8 @@ Data/TBC/Consumables-TBC.lua
 Data/TBC/Meat-Fish-TBC.lua
 Data/TBC/Ammo-TBC.lua
 Data/TBC/Equipment-TBC.lua
+Data/TBC/Undestroyable-TBC.lua
+Data/TBC/Holiday-Toys-TBC.lua
 Data/TBC/Class-Reagents-TBC.lua
 Data/TBC/Game-IDs-TBC.lua
 Data/Default-Settings.lua
@@ -72,6 +74,7 @@ Features/Tooltip-Kit.lua
 Features/Announcements.lua
 Features/Ignore-List.lua
 Features/Erase-List.lua
+Features/Known-Items.lua
 Features/Junk-Rules.lua
 Features/Eraser.lua
 Features/Quest-Item-Alerts.lua

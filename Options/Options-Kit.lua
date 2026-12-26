@@ -737,7 +737,7 @@ local function ExampleLabel()
 	local label = format(TEXT.example, "")
 	repeat
 		local before = label
-		label = string.gsub(label, "%s+$", "")
+		label = string.gsub(label, "[ \t\r\n]+$", "")
 		label = string.gsub(label, ":$", "")
 		label = string.gsub(label, FULL_WIDTH_COLON .. "$", "")
 	until label == before

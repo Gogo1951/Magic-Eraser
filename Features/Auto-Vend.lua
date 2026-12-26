@@ -111,6 +111,9 @@ local summaryCount = 0
 local summarySlots = 0
 local summaryValue = 0
 
+-- Whether this session's one Shift hint has printed; a login or reload starts it over.
+local shiftHintShown = false
+
 -- Stacks confirmed sold this visit, zeroed once the closing summary prints, for the Diagnostic Tools Merchant & Bank Context.
 function ns:GetConfirmedSaleCount()
 	return summarySlots
@@ -510,8 +513,16 @@ function ns:OnMerchantClosed()
 					ns:FormatCurrency(summaryValue)
 				)
 			end
-			-- Every visit that sells says how to skip the next one (see ns:VendAtMerchant).
-			PrintVendMessage(message .. " " .. L["AUTO_VEND_SHIFT_HINT"])
+			--[[
+			    The first summary of the session says how to skip the next visit
+			    (see ns:VendAtMerchant). No Chat Report prints nothing, so it
+			    doesn't use the hint up.
+			]]
+			if not shiftHintShown and ns.db and ns.db.profile.autoVendMessagesEnabled then
+				shiftHintShown = true
+				message = message .. " " .. L["AUTO_VEND_SHIFT_HINT"]
+			end
+			PrintVendMessage(message)
 			if not (ns.db and ns.db.profile.autoVendSummaryEnabled) then
 				for _, line in ipairs(saleLines) do
 					PrintVendMessage(line)

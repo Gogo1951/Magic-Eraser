@@ -30,13 +30,15 @@ L["CONFIRM_ERASE"] = "删除 %s%s？"
 L["BAGS_FULL"] = "你的背包已满！"
 L["BAGS_FULL_NUDGE"] = "你的背包快满了。还剩 %d 个背包格子。"
 L["BAGS_FULL_NUDGE_ONE"] = "你的背包快满了。还剩 1 个背包格子。"
-L["BAGS_FULL_JUNK"] = "你的背包已满，但有 %d 个格子装着杂物。"
-L["BAGS_FULL_JUNK_ONE"] = "你的背包已满，但有 1 个格子装着杂物。"
+L["BAGS_FULL_JUNK"] =
+	"你的背包已满，但有 %d 个格子装着杂物。右键点击小地图按钮即可删除一些。"
+L["BAGS_FULL_JUNK_ONE"] =
+	"你的背包已满，但有 1 个格子装着杂物。右键点击小地图按钮即可将其删除。"
 L["LOOT_ERASE_TITLE"] = "删除最低价值"
 L["LOOT_ERASE_BUTTON"] = "删除%s"
 L["CURSOR_TOO_FAST"] = "慢一点！你的点击速度超过了游戏删除物品的速度。"
 L["ERASE_CANDIDATE_CHANGED"] =
-	"该物品在删除前发生了变化，因此没有删除任何物品。请查看小地图按钮后再试一次。"
+	"该物品在删除前发生了变化，因此没有删除任何物品。请查看你的最低价值物品后再试一次。"
 L["ERASED_ITEM"] = "已删除 %s%s。"
 L["QUEST_ITEM_READY"] = "%s%s 现在可以安全删除了。它是你已完成任务的遗留物品。"
 L["QUEST_STARTER_UNAVAILABLE"] =
@@ -52,6 +54,7 @@ L["AUTO_VEND_COMBAT_DEFERRED"] = "自动售卖将在战斗结束后进行。"
 
 -- Auto-Repair
 L["REPAIRED_GEAR"] = "修理装备花费了 %s。"
+L["REPAIR_TOO_EXPENSIVE"] = "修理需要 %s，超过了你现有的金钱，因此没有修理装备。"
 
 -- Bank Retrieval
 L["BANK_RETRIEVED"] = "已从银行取出 %s 件物品（%s 个背包格子），价值 %s。"
@@ -224,6 +227,15 @@ L["OPTIONS_KIND_GRAY_DESCRIPTION"] = "商人会收购的任何灰色物品。"
 L["OPTIONS_KIND_MEAT_FISH"] = "已用不上的肉类与鱼类"
 L["OPTIONS_KIND_MEAT_FISH_DESCRIPTION"] =
 	"烹饪配方会用到的肉类和鱼类（包括可直接食用的生鱼），在你超过其等级十级后删除。没有配方用到的可食用鱼类归入已用不上的食物与饮料。"
+L["OPTIONS_KIND_KNOWN_RECIPE"] = "已学会的绑定配方"
+L["OPTIONS_KIND_KNOWN_RECIPE_DESCRIPTION"] =
+	"你已经学会的绑定配方、图样、设计图和职业书籍。未绑定的会为你的小号保留，仍可交易或退款的也会保留。"
+L["OPTIONS_KIND_KNOWN_COLLECTIBLE"] = "已学会的绑定收藏品"
+L["OPTIONS_KIND_KNOWN_COLLECTIBLE_DESCRIPTION"] =
+	"你已经学会的绑定玩具、坐骑和宠物。还能再次学习的宠物会保留，仍可交易或退款的物品也会保留。"
+L["OPTIONS_KIND_HOLIDAY_TOY"] = "节日玩具"
+L["OPTIONS_KIND_HOLIDAY_TOY_DESCRIPTION"] =
+	"仅供观赏的节日物品，例如烟花、槲寄生和变装魔杖，在对应节日结束后算作杂物。会自行过期的物品立即算作杂物。衣服、宠物、雪球、食物、饮料以及任何对战斗有帮助的物品都会保留。银行取回也会从你的银行取出这些玩具。"
 L["OPTIONS_KIND_UNCHECKED_DESCRIPTION"] =
 	"不勾选时，它就不算杂物。它永远不会被删除、出售或从银行取出。"
 L["OPTIONS_KINDS_NONE_CHECKED"] =
@@ -267,6 +279,8 @@ L["TAB_MERCHANT_BANK_DESCRIPTION"] =
 	"打开商人窗口时立即出售你的杂物，如果你愿意还会在那里修理装备，并把银行里的杂物取回背包一起处理。保护列表中的物品不会被动。"
 
 -- Auto-Vend
+L["OPTIONS_AUTO_VEND_DESCRIPTION"] =
+	"打开商人窗口时立即出售你的杂物，从最便宜的开始。打开商人时按住 Shift 可跳过。"
 L["OPTIONS_ENABLE_AUTO_VEND"] = "启用自动售卖"
 L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 	"开启或关闭在商人处出售。保护列表中的物品永远不会被出售。"
@@ -293,7 +307,7 @@ L["OPTIONS_BANK_CUSHION_NOTE_ONE"] = "由于背包空间警告已开启，会保
 -- Auto-Repair
 L["OPTIONS_AUTO_REPAIR_HEADER"] = "自动修理"
 L["OPTIONS_AUTO_REPAIR_DESCRIPTION"] =
-	"与能修理的商人交谈时，用你自己的金币修理装备。如果你付不起全部费用，装备保持原样。打开商人时按住 Shift 可跳过。"
+	"与能修理的商人交谈时，用你自己的金币修理装备。如果你付不起全部费用，装备保持原样，并在聊天框中提示。打开商人时按住 Shift 可跳过。"
 L["OPTIONS_ENABLE_AUTO_REPAIR"] = "启用自动修理"
 L["OPTIONS_ENABLE_AUTO_REPAIR_DESCRIPTION"] =
 	"开启或关闭自动修理。每次修理都会在聊天框中告诉你花了多少。"

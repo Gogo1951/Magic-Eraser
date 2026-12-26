@@ -47,7 +47,7 @@ ns.CLASS_REAGENTS = {
 How We Got the Data
 
 Last Validated
-	2026-12-22, wago.tools, TBC Anniversary 2.5.6.71321
+	2026-12-26, wago.tools, TBC Anniversary 2.5.6.71321
 
 Notes
 	- Items one class needs and every other class can throw away, listed under the class token UnitClass returns.

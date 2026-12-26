@@ -50,7 +50,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[12848] = { 5127 }, -- Blood Stained Pike
 	[14650] = { 5844 }, -- Bloodhoof Village Gift Voucher
 	[22094] = { 8970 }, -- Bloodkelp
-	[11316] = { 4141, 4142 }, -- Bloodpetal
+	[11316] = { 4142 }, -- Bloodpetal
 	[7668] = { 2201, 2339 }, -- Bloodstained Journal
 	[6928] = { 1689 }, -- Bloodstone Choker
 	[9282] = { 2930 }, -- Blue Punch Card
@@ -373,7 +373,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[11286] = { 4121 }, -- Thorium Shackles
 	[7587] = { 1838 }, -- Thun'grim's Instructions
 	[5415] = { 758 }, -- Thunderhorn Cleansing Totem
-	[5168] = { 918, 922 }, -- Timberling Seed
+	[5168] = { 922 }, -- Timberling Seed
 	[6775] = { 1642 }, -- Tome of Divinity
 	[6916] = { 1646 }, -- Tome of Divinity
 	[6999] = { 1795 }, -- Tome of the Cabal
@@ -461,7 +461,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[28786] = { 10256 }, -- Apex's Crystal Focus
 	[22796] = { 9275 }, -- Apothecary's Poison
 	[23706] = { 9487 }, -- Arcane Fragment
-	[28455] = { 10174, 10188, 10192, 10209, 10301 }, -- Archmage Vargoth's Staff
+	[28455] = { 10176 }, -- Archmage Vargoth's Staff
 	[31955] = { 9374 }, -- Arelion's Knapsack
 	[32454] = { 11001 }, -- Arthorn's Research
 	[31946] = { 10946 }, -- Ashtongue Cowl
@@ -663,7 +663,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[24484] = { 9828 }, -- Withered Basidium
 	[33082] = { 11152 }, -- Wreath
 	[31755] = { 10724 }, -- Wyvern Cage Key
-	[33163] = { 11207, 11208 }, -- Zeppelin Cargo
+	[33163] = { 11208 }, -- Zeppelin Cargo
 	[31664] = { 10866, 10872 }, -- Zuluhed's Key
 }
 
@@ -671,7 +671,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 How We Got the Data
 
 Last Validated
-	2026-12-22, wago.tools, TBC Anniversary 2.5.6.71321
+	2026-12-26, wago.tools, TBC Anniversary 2.5.6.71321
 
 Notes
 	- Quest items the player can still be holding once the quest is done, each keyed to the quest whose completion makes it safe to erase. The row fires on the first listed quest flagged complete (Features/Junk-Rules.lua); Features/Quest-Item-Alerts.lua reads it too.
@@ -681,7 +681,9 @@ Notes
 		- Where sibling quests that exclude each other meet in a final quest, key to the final quest and list no sibling, so one ID covers every branch. Black Dragonflight Molt (10575) is keyed to 4024, not its sibling 4023: finishing 4023 is what spawns the dragon the molt drops from.
 		- Where the quest that hands the item out is itself the last step, key to it, not the step before, which would erase the item as it's handed over.
 		- Never key to a quest that hands the item out while a later quest still needs it. Divination Scryer comes from both 7647 Judgment and Redemption and 7668 The Darkreaver Menace; keyed to 7647, it would be erased before Scholomance.
-		- Two different quests in one chain on one row still erase at the first one done.
+		- Two different quests in one chain on one row still erase at the first one done. Timberling Seed (5168), Bloodpetal (11316) and Zeppelin Cargo (33163) each listed their chain's earlier quest too, until 2026-12-26: they now wait for 922, 4142 and 11208 alone.
+		- Archmage Vargoth's Staff (28455) summons the image that gives and takes each step of its chain (10174, 10188, 10192, 10301, 10209, 10176). It listed the first five until 2026-12-26, so it could go after the first; it now waits for the last, 10176 Ar'kelos the Guardian.
+		- Potion of Water Breathing (25539) breaks this rule on purpose: ten Zangarmarsh quests in separate chains hand it out as a convenience, none takes it back, and no one quest comes last.
 		- Once a chain is done, every item on it can go, so key to the chain's final quest, never a middle step that hands the item on. Befouled Water Globe (16408) was keyed to 1918 The Befouled Element and got erased while 824 Je'neu of the Earthen Ring still needed it; checking every row against Questie's quest chains then moved eight rows to their chains' ends, among them Extra-Dimensional Ghost Revealer (22115) and Top Piece of Lord Valthalak's Amulet (22047), now keyed to every class's Saving the Best for Last.
 		- A chain that ends in a repeatable quest is never done, since the game never flags a repeatable quest complete, so its items get no row: Zorbin's Ultra-Shrinker (18904) is absent because its chain ends in 7725 Again With the Zapped Giants, and Ram Racing Reins (33306), Practice Torches (34862) and Unlit Torches (34833) because theirs end in the Brewfest and Midsummer dailies.
 		- Evergreen Pouch (11020), Dawn's Gambit (12368) and Blood of Innocents (13523) are left out on the maintainer's ruling: each can still be wanted after its quest is done, and the Evergreen Pouch keeps growing Morrowgrain for the repeatable Morrowgrain turn-ins.
@@ -898,5 +900,5 @@ wago.tools
 	https://wago.tools/db2/ItemSparse?build=2.5.6.71321
 
 QuestieDB
-	None.
+	https://raw.githubusercontent.com/Questie/QuestieDB/master/data/TBC/tbcQuestDB.lua
 ]]

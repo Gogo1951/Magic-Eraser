@@ -128,7 +128,7 @@ local function ClearDialog(dialog, editBox)
 	local fontString = dialog.GetTextFontString and dialog:GetTextFontString()
 	local text = TYPE_IT_OUT_LINE and fontString and fontString.GetText and fontString:GetText()
 	if text then
-		fontString:SetText((text:gsub(TYPE_IT_OUT_LINE, ""):gsub("%s+$", "")))
+		fontString:SetText((text:gsub(TYPE_IT_OUT_LINE, ""):gsub("[ \t\r\n]+$", "")))
 	end
 
 	--[[

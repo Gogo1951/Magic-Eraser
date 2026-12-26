@@ -30,13 +30,15 @@ L["CONFIRM_ERASE"] = "%s%s löschen?"
 L["BAGS_FULL"] = "Deine Taschen sind voll!"
 L["BAGS_FULL_NUDGE"] = "Deine Taschen sind fast voll. Du hast noch %d freie Plätze."
 L["BAGS_FULL_NUDGE_ONE"] = "Deine Taschen sind fast voll. Du hast noch 1 freien Platz."
-L["BAGS_FULL_JUNK"] = "Deine Taschen sind voll, aber %d Plätze sind mit Ramsch belegt."
-L["BAGS_FULL_JUNK_ONE"] = "Deine Taschen sind voll, aber 1 Platz ist mit Ramsch belegt."
+L["BAGS_FULL_JUNK"] =
+	"Deine Taschen sind voll, aber %d Plätze sind mit Ramsch belegt. Rechtsklicke auf die Minikarten-Schaltfläche, um etwas davon zu löschen."
+L["BAGS_FULL_JUNK_ONE"] =
+	"Deine Taschen sind voll, aber 1 Platz ist mit Ramsch belegt. Rechtsklicke auf die Minikarten-Schaltfläche, um ihn zu löschen."
 L["LOOT_ERASE_TITLE"] = "Geringsten Wert löschen"
 L["LOOT_ERASE_BUTTON"] = "%s löschen"
 L["CURSOR_TOO_FAST"] = "Langsamer! Du klickst schneller, als das Spiel Gegenstände löschen kann."
 L["ERASE_CANDIDATE_CHANGED"] =
-	"Dieser Gegenstand hat sich vor dem Löschen verändert, daher wurde nichts gelöscht. Sieh dir die Minikarten-Schaltfläche an und versuche es erneut."
+	"Dieser Gegenstand hat sich vor dem Löschen verändert, daher wurde nichts gelöscht. Sieh dir deinen Gegenstand mit geringstem Wert an und versuche es erneut."
 L["ERASED_ITEM"] = "%s%s gelöscht."
 L["QUEST_ITEM_READY"] =
 	"%s%s kann jetzt sicher gelöscht werden. Der Gegenstand ist von einer Quest übrig, die du abgeschlossen hast."
@@ -54,6 +56,7 @@ L["AUTO_VEND_COMBAT_DEFERRED"] = "Auto-Verkauf wird ausgeführt, sobald der Kamp
 
 -- Auto-Repair
 L["REPAIRED_GEAR"] = "Deine Ausrüstung wurde für %s repariert."
+L["REPAIR_TOO_EXPENSIVE"] = "Die Reparatur kostet %s, mehr als du hast, daher wurde deine Ausrüstung nicht repariert."
 
 -- Bank Retrieval
 L["BANK_RETRIEVED"] = "%s Gegenstände (%s Taschenplätze) aus deiner Bank geholt, Wert %s."
@@ -232,6 +235,15 @@ L["OPTIONS_KIND_GRAY_DESCRIPTION"] = "Jeder graue Gegenstand, den ein Händler a
 L["OPTIONS_KIND_MEAT_FISH"] = "Ausgedientes Fleisch und Fisch"
 L["OPTIONS_KIND_MEAT_FISH_DESCRIPTION"] =
 	"Fleisch und Fisch, die ein Kochrezept verwendet, auch essbarer roher Fisch, sobald du zehn Stufen darüber bist. Essbarer Fisch, den kein Rezept verwendet, zählt zu Ausgediente Speisen und Getränke."
+L["OPTIONS_KIND_KNOWN_RECIPE"] = "Bekannte seelengebundene Rezepte"
+L["OPTIONS_KIND_KNOWN_RECIPE_DESCRIPTION"] =
+	"Seelengebundene Rezepte, Muster, Pläne und Klassenbücher, die du bereits kennst. Nicht seelengebundene werden für deine Twinks behalten, ebenso alles, was du noch handeln oder gegen Erstattung zurückgeben kannst."
+L["OPTIONS_KIND_KNOWN_COLLECTIBLE"] = "Bekannte gebundene Sammlerstücke"
+L["OPTIONS_KIND_KNOWN_COLLECTIBLE_DESCRIPTION"] =
+	"Seelengebundene Spielzeuge, Reittiere und Haustiere, die du bereits erlernt hast. Ein Haustier, das du noch einmal erlernen kannst, wird behalten, ebenso alles, was du noch handeln oder gegen Erstattung zurückgeben kannst."
+L["OPTIONS_KIND_HOLIDAY_TOY"] = "Feiertagsspielzeug"
+L["OPTIONS_KIND_HOLIDAY_TOY_DESCRIPTION"] =
+	"Feiertagsgegenstände, die nur fürs Auge sind, etwa Feuerwerk, Mistelzweige und Kostümzauberstäbe, sobald ihr Feiertag vorbei ist. Alles, was von selbst abläuft, ist sofort Ramsch. Kleidung, Haustiere, Schneebälle, Speisen, Getränke und alles, was im Kampf hilft, wird behalten. Die Bankentnahme holt dieses Spielzeug auch aus deiner Bank."
 L["OPTIONS_KIND_UNCHECKED_DESCRIPTION"] =
 	"Nicht angehakt ist es kein Ramsch. Es wird nie gelöscht, verkauft oder aus der Bank geholt."
 L["OPTIONS_KINDS_NONE_CHECKED"] =
@@ -275,6 +287,8 @@ L["TAB_MERCHANT_BANK_DESCRIPTION"] =
 	"Verkauft deinen Ramsch, sobald du ein Händlerfenster öffnest, repariert dort auf Wunsch deine Ausrüstung und holt Ramsch aus deiner Bank zurück in deine Taschen, damit er gleich mit verkauft wird. Nichts auf deiner Schutzliste wird angerührt."
 
 -- Auto-Vend
+L["OPTIONS_AUTO_VEND_DESCRIPTION"] =
+	"Verkauft deinen Ramsch, sobald du ein Händlerfenster öffnest, die günstigsten Gegenstände zuerst. Halte beim Öffnen des Händlers Umschalt gedrückt, um den Verkauf zu überspringen."
 L["OPTIONS_ENABLE_AUTO_VEND"] = "Auto-Verkauf aktivieren"
 L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 	"Schaltet das Verkaufen bei Händlern ein oder aus. Gegenstände auf deiner Schutzliste werden nie verkauft."
@@ -301,7 +315,7 @@ L["OPTIONS_BANK_CUSHION_NOTE_ONE"] = "Lässt 1 Taschenplatz frei, weil Taschenpl
 -- Auto-Repair
 L["OPTIONS_AUTO_REPAIR_HEADER"] = "Auto-Reparatur"
 L["OPTIONS_AUTO_REPAIR_DESCRIPTION"] =
-	"Repariert deine Ausrüstung mit deinem eigenen Gold, wenn du mit einem Händler sprichst, der reparieren kann. Reicht dein Gold nicht für die ganze Rechnung, bleibt deine Ausrüstung unberührt. Halte beim Öffnen des Händlers Umschalt gedrückt, um sie zu überspringen."
+	"Repariert deine Ausrüstung mit deinem eigenen Gold, wenn du mit einem Händler sprichst, der reparieren kann. Reicht dein Gold nicht für die ganze Rechnung, bleibt deine Ausrüstung unberührt, und eine Meldung im Chat sagt es dir. Halte beim Öffnen des Händlers Umschalt gedrückt, um die Reparatur zu überspringen."
 L["OPTIONS_ENABLE_AUTO_REPAIR"] = "Auto-Reparatur aktivieren"
 L["OPTIONS_ENABLE_AUTO_REPAIR_DESCRIPTION"] =
 	"Schaltet die Auto-Reparatur ein oder aus. Jede Reparatur nennt im Chat, was sie gekostet hat."

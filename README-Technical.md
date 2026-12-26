@@ -34,6 +34,8 @@ Magic-Eraser/
 │   │   ├── Meat-Fish-Vanilla.lua             ALLOWED_DELETE_MEAT_FISH: cooking meat and fish, use level or item level
 │   │   ├── Ammo-Vanilla.lua                  ALLOWED_DELETE_AMMO: use level and next vendor tier
 │   │   ├── Equipment-Vanilla.lua             KEEP_EQUIPMENT: whites the white-gear rule must keep
+│   │   ├── Undestroyable-Vanilla.lua         UNDESTROYABLE_ITEMS: known-item kinds the game won't destroy, never erased
+│   │   ├── Holiday-Toys-Vanilla.lua          HOLIDAY_TOYS and HOLIDAY_DATES: show-only holiday items, their holiday and when it runs
 │   │   ├── Class-Reagents-Vanilla.lua        CLASS_REAGENTS: hand-kept Erase List seed, never regenerated
 │   │   └── Game-IDs-Vanilla.lua              EXAMPLE_JUNK_ITEM_ID: the Auto-Vend Example's item, a single constant
 │   ├── Discovery/                            Season of Discovery; loaded after Vanilla/ with the inverse guard
@@ -44,12 +46,13 @@ Magic-Eraser/
 │   └── Mainline/                             Forward-prep, no TOC, not packaged; ammo and meat-fish tables empty
 ├── Features/
 │   ├── Core.lua                              Version, ns.EVENT_NAMES, dispatcher, merchant-open order, AceDB init, other-client prune, login sequence, ns:ApplyProfile, combat-held repaint
-│   ├── Utilities.lua                         Colors, displayed-item, stat and slot-tooltip reads, formatting (chat and icon money), free slots, carried and bank containers, list storage, character keys and names
+│   ├── Utilities.lua                         Colors, displayed-item, stat and slot-tooltip reads, client-string line patterns, formatting (chat and icon money), free slots, carried and bank containers, list storage, character keys and names
 │   ├── Tooltip-Kit.lua                       Shared tooltip kit, copied unchanged: hooks on the game's tooltips, blocks
 │   ├── Announcements.lua                     Branded player-only print: ns.BRAND_PREFIX, ns:PrintMessage; no cross-player chat
 │   ├── Ignore-List.lua                       Protect Lists (code name Ignore List): reads, menu and key-binding writers, Clear confirmation, scoped writes
 │   ├── Erase-List.lua                        Erase Lists: reads, key-binding add, scoped writes, class-reagent seed, Restore Defaults
-│   ├── Junk-Rules.lua                        The verdict: quest state, level gates, white-gear and crafted rules, junk kinds, value cap
+│   ├── Known-Items.lua                       The known-item rule: soulbound recipes, toys, mounts and pets already learned; the four learned-something events
+│   ├── Junk-Rules.lua                        The verdict: quest state, level gates, white-gear, crafted and holiday-toy rules, junk kinds, value cap
 │   ├── Eraser.lua                            Scan, rank, erase; scan cache, junk-slot and junk-reason maps; Erase Confirmation popup
 │   ├── Quest-Item-Alerts.lua                 Chat alerts when a quest item or starter becomes erasable
 │   ├── Manual-Delete.lua                     Skip Typing DELETE: turns the client's type-to-confirm delete prompt into Yes/No
@@ -106,11 +109,11 @@ Magic-Eraser/
 
 - Repo-only, stripped by `.pkgmeta`: `.github/`, dotfiles, `LICENSE`, the three `README-*.md`, `Data/Wrath`, `Data/Mists`, `Data/Mainline`. `README.md` ships. No `Tests/`.
 - No unsuffixed `MagicEraser.toc`, on purpose (see *Pitfalls & Why*). The three TOCs match line for line except `## Interface`, `## X-Flavor` and their data-folder lines.
-- Every data folder holds the same eight files, suffixed with the folder name, each declaring its table (or, for `Game-IDs`, its constant) whole. Each TOC lists only its own folder, except Vanilla, which lists `Data/Vanilla/` then `Data/Discovery/`; each of those files opens with a guard on `ns.IS_DISCOVERY` so exactly one set is built.
+- Every data folder holds the same ten files, suffixed with the folder name, each declaring its table (or, for `Game-IDs`, its constant; for `Holiday-Toys`, its two tables) whole. Each TOC lists only its own folder, except Vanilla, which lists `Data/Vanilla/` then `Data/Discovery/`; each of those files opens with a guard on `ns.IS_DISCOVERY` so exactly one set is built.
 - Load order, by file-scope reads:
-  - Locales before `Data/Data.lua` (`GetLocale` and `ns.L` at load); `Data/Flavor.lua` before the data folders (`ns.IS_DISCOVERY`); `Data/Default-Settings.lua` after them.
+  - Locales before `Data/Data.lua` (`GetLocale` and `ns.L` at load); `Data/Flavor.lua` before `Data/Data.lua` (`ns.FLAVOR`, for `ns.HAS_COLLECTIONS`) and the data folders (`ns.IS_DISCOVERY`); `Data/Default-Settings.lua` after them.
   - `Features/` after all of `Data/`: `Junk-Rules.lua` reads `ns.DATABASE_DEFAULTS`, `Utilities.lua` reads `ns.PALETTE` and `ns.LAST_BAG_INDEX`.
-  - `Utilities.lua` before `Announcements.lua` (`ns.GetColor`) and `Junk-Rules.lua` (`ns.GetItemStats`). `Core.lua` loads before both; safe only because it calls them at `PLAYER_LOGIN`, never at file scope.
+  - `Utilities.lua` before `Announcements.lua` (`ns.GetColor`), `Known-Items.lua` (`ns.BuildLinePattern`) and `Junk-Rules.lua` (`ns.GetItemStats`, `ns.BuildLinePattern`). `Core.lua` loads before both; safe only because it calls them at `PLAYER_LOGIN`, never at file scope.
   - `Menu-Kit.lua` before `Minimap-Menu.lua` before `Minimap-Button.lua`: each takes the previous one's table or functions at file scope.
   - `Loot-Make-Room.lua` loads before `Menu-Kit.lua`, so it reads `ns.MenuKit` when it builds its window, never at file scope.
   - `Tooltip-Kit.lua` before `Item-Tooltips.lua`, which takes `ns.TooltipKit` and walks `ns.ERASE_KINDS` at file scope.
@@ -124,7 +127,7 @@ Magic-Eraser/
 
 - One frame in `Features/Core.lua`. `ns.EVENT_NAMES` is the full event surface; `EVENT_HANDLERS` maps each to an `ns:OnXxx` name, resolved on `ns` **at fire time**, so feature files loaded after Core define their own handlers.
 - No feature file creates an event frame. The dispatcher taps `ns:LogEvent` (Diagnostics-Kit) first, behind `ns.diagnostics.logging`, so the Event Log sees every event; the kit builds `ns.diagnostics` at load, so the dispatcher reads it unguarded. The shared kits keep their own, outside the Event Log: Tooltip-Kit's `PLAYER_LOGIN` frame installs its hooks, and Menu-Kit creates a `GET_ITEM_INFO_RECEIVED` watcher when it requests a cold item.
-- Handler owners: Core (`ADDON_LOADED`, `PLAYER_LOGIN`, `BAG_UPDATE_DELAYED`, `PLAYERBANKSLOTS_CHANGED`, `PLAYER_REGEN_ENABLED`, `MERCHANT_SHOW`), Bag-Warnings (`PLAYER_ENTERING_WORLD`, `MAIL_CLOSED`), Junk-Rules (`PLAYER_LEVEL_UP`), Quest-Item-Alerts (`QUEST_TURNED_IN`), Manual-Delete (`DELETE_ITEM_CONFIRM`), Auto-Vend (`MERCHANT_CLOSED`), Bank-Retrieval (bank pair, which also sets the bank-open flag), Key-Bindings (`UPDATE_BINDINGS`), Loot-Make-Room (`LOOT_OPENED`, `LOOT_CLOSED`, `PLAYER_REGEN_DISABLED`).
+- Handler owners: Core (`ADDON_LOADED`, `PLAYER_LOGIN`, `BAG_UPDATE_DELAYED`, `PLAYERBANKSLOTS_CHANGED`, `PLAYER_REGEN_ENABLED`, `MERCHANT_SHOW`), Bag-Warnings (`PLAYER_ENTERING_WORLD`, `MAIL_CLOSED`), Junk-Rules (`PLAYER_LEVEL_UP`), Known-Items (`NEW_RECIPE_LEARNED`, `NEW_TOY_ADDED`, `NEW_MOUNT_ADDED`, `NEW_PET_ADDED`), Quest-Item-Alerts (`QUEST_TURNED_IN`), Manual-Delete (`DELETE_ITEM_CONFIRM`), Auto-Vend (`MERCHANT_CLOSED`), Bank-Retrieval (bank pair, which also sets the bank-open flag), Key-Bindings (`UPDATE_BINDINGS`), Loot-Make-Room (`LOOT_OPENED`, `LOOT_CLOSED`, `PLAYER_REGEN_DISABLED`).
 - `MERCHANT_SHOW` → Core's `ns:OnMerchantShow`, which runs `ns:RepairAtMerchant` then `ns:VendAtMerchant`: repair first, then sell.
 - `ns:OnPlayerLogin` order matters: `AceDB:New` → `PruneOtherClientCharacters` → `char.classToken` (`false` when `UnitClass` answers nil) → `ns:RegisterOptionsPanels` → profile callbacks → `ns:RegisterMinimapButton` → welcome → `ns:SeedEraseList` → bag-space and quest-starter baselines → `ns:RefreshDisplay` → `C_Timer.After(0, ns.SetupTintHooks)`.
 - `ADDON_LOADED` fires for every add-on, before login too; `ns:OnAddonLoaded` only retries the tint hooks once `ns.db` exists. `UPDATE_BINDINGS` can also land before login, so everything `ns.RefreshSettings` reaches guards on `ns.db`.
@@ -134,7 +137,7 @@ Magic-Eraser/
 ### Combat Lockdown
 
 - **Refuse and print, no queue:** `ns:OpenOptionsPanel` (Style Guide → Combat Guard), `ns:OpenKeyBindings` (`CHAT_KEY_BINDINGS_IN_COMBAT`), `ns:RunEraser` and `ns:PerformErase` (`COMBAT_LOCKOUT`; pickup and `DeleteCursorItem` are protected). `PerformErase` re-guards because a confirmation dialog can stay open into combat. The menu's Erase and Options rows and their button clicks reach these same functions, so they refuse the same way.
-- **Bag walk defers:** in combat `ProcessBagUpdate` drops the cache, sets `refreshAfterCombat` and repaints only the tints (`ns:RefreshTints`). The icon and menu repaint, `ns:CheckQuestStarters` and `ns:RedrawTintWindows` wait for `ns:OnPlayerRegenEnabled`. Level-up, quest turn-in and the eraser's retry ask through `ns:RefreshWhenOutOfCombat`, which holds behind the same flag (without the tint repaint); any held refresh replays the whole set, starter check and window redraw included. The bag-space check still runs.
+- **Bag walk defers:** in combat `ProcessBagUpdate` drops the cache, sets `refreshAfterCombat` and repaints only the tints (`ns:RefreshTints`). The icon and menu repaint, `ns:CheckQuestStarters` and `ns:RedrawTintWindows` wait for `ns:OnPlayerRegenEnabled`. Level-up, a newly learned recipe, toy, mount or pet, quest turn-in and the eraser's retry ask through `ns:RefreshWhenOutOfCombat`, which holds behind the same flag (without the tint repaint); any held refresh replays the whole set, starter check and window redraw included. The bag-space check still runs.
 - The combat tint repaint is not free: `ns:IsJunkSlot` runs a full scan when the cache is invalid, so it walks the bags and can spend a scan retry.
 - **Auto-Vend defers and resumes:** `ns:VendAtMerchant` and each `ProcessSellQueue` tick stop in combat, set `vendPending`, announce once through `PrintVendMessage`. `ns:ResumeDeferredVend` (every combat end) starts a new *pass* if Auto-Vend is on and `MerchantFrame` is shown.
 - **Bank Retrieval ends:** `StartPass` and each `ProcessMoveQueue` tick call `FinishPass` in combat or with the bank closed; nothing resumes.
@@ -145,10 +148,10 @@ Magic-Eraser/
 ### Main Pipeline: Scan → Evaluate → Rank → Erase
 
 - **Scan** (`ForEachCandidate`, `Features/Eraser.lua`): walks `ns.CARRIED_BAGS`, skips slots with no hyperlink, skips `ns:IsIgnored` first. That gate is the only thing making the Protect List beat the Erase List.
-- **Evaluate:** `ns:GetItemDeleteReason(itemId, rarity, sellPrice, bag, slot)` (see *Junk Rules*), then `ns:IsOverValueCap(totalValue, reason)`; over-cap is not a candidate.
+- **Evaluate:** `ns:GetItemDeleteReason(itemId, rarity, sellPrice, bag, slot)` (see *Junk Rules*). Junk is then passed over, never a candidate, when it is in `ns.UNDESTROYABLE_ITEMS` (Erase List entries included: the erase would print and leave the item there, to be picked again) or `ns:IsOverValueCap(totalValue, reason)`. A passed-over stack that sells goes to the walk's second callback, `visitSoldOnly`.
 - **Rank** (`IsBetterDeletionCandidate`): projectiles (`PROJECTILE_CLASS`, `Enum.ItemClass.Projectile` or its fallback) after everything else, then lowest stack value, then `ns.DELETE_PRIORITY`, where Erase List entries win ties. Strict `<` throughout, so a full tie goes to the stack the walk found first.
 - **Erase:** `ns:RunEraser` → Erase Confirmation popup if `ns:NeedsSafetyConfirm` (reads `eraseConfirmEnabled`), else `ns:PerformErase`: `IsCandidateCurrent`, clear cursor, pick up, check `GetCursorInfo` id, `DeleteCursorItem`, sound, print `ERASED_ITEM` (link and count only, never value or reason), invalidate, delayed repaint. No candidate prints `BAGS_CLEAN_CONGRATS` plus `BAGS_CLEAN_HINT`.
-- `ForEachCandidate` has one caller, `ns:FindItemToDelete`. The same walk fills the Clutter Report totals (`ns:GetReclaimSummary`), `cachedJunkSlots` (key `bag * SLOT_KEY_STRIDE + slot` → item id) for the tint (`ns:IsJunkSlot`), and `cachedJunkReasons` (item id → reason) for the item tooltips (`ns:GetJunkReason`). `ns:GetReclaimSummary` reads zeros after an invalidation until a `ns:FindItemToDelete` has run; `ns:GetJunkReason` and the full-bags line (`FullMessage`) call it first themselves.
+- `ForEachCandidate` has one caller, `ns:FindItemToDelete`. The same walk fills the Clutter Report totals (`ns:GetReclaimSummary`), `cachedJunkSlots` (key `bag * SLOT_KEY_STRIDE + slot` → item id) for the tint (`ns:IsJunkSlot`), and two item id → reason maps for the item tooltips: `cachedJunkReasons` (`ns:GetJunkReason`) and `cachedSoldOnlyReasons` (`ns:GetSoldOnlyReason`), the stacks passed over but sellable. `ns:GetReclaimSummary` reads zeros after an invalidation until a `ns:FindItemToDelete` has run; the two reason reads and the full-bags line (`FullMessage`) call it first themselves.
 - `ns:GetItemDeleteReason` is shared by the eraser, Auto-Vend, Bank Retrieval (via `ns:IsBankJunk`) and the tint. `ns:IsOverValueCap` sits outside it, applied only on the erase path.
 - **Bag ranges:** `ns.LAST_BAG_INDEX` (`Data/Data.lua`) states the general range once. `ns.CARRIED_BAGS` / `ns.IS_CARRIED_BAG` (`Features/Utilities.lua`) add `Enum.BagIndex.ReagentBag` only when `CharacterBankTab_1` exists: Classic Era and TBC define `ReagentBag` too, but their container 5 is the first bank bag. `ns:CountFreeBagSlots` alone stops at `ns.LAST_BAG_INDEX`.
 - Chosen once at file load in `Utilities.lua`, never re-checked: `ns.GetDisplayedItem`, `ns.GetItemStats`, the slot tooltip read behind `ns.GetSlotTooltipLines`, `ns.CARRIED_BAGS`, `ns.BANK_CONTAINERS`, `ns.LEGACY_BANK_CONTAINER` (nil on clients with character bank tabs).
@@ -175,7 +178,7 @@ Magic-Eraser/
   - `IsCandidateCurrent` fails on a cold read, so a Yes on the popup can print `ERASE_CANDIDATE_CHANGED` when nothing changed.
 - **Use levels never come from `GetItemInfo`** (`requiredLevel` is nil when cold); consumables, meat and fish, and ammo carry them in their data rows. A row with no level reads as 1.
 - **White-gear verdict** (`whiteGearVerdicts`, `Junk-Rules.lua`): per item id for the session, never cleared; a keep (`false`) from `KEEP_EQUIPMENT` or a missing API is stored too. A nil read is not stored, and a nil stat read is re-read every scan but never retried (the item keeps its name).
-- **Scan cache** (`cachedItem`, `isCacheValid`, Clutter totals, `cachedJunkSlots`, `cachedJunkReasons`): dropped by `ns:InvalidateCache`, which every list edit, junk-kind or value-cap change, profile change, erase, bag update, level-up, turn-in, seed that added rows and retrieval pass that moved something calls. `ns:RefreshDisplay` invalidates before recomputing, so the cache only serves reads between repaints (menu, Erase, tint, tooltips, full-bags line, diagnostics).
+- **Scan cache** (`cachedItem`, `isCacheValid`, Clutter totals, `cachedJunkSlots`, `cachedJunkReasons`, `cachedSoldOnlyReasons`): dropped by `ns:InvalidateCache`, which every list edit, junk-kind or value-cap change, profile change, erase, bag update, level-up, newly learned recipe, toy, mount or pet, turn-in, seed that added rows and retrieval pass that moved something calls. `ns:RefreshDisplay` invalidates before recomputing, so the cache only serves reads between repaints (menu, Erase, tint, tooltips, full-bags line, diagnostics).
 
 ### Junk Rules
 
@@ -185,8 +188,10 @@ Magic-Eraser/
   3. Meat-Fish row → `"meatFish"` at `GetMeatFishEraseLevel(level)` (the consumable curve).
   4. Consumable row → `"consumable"` at `GetConsumableEraseLevel(useLevel)`; a row whose second field is `true` is never junk.
   5. Ammo row → `"ammo"` at its `nextTierLevel`; a row without one is never junk on that client.
-  6. White, sells, `IsWhiteGearTrash` → `"crafted"` or `"equipment"` by `IsCraftedSlot`; nil (unreadable) when it can't tell.
-  7. Gray that sells → `"gray"`.
+  6. Holiday-Toys row → `"holidayToy"` when timed or its holiday isn't running (`GetHolidayToyReason`), sells or not; otherwise kept, with no fall-through.
+  7. A soulbound copy already learned (`ns:GetKnownItemReason`, `Known-Items.lua`), any quality, sells or not → `"knownRecipe"` or `"knownCollectible"`. One it keeps falls through to the next two.
+  8. White, sells, `IsWhiteGearTrash` → `"crafted"` or `"equipment"` by `IsCraftedSlot`; nil (unreadable) when it can't tell.
+  9. Gray that sells → `"gray"`.
 - `ns:GetItemDeleteReason` wraps it and returns nil for an unchecked kind. `ns:GetRuleDeleteReason` hands out the reason before that filter, for the Bag Items report alone.
 - **Why one quest branch:** most starters are also quest-item rows, and only the starter row carries the masks, so an `elseif` would shadow the race/class gate.
 - **Starter reasons** (`ns:GetQuestStarterReason`):
@@ -203,15 +208,27 @@ Magic-Eraser/
   - Item level below 1 (unreadable), quest binding, or any on-use spell keeps it. Item level 1 is judged normally; the ilvl-1 whites worth keeping are `ns.KEEP_EQUIPMENT` rows.
   - Weapons need DPS, armor needs armor, via `ns.GetItemStats`.
   - `ns.KEEP_EQUIPMENT` is checked first: formal wear, Equip: effects (`GetItemSpell` reports Use: only), quest turn-ins. Missing `C_Item.GetItemSpell` or the stat read keeps every white.
-- **Crafted split** (`IsCraftedSlot`): looks for the client's `ITEM_CREATED_BY` line, made into `CREATED_BY_PATTERN` once at load, on the stack's own tooltip via `ns.GetSlotTooltipLines(bag, slot)`.
+- **Crafted split** (`IsCraftedSlot`): looks for the client's `ITEM_CREATED_BY` line, made into `CREATED_BY_PATTERN` once at load, on the stack's own tooltip.
+  - Shared with the known-item check, both in `Utilities.lua`: `ns.BuildLinePattern(template, match)` turns a client string into a line pattern (nil when the string is missing or has no placeholder), and `ns.ReadSlotLines(bag, slot)` is the protected read over `ns.GetSlotTooltipLines` (nil when unreadable). Both rules keep the item on a nil, except a missing `ITEM_PET_KNOWN`, which only drops the pet-limit check.
   - Per copy, never cached: the line belongs to the copy, not the id.
   - Any failure (no pattern, no bag/slot, a throw, empty tooltip) returns nil and the item is kept. Hence every caller passes `bag` and `slot`.
   - Slot read: `C_TooltipInfo.GetBagItem` or the scan tooltip's `SetBagItem`; the Classic/TBC main bank (`ns.LEGACY_BANK_CONTAINER`) reads as an inventory slot through `BankButtonIDToInvSlotID`, and reads nil without it.
   - Stackable crafts (food, potions) carry no line; they stay with their own kind.
+- **Known items** (`Features/Known-Items.lua`: `GetKnownItemKind`, `GetKnownSlotState`): junk only when the stack's own tooltip says both `ITEM_SOULBOUND` and `ITEM_SPELL_KNOWN`. Read per copy on every ask, never cached: dropping a profession makes its recipes worth keeping again.
+  - Kinds: item class 9 (class books included) is `"knownRecipe"` everywhere. Class 15 subclass 2 or 5 (pets, mounts), and anything `PlayerHasToy` owns, is `"knownCollectible"` only with `ns.HAS_COLLECTIONS` (WoW Forever); on Classic Era and TBC the bag item is the mount or pet itself.
+  - Kept: no Soulbound line (account-bound included), a `BIND_TRADE_TIME_REMAINING` or `REFUND_TIME_REMAINING` line, a pet whose `ITEM_PET_KNOWN` count is under its limit, anything unreadable, or a call without bag and slot.
+  - A mount also counts as known when the Mount Journal says it's collected. Spare toys and pets are confirmed in game on WoW Forever; mounts are assumed to work the same way. Bag Items prints the state for each stack.
+  - A recipe's Soulbound and known lines count only above the item it makes, whose name opens with a line break; a pet count never counts for a recipe.
+  - `ns.UNDESTROYABLE_ITEMS`: no price, not junk; with a price, sold but never erased. So the bank tint marks one and the bag tint doesn't.
+  - Learning something repaints through `ns:RefreshWhenOutOfCombat`: a recipe learned from a trainer brings no bag update, and a spare toy, mount or pet's tooltip can catch up after the bag update that used the first.
+- **Holiday toys** (`IsHolidayRunning`): `ns.HOLIDAY_TOYS` rows are `{ holiday, isTimed }`; `ns.HOLIDAY_DATES` gives each holiday's first and last day as month * 100 + day, both included, with an optional `[year]` override.
+  - Today is `date("*t", GetServerTime())`: the server's clock in the player's time zone. First day later than last day means the holiday crosses New Year (Winter Veil). A holiday with no dates reads as running, so its toys are kept.
+  - **Lunar Festival needs a new `[year]` row each year** once the client tables list it; 2027 is the last. Without one it uses January 14 to March 13, every date it can fall on.
+  - No event marks a holiday ending: the verdict changes at the next scan after midnight.
 
 ### Junk Kinds and Erase Confirmation
 
-- `ns.ERASE_KINDS` (`Data/Data.lua`) lists each kind `{ reason, labelKey, descKey }` in panel order; `"manual"` has none. Stored in `profile.junkKinds`; `crafted` and `meatFish` default off.
+- `ns.ERASE_KINDS` (`Data/Data.lua`) lists each kind `{ reason, labelKey, descKey }` in panel order; `"manual"` has none. Stored in `profile.junkKinds`; `crafted`, `meatFish` and `holidayToy` default off. `knownCollectible` is listed only with `ns.HAS_COLLECTIONS`, so other clients draw no checkbox for it.
 - `ns:IsJunkKind`: `"manual"` always true; a kind with no saved answer falls back to `DEFAULT_JUNK_KINDS` (the defaults table), anything else unreadable counts as junk.
 - Enforced once, in `ns:GetItemDeleteReason`, so an unchecked kind is never erased, sold, retrieved or tinted. Quest Item Alerts calls `ns:GetQuestStarterReason` directly, so `ShouldAlert` checks `ns:IsJunkKind` itself.
 - **Erase Confirmation** (`MAGICERASER_CONFIRM_ERASE`, `eraseConfirmEnabled`, read through `ns:NeedsSafetyConfirm`): one switch for every kind, Erase List included. Candidate passed as dialog `data`; `preferredIndex = 3`. `IsCandidateCurrent` re-checks slot id and stack count, protection, cached data, verdict and cap; a stale dialog prints `ERASE_CANDIDATE_CHANGED` and erases nothing. Cursor mismatch prints `CURSOR_TOO_FAST`.
@@ -229,7 +246,7 @@ Magic-Eraser/
 ### Auto-Vend
 
 - `Features/Auto-Vend.lua`: `ScanAndVend` builds `sellQueue` (not ignored, sells, has a verdict, Erase List included), cheapest first; `ProcessSellQueue` sells one per tick, re-checking slot id and protection, not the verdict.
-- **Shift skips the visit:** `ns:VendAtMerchant` returns on `IsShiftKeyDown()` before `BeginVisit`. Every summary ends with `AUTO_VEND_SHIFT_HINT`.
+- **Shift skips the visit:** `ns:VendAtMerchant` returns on `IsShiftKeyDown()` before `BeginVisit`. Only the session's first printed summary ends with `AUTO_VEND_SHIFT_HINT` (`shiftHintShown`, file-local, so a login or reload starts it over); No Chat Report doesn't use it up. The panel's description says it for good.
 - **Visit vs. pass:** `BeginVisit` (each `MERCHANT_SHOW` with Auto-Vend on) bumps `visitGeneration` and clears `announcedSales`, `pendingSales`, `saleLines`, summary totals. `StartPass` resets only `isSelling`, `sellIndex`, `scanRetries`, `vendPasses`. The combat resume calls `StartPass` only.
 - **Every timer carries `visitGeneration`** and drops out when stale; `ns:OnMerchantClosed` bumps it before scheduling its own flush. So reopening a merchant within `CLOSE_CONFIRM_SECONDS` drops the last visit's summary and unconfirmed sales (a Shift-skipped reopen doesn't bump, so that flush still prints).
 - **Confirmed sales:** `UseContainerItem` is optimistic (a dead vendor accepts silently). Attempts go to `pendingSales` (`"bag:slot:itemId"`); `ConfirmSales` counts one only when the slot no longer holds it. Runs at the top of every `ScanAndVend` and once more `CLOSE_CONFIRM_SECONDS` after close. `announcedSales` stops double counts.
@@ -242,7 +259,7 @@ Magic-Eraser/
 ### Auto-Repair
 
 - `Features/Auto-Repair.lua`, `ns:RepairAtMerchant`, off by default (`autoRepairEnabled`). Runs from `ns:OnMerchantShow` before Auto-Vend.
-- Gates, in order: the switch; Shift held as the merchant opens (the same skip as Auto-Vend); `CanMerchantRepair`; `GetRepairAllCost` reporting something to repair at a cost `GetMoney()` covers. Short of the full cost it does nothing and prints nothing: never a partial repair.
+- Gates, in order: the switch; Shift held as the merchant opens (the same skip as Auto-Vend); `CanMerchantRepair`; `GetRepairAllCost` reporting something to repair; a cost `GetMoney()` covers. Short of the full cost it repairs nothing (never a partial repair) and prints `REPAIR_TOO_EXPENSIVE`; every earlier gate is silent.
 - `RepairAllItems(false)`: the player's own gold, never guild funds. Then one plain `ns:PrintMessage` (`REPAIRED_GEAR`, cost through `ns:FormatCurrency`), right after the call; nothing confirms the repair landed. No chat setting of its own; Auto-Vend's dropdown doesn't reach it.
 - The Merchant & Bank Context's "Would repair now" line re-runs the same gates in the same order.
 
@@ -251,7 +268,7 @@ Magic-Eraser/
 - `ns:IsOverValueCap` (`Junk-Rules.lua`): off unless `valueCapEnabled`; compares **stack** value against `ns:GetValueCapGold() * ns.COPPER_PER_GOLD`.
 - `ns:GetValueCapGold` snaps a saved amount to the nearest `ns.VALUE_CAP_CHOICES` entry at or above it (the largest when above all), so the dropdown never shows blank. No zero choice, on purpose.
 - `"manual"` is never capped: a list entry is the player's call, not a rule's guess.
-- Callers: `ForEachCandidate`, `IsCandidateCurrent`, and the diagnostics tally. **Auto-Vend and Bank Retrieval never consult it**: selling an over-cap stack pays the player. So the bank tint marks over-cap stacks.
+- Callers: `ForEachCandidate`, `IsCandidateCurrent`, and the diagnostics tally and Bag Items verdict. **Auto-Vend and Bank Retrieval never consult it**: selling an over-cap stack pays the player. So the bank tint marks over-cap stacks.
 - The dropdown labels each choice with the client's `GOLD_AMOUNT` and needs `sorting` from `ns.VALUE_CAP_CHOICES`, or AceConfig orders by label text.
 
 ### Bank Retrieval
@@ -263,7 +280,7 @@ Magic-Eraser/
 - `ns.BANK_CONTAINERS` / `ns.IS_BANK_BAG` (`Features/Utilities.lua`): `Enum.BagIndex.CharacterBankTab_N` where present, else `BANK_CONTAINER` plus bank bags above the carried range. Warband tabs never included.
 - `ns:IsBankJunk(itemId, link, bag, slot)` is the one bank verdict, shared with the tint: protection first, no value cap, items with no price included.
 - **Budget** (`GetMoveBudget`): free general slots, less `bagsFullThreshold` **only while Bag-Space Warnings are on** (the threshold is hidden otherwise). Nil free count → no pass. Computed once in `StartPass`, before the scan and its retries, never recomputed.
-- **Confirmed moves:** `pendingMove` counts only once the bank slot no longer holds it; the queue-end branch schedules one extra tick for the last move. Budget spent per attempt; a shifted slot is skipped free. A pass cut short (bank closed, combat) drops the last unconfirmed move from the summary.
+- **Confirmed moves:** each try goes into the `pendingMoves` set and counts only once its bank slot no longer holds it. The server can take longer than one tick, so every tick re-checks the whole set (`ConfirmPendingMoves`), and the queue end waits `CONFIRM_SECONDS` once for whatever is left. Budget spent per attempt; a shifted slot is skipped free. A pass cut short (bank closed, combat) drops its unconfirmed moves from the summary.
 - `passGeneration` orphans an old chain on reopen. `FinishPass` is the single exit: summary only if something moved, through plain `ns:PrintMessage` (no chat setting), then resets, so a second call is silent. `scanRetries` resets in the opener, not `StartPass`.
 - Switching off mid-pass doesn't stop the current pass (only `isRetrieving` and the generation are checked).
 
@@ -286,7 +303,7 @@ Magic-Eraser/
 - Protected first: `ns:IsIgnored` → `TOOLTIP_PROTECTED` with the list that protects it, this character's checked first, as `ns:IsIgnored` does.
 - Otherwise `ns:GetJunkReason(itemId)` → its label through `KIND_LABELS` (each `ns.ERASE_KINDS` reason to its checkbox label, `"manual"` to `TAB_ERASE_LIST`); no reason, no block. `TOOLTIP_ERASED_NEXT` on the right when `ns:FindItemToDelete`'s candidate has the same id.
 - **Per item id, not per stack:** the reason is whichever junk stack of that id the scan saw, so every carried stack of the id shows it (a crafted white beside a plain one of the same id, say). An over-cap stack is never a candidate, so it has no scan reason.
-- **Sold, Not Erased:** with no scan reason, Auto-Vend on and Maximum Value to Erase on, `SoldNotErasedLabel` reads Auto-Vend's uncapped rule (`ns:GetItemDeleteReason` without bag and slot, so white weapons and armor get nothing) and shows its kind with `TOOLTIP_SOLD_NOT_ERASED` on the right. Erase List entries are never capped, so they never land here.
+- **Sold, Not Erased:** with no scan reason and Auto-Vend on, `SoldNotErasedLabel` reads `ns:GetSoldOnlyReason`, the same scan's junk that sells but was passed over (over the value cap, or the game won't destroy it), and shows its kind with `TOOLTIP_SOLD_NOT_ERASED` on the right. An Erase List entry is never capped, so it lands here only when undestroyable.
 - Route (the kit's, picked at `PLAYER_LOGIN`, after other add-ons' hooks): the tooltip-data post-call where `GameTooltip` has no `OnTooltipSetItem` script (WoW Forever), bag-checked by the owner's `GetBagID`; else a `hooksecurefunc` on `GameTooltip:SetBagItem` (Classic Era, TBC). The kit's carried range is its own (`NUM_BAG_SLOTS + NUM_REAGENTBAG_SLOTS`), not `ns.CARRIED_BAGS`.
 - The Eraser Context prints the route through `ItemTooltipRoute` (`Manifests.lua`), which mirrors the kit's `UsesTooltipData`.
 
@@ -377,10 +394,10 @@ Magic-Eraser/
 - **Bag Items** (`ns:BuildBagItemsReport`): one line per carried stack with its verdict and why. `StackVerdict` walks the lists, the rules' own reason, the unchecked kind, then the value cap; `RuleFacts` names the data row or read behind it, mirroring `GetRuleDeleteReason`'s branch order. Requests nothing, so a cold item prints as loading.
 - The Display Context (`ns:BuildDisplayContextReport`) reads this add-on's mini-map wiring by name: `ns.dataBrokerObject` (and its `OnClick`), `LibDBIcon:GetMinimapButton(ADDON_NAME)` and that its `db` is `ns.db.profile.minimap`, the raw `_G[ns.SAVED_VARIABLES_NAME]` profile, `ns.ShowMenu`, `ns.RunButtonClick`, `ns.IsMenuShown`, `ns.FEATURES` (its "More Features rows" count includes Auto-Vend), and the menu frame name in `UISpecialFrames`.
 - `ns.DIAGNOSTIC_API_CHECKS`: a row per API called or guarded, the menu's reads included. Modern/legacy pairs list **both halves**; a `[FAIL]` on one half shows which branch the client took. The item tooltips' two routes are listed the same way, Tooltip-Kit's reads included. What only the Diagnostics kit calls (`C_AddOns.GetAddOnInfo`, `C_EventUtils.IsEventValid`, `SetCVar`, Validate Data's reads) is the kit's own rows, so none goes here. No `BankFrame` row: nothing reads it.
-- `ns:BuildEraserContextReport` and `ns:BuildMerchantBankContextReport`: probes; bag counts come from file-local `TallyContainers`, which applies `ns:IsIgnored` then `ns:GetItemDeleteReason` and requests nothing. The Eraser Context also calls `ns:FindItemToDelete`, which on an invalid cache rebuilds it and may request item data and schedule a retry. Quest gates print the race, class and (for a bitless race) side bits. The Eraser Context names the item tooltips' route (`ItemTooltipRoute`), the Erase Lowest window's verdict, how many bag buttons the tint has drawn (none with a bag open means its hook never fired), and what Skip Typing DELETE sees while its prompt is up (`DeletePromptReadout`; `DELETE_PROMPTS` mirrors `FILL_DIALOGS`). The Merchant & Bank Context sets sales tried beside sales confirmed, which shows a merchant that takes the call without buying, and has an Auto-Repair block ending in a "Would repair now" verdict that copies `ns:RepairAtMerchant`'s gates. `TINT_BAG_ADDONS` mirrors `TINT_ADAPTERS` by folder to flag loaded-but-unhooked bag add-ons; `BINDING_NAMES` mirrors `Bindings.xml`.
+- `ns:BuildEraserContextReport` and `ns:BuildMerchantBankContextReport`: probes; bag counts come from file-local `TallyContainers`, which applies `ns:IsIgnored` then `ns:GetItemDeleteReason` and requests nothing. The Eraser Context also calls `ns:FindItemToDelete`, which on an invalid cache rebuilds it and may request item data and schedule a retry. Quest gates print the race, class and (for a bitless race) side bits. The Eraser Context names the item tooltips' route (`ItemTooltipRoute`), the Erase Lowest window's verdict, the known-item check's client strings (`KnownItemReadout`), today's date and each holiday running or over (`HolidayReadout`), how much flagged junk the cap or the game holds back, how many bag buttons the tint has drawn (none with a bag open means its hook never fired), and what Skip Typing DELETE sees while its prompt is up (`DeletePromptReadout`; `DELETE_PROMPTS` mirrors `FILL_DIALOGS`). The Merchant & Bank Context sets sales tried beside sales confirmed, which shows a merchant that takes the call without buying, and has an Auto-Repair block ending in a "Would repair now" verdict that copies `ns:RepairAtMerchant`'s gates. `TINT_BAG_ADDONS` mirrors `TINT_ADAPTERS` by folder to flag loaded-but-unhooked bag add-ons; `BINDING_NAMES` mirrors `Bindings.xml`.
 - `ns.DIAGNOSTIC_NAME_LOOKUPS`: every GlobalStrings label shown or matched (`UiLabel` rows, `GOLD_AMOUNT` included), the built crafted and Skip Typing DELETE patterns, and `ns.EXAMPLE_JUNK_ITEM_ID`.
-- `ns.DIAGNOSTIC_DATA_SOURCES`: one Validate Data report per data file; `label` is the file's table-name part. Each entry holds a `sources` list (`table`, `kind` `"item"` or `"quest"`, `rowId` or `collect`, `dataColumns`); Quest-Items and Quest-Starting-Items carry an item source and a quest source. The `Game-IDs` entry names a single constant: the kit's validator reads a number as a one-row table keyed by its own name (`RowValue` gives the id).
-- Probes read state through accessors the features expose for this (`ns:GetScanRetryState`, `ns:GetAutoVendState`, `ns:GetAutoVendRetryState`, `ns:GetBuybackSafeState`, `ns:GetConfirmedSaleCount`, `ns:GetBankMoveBudget`, `ns:GetBankRetryState`, `ns:IsBankRetrieving`, `ns:IsBankOpen`, `ns:GetTintAdapterNames`, `ns:GetTintButtonCounts`, `ns:GetBagWarningState`, `ns:GetPlayerQuestBits`, `ns:GetRuleDeleteReason`, `ns:GetWhiteGearVerdict`, `ns:GetCraftedLinePattern`, `ns:GetManualDeleteInstructionPattern`, `ns:CountAnnouncedQuestStarters`).
+- `ns.DIAGNOSTIC_DATA_SOURCES`: one Validate Data report per data file; `label` is the file's table-name part. Each entry holds a `sources` list (`table`, `kind` `"item"`, `"quest"` or `"other"`, `rowId` or `collect`, `dataColumns`); Quest-Items and Quest-Starting-Items carry an item source and a quest source, and Holiday-Toys an item source plus `ns.HOLIDAY_DATES` as `"other"` (no ids to look up, so a row count alone). The `Game-IDs` entry names a single constant: the kit's validator reads a number as a one-row table keyed by its own name (`RowValue` gives the id).
+- Probes read state through accessors the features expose for this (`ns:GetScanRetryState`, `ns:GetAutoVendState`, `ns:GetAutoVendRetryState`, `ns:GetBuybackSafeState`, `ns:GetConfirmedSaleCount`, `ns:GetBankMoveBudget`, `ns:GetBankRetryState`, `ns:IsBankRetrieving`, `ns:IsBankOpen`, `ns:GetTintAdapterNames`, `ns:GetTintButtonCounts`, `ns:GetBagWarningState`, `ns:GetPlayerQuestBits`, `ns:GetRuleDeleteReason`, `ns:GetWhiteGearVerdict`, `ns:GetKnownItemState`, `ns:IsHolidayRunning`, `ns:GetCraftedLinePattern`, `ns:GetManualDeleteInstructionPattern`, `ns:CountAnnouncedQuestStarters`).
 
 ### Localization
 
@@ -409,6 +426,8 @@ Magic-Eraser/
 - **Renaming a mini-map symbol** (`ns.dataBrokerObject`, `ns.ShowMenu`, `ns.RunButtonClick`, `ns.IsMenuShown`, `ns.FEATURES`, the menu's frame name, the LibDBIcon name): the Display Context (`ns:BuildDisplayContextReport`, `Manifests.lua`) reads each.
 - **Changing the Erase Lowest window's gates:** `ItemToErase` or `ns:RefreshLootMakeRoom` (`Features/Loot-Make-Room.lua`) + the Eraser Context's loot verdict (`Manifests.lua`); its frame name (`ADDON_NAME .. "LootMakeRoom"`) and `dismissed` field are read there too.
 - **Changing a junk rule, or the shape of a data row:** `GetRuleDeleteReason` (`Features/Junk-Rules.lua`) + `RuleFacts` (`Manifests.lua`), which re-reads the same tables in the same order for Bag Items + the row's `dataColumns` in `ns.DIAGNOSTIC_DATA_SOURCES`.
+- **Changing the known-item check's states or client strings:** `GetKnownSlotState` (`Features/Known-Items.lua`) + `KNOWN_STATE_TEXT` (Bag Items errors on a state it doesn't list) and `KnownItemReadout` (`Manifests.lua`) + the string's API check and `UiLabel` rows.
+- **New holiday, or a new year's dates:** `ns.HOLIDAY_DATES` in every folder's `Holiday-Toys-{Game}.lua`; nothing else names a holiday.
 - **Changing Skip Typing DELETE's dialogs:** `FILL_DIALOGS` (`Features/Manual-Delete.lua`) + `DELETE_PROMPTS` (`Manifests.lua`).
 - **New bag add-on for the tint:** `TINT_ADAPTERS` + `TINT_BAG_ADDONS` + `.luacheckrc` `read_globals` + `OPTIONS_ENABLE_TINT_DESCRIPTION`.
 - **New GlobalStrings label:** its read + a `UiLabel` row in `ns.DIAGNOSTIC_NAME_LOOKUPS` + `.luacheckrc` `read_globals`.
@@ -431,11 +450,12 @@ Magic-Eraser/
 ## Pitfalls & Why
 
 - **A scanner skipping `ns:IsIgnored`**: the verdict returns `"manual"` for a listed item without checking protection, so the Protect List silently loses.
-- **Calling `ns:GetItemDeleteReason` without `bag` and `slot`**: every white weapon and armor piece answers nil and is kept.
+- **Calling `ns:GetItemDeleteReason` without `bag` and `slot`**: every white weapon and armor piece, and every known recipe, toy, mount and pet, answers nil and is kept.
 - **Reading one list of a pair**: membership is additive. Use `ns:IsIgnored` / `ns:IsOnEraseList`.
 - **A reason missing from `ns.DELETE_PRIORITY`**: the ranking compares nil with a number and the scan errors.
 - **"Fixing" ammo to rank by value**: projectiles go last on purpose. Outgrown ammo is nearly worthless, so a cheapest-first pick would erase the quiver before the gray cloth.
 - **Announcing a sale or move before confirming it**: `UseContainerItem` succeeds silently when nothing happens. Record, then confirm the slot emptied.
+- **Giving a bank move one tick to confirm**: the server often answers later, so real moves drop out of the summary. Keep them in `pendingMoves` and re-check.
 - **Calling `BeginVisit` on combat resume**: sales attempted before combat vanish from the lines and summary. Resume with `StartPass`.
 - **A timed pass without a generation counter**: `isSelling`/`isRetrieving` flip back to true on reopen, so a stale chain runs on. Check the generation in every timer.
 - **Assuming one sell pass clears the bags**: the server drops bulk sells; keep the re-scan loop.
@@ -446,6 +466,7 @@ Magic-Eraser/
 - **Writing the delete word or "Gold" into a locale string**: each client's word differs. Keep the `%s` and fill it from GlobalStrings.
 - **Loosening white-gear allowlists into exclusions**: a subclass a later client adds or repurposes (armor 5 is Cosmetic on modern clients) would be erased. New checks must fail toward keeping.
 - **Caching the crafted check by item id**: the `<Made by>` line belongs to one copy.
+- **Gating mounts and pets on the journal calls being there**: Classic Era and TBC ship them too, and there the bag item is the mount or pet. Read `ns.HAS_COLLECTIONS`.
 - **Reading a use level from `GetItemInfo`**: nil when cold. It's in the data row.
 - **Keying a quest-item row to the granting quest**: rows fire on the first completed listed quest, so the item is erased while still needed. Follow the data file's How We Got the Data rule.
 - **Treating a 0 race or class bit as "matches nothing"**: every gated starter would read as dead-end junk. A bitless race gates by side; a bitless class never gates.
@@ -480,7 +501,7 @@ Magic-Eraser/
 - **Judging a feature's junk by `ns:GetRuleDeleteReason`**: it still names kinds the player unchecked. Only the Bag Items report wants that; everything else asks `ns:GetItemDeleteReason`.
 - **Packaging a forward-prep data folder as it stands**: its consumables have no always-kept marks, so that client's best food and water would count as junk once outgrown.
 - **Calling `ns:PrintMessage` from the vend path**: ignores the chat-report setting. Use `PrintVendMessage`.
-- **Reading the tooltip's verdict as the hovered stack's**: `cachedJunkReasons` is keyed by item id, so one junk stack marks every stack of it. Per-stack checks (crafted, cap) aren't re-run for the hovered copy.
+- **Reading the tooltip's verdict as the hovered stack's**: `cachedJunkReasons` and `cachedSoldOnlyReasons` are keyed by item id, so one junk stack marks every stack of it. Per-stack checks (crafted, cap) aren't re-run for the hovered copy.
 - **Letting Auto-Repair spend guild funds or repair what it can afford**: `RepairAllItems(false)` and the full-cost gate are deliberate; it never leaves the player broke or half repaired.
 - **A setting in `global`, or a list in `profile`**: the setting escapes Reset Profile and one-off profiles; the list would be shared by everyone on Default.
 - **An `apply` on a feature whose `store` isn't the profile**: the kit's write is skipped and `WriteThen` writes `ns.db.profile`.

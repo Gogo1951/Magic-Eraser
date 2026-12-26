@@ -30,13 +30,13 @@ L["CONFIRM_ERASE"] = "Erase %s%s?"
 L["BAGS_FULL"] = "Your bags are full!"
 L["BAGS_FULL_NUDGE"] = "Your bags are nearly full. You have %d slots remaining."
 L["BAGS_FULL_NUDGE_ONE"] = "Your bags are nearly full. You have 1 slot remaining."
-L["BAGS_FULL_JUNK"] = "Your bags are full, but you have %d slots full of junk."
-L["BAGS_FULL_JUNK_ONE"] = "Your bags are full, but you have 1 slot full of junk."
+L["BAGS_FULL_JUNK"] = "Your bags are full, but %d slots hold junk. Right-Click the mini-map button to erase some."
+L["BAGS_FULL_JUNK_ONE"] = "Your bags are full, but 1 slot holds junk. Right-Click the mini-map button to erase it."
 L["LOOT_ERASE_TITLE"] = "Erase Lowest"
 L["LOOT_ERASE_BUTTON"] = "Erase %s"
 L["CURSOR_TOO_FAST"] = "Slow down! You're clicking faster than the game can erase items."
 L["ERASE_CANDIDATE_CHANGED"] =
-	"That item changed before it could be erased, so nothing was erased. Check the mini-map button and try again."
+	"That item changed before it could be erased, so nothing was erased. Check your Lowest-Value Item and try again."
 L["ERASED_ITEM"] = "Erased %s%s."
 L["QUEST_ITEM_READY"] = "%s%s can now be safely erased. It's left over from a quest you have completed."
 L["QUEST_STARTER_UNAVAILABLE"] = "%s%s can now be safely erased. It starts a quest your race or class can never take."
@@ -51,6 +51,7 @@ L["AUTO_VEND_COMBAT_DEFERRED"] = "Auto-Vend will sell once combat ends."
 
 -- Auto-Repair
 L["REPAIRED_GEAR"] = "Repaired your gear for %s."
+L["REPAIR_TOO_EXPENSIVE"] = "Repairs cost %s, more than you have, so your gear wasn't repaired."
 
 -- Bank Retrieval
 L["BANK_RETRIEVED"] = "Pulled %s items (%s bag slots) out of your bank, worth %s."
@@ -223,6 +224,15 @@ L["OPTIONS_KIND_GRAY_DESCRIPTION"] = "Any gray item a merchant will buy."
 L["OPTIONS_KIND_MEAT_FISH"] = "Outgrown Meat & Fish"
 L["OPTIONS_KIND_MEAT_FISH_DESCRIPTION"] =
 	"Meat and fish used in cooking recipes, edible raw fish included, once you're ten levels past them. Edible fish that no recipe uses counts as Outgrown Food & Drink."
+L["OPTIONS_KIND_KNOWN_RECIPE"] = "Known Soulbound Recipes"
+L["OPTIONS_KIND_KNOWN_RECIPE_DESCRIPTION"] =
+	"Soulbound recipes, patterns, plans and class books you already know. Any that aren't soulbound are kept for your alts, and so is anything you can still trade or return for a refund."
+L["OPTIONS_KIND_KNOWN_COLLECTIBLE"] = "Known Soulbound Collectibles"
+L["OPTIONS_KIND_KNOWN_COLLECTIBLE_DESCRIPTION"] =
+	"Soulbound toys, mounts and pets you've already learned. A pet you can learn again is kept, and so is anything you can still trade or return for a refund."
+L["OPTIONS_KIND_HOLIDAY_TOY"] = "Holiday Toys"
+L["OPTIONS_KIND_HOLIDAY_TOY_DESCRIPTION"] =
+	"Holiday items that are only for show, such as fireworks, mistletoe and costume wands, once their holiday ends. Any that expire on their own are junk right away. Clothes, pets, Snowballs, food, drink and anything that helps in combat are kept. Bank Retrieval pulls these toys from your bank too."
 L["OPTIONS_KIND_UNCHECKED_DESCRIPTION"] = "Unchecked, it isn't junk. It's never erased, sold or pulled from the bank."
 L["OPTIONS_KINDS_NONE_CHECKED"] = "No kind is checked, so only your Erase List is erased or sold."
 
@@ -264,6 +274,8 @@ L["TAB_MERCHANT_BANK_DESCRIPTION"] =
 	"Sells your junk the moment you open a merchant, repairs your gear there if you like, and brings junk in your bank back to your bags to go with it. Nothing on your Protect List is touched."
 
 -- Auto-Vend
+L["OPTIONS_AUTO_VEND_DESCRIPTION"] =
+	"Sells your junk the moment you open a merchant, cheapest first. Hold Shift as the merchant opens to skip it."
 L["OPTIONS_ENABLE_AUTO_VEND"] = "Enable Auto-Vend"
 L["OPTIONS_ENABLE_AUTO_VEND_DESCRIPTION"] =
 	"Turns selling at merchants on or off. Items on your Protect List are never sold."
@@ -290,7 +302,7 @@ L["OPTIONS_BANK_CUSHION_NOTE_ONE"] = "Leaves 1 bag slot free, because Bag-Space 
 -- Auto-Repair
 L["OPTIONS_AUTO_REPAIR_HEADER"] = "Auto-Repair"
 L["OPTIONS_AUTO_REPAIR_DESCRIPTION"] =
-	"Repairs your gear when you talk to a merchant who can, with your own gold. If you can't cover the whole bill, it leaves your gear alone. Hold Shift as the merchant opens to skip it."
+	"Repairs your gear when you talk to a merchant who can, with your own gold. If you can't cover the whole bill, it leaves your gear alone and says so in chat. Hold Shift as the merchant opens to skip it."
 L["OPTIONS_ENABLE_AUTO_REPAIR"] = "Enable Auto-Repair"
 L["OPTIONS_ENABLE_AUTO_REPAIR_DESCRIPTION"] = "Turns Auto-Repair on or off. Each repair says in chat what it cost."
 

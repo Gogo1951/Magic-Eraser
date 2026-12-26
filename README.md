@@ -8,10 +8,12 @@ Delete and auto-sell junk to free up bag space. Erase completed quest items, out
 
 <img width="800" alt="README-Infographic-Erasing" src="https://github.com/user-attachments/assets/5f6b57bf-deb4-40f5-9b9a-b8246c59c4af" />
 
-* **One Click, One Free Slot** // The mini-map button wears the icon of your cheapest junk. Hover it and pick Erase, or press your key, and it's gone.
+* **One Click, One Free Slot** // The mini-map button wears the icon of your cheapest junk. Right-Click it and it's gone.
 * **Room for That Drop** // Bags full at the loot window? A button right beside it erases your cheapest junk so the loot fits.
-* **Knows What's Junk** // Completed quest items, quest starters you can never take, outgrown food, drink and ammo, white gear, and grays.
-* **Your Lists Win** // Anything on your Erase List always goes, and anything on your Protect List always stays. Pick which kinds of junk count, too.
+* **Knows What's Junk** // Completed quest items, quest starters you can never take, outgrown food, drink and ammo, white gear, grays, and soulbound recipes you already know.
+* **Spares You've Already Learned** // Soulbound toys, mounts and pets already in your collection go too (not in Classic, Season of Discovery or Burning Crusade Anniversary).
+* **Holiday Leftovers** // Sweeps out last season's fireworks, mistletoe and costume wands. Starts off, so your keepsakes are safe until you say so.
+* **Your Lists Win** // Your Erase List always goes, your Protect List always stays, and you pick which kinds of junk count.
 * **Safety First** // Never touches green-or-better gear or quest items you still need, and nothing is erased in combat.
 
 ### Alerts & Tints
@@ -21,31 +23,31 @@ Delete and auto-sell junk to free up bag space. Erase completed quest items, out
 * **Spot Junk at a Glance** // A tint marks the junk in your bags and bank, in Baganator, Bagnon, AdiBags, ArkInventory, BetterBags and ElvUI too.
 * **Know Why It's Junk** // Item tooltips say why something counts as junk, or which Protect List keeps it safe.
 * **Quest Leftovers Called Out** // Chat tells you the moment a quest item is safe to toss.
-* **Never Caught Full** // Turn on a countdown in chat as your last few bag slots fill up, and see how many are only junk.
+* **Never Caught Full** // Get a countdown in chat as your last few bag slots fill up. Starts off, ready when you want it.
 * **Your Colors, Your Call** // Pick your own tint color, or switch any alert off.
 
 ### Merchant & Bank
 
 <img width="800" alt="README-Infographic-Merchant-Bank" src="https://github.com/user-attachments/assets/245d5324-de46-463a-af76-39796b0e3067" />
 
-* **Junk Sells Itself** // Open any merchant and your junk is sold, with one line in chat saying what it made.
+* **Junk Sells Itself** // Open any merchant and your junk is sold, and chat says what it made.
 * **Bank Junk Comes Home** // Junk hiding in your bank hops back into your bags to sell with the rest.
 * **Repairs Too, If You Like** // Auto-Repair starts off. Turn it on and any merchant who can fixes your gear with your own gold.
 * **No Sale Is Final** // Turn on Buyback-Safe Selling and everything sold can still be bought back.
-* **Skip a Visit** // Hold Shift as you open a merchant to skip it all that time, or switch any of them off for good.
+* **Skip a Visit** // Hold Shift as you open a merchant to skip selling and repairs that time, or switch any of these off for good.
 
 ### Skip Typing DELETE
 
 <img width="800" alt="README-Infographic-Skip-Typing-DELETE" src="https://github.com/user-attachments/assets/8c4ebe28-c5e2-44d9-aef1-4cc587aedb25" />
 
-* **No More Typing DELETE** // Binning a Rare or better item that no vendor will buy takes a simple Yes or No.
+* **No More Typing DELETE** // Deleting a Rare or better item that no merchant will buy takes a simple Yes or No.
 * **Your Call** // Stretch it to every item, or switch it off.
 
 ## Setup
 
 1. Install the add-on, ideally using [CurseForge](https://www.curseforge.com/wow/addons/magic-eraser) or [Wago](https://addons.wago.io/addons/magic-eraser).
 2. Type `/eraser`, or pick Magic Eraser Options in the mini-map menu, to open the Options Interface.
-3. Hover the mini-map button to see your cheapest junk, then pick Erase.
+3. Right-Click the mini-map button to erase your cheapest junk.
 4. Visit a merchant, and the rest sells itself.
 5. _"But wait, there's more bag space!"_
 

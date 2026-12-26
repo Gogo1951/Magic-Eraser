@@ -61,7 +61,7 @@ local EXAMPLE_SUMMARY_VALUE = 79
     Its switch is also in the root panel's Features section.
 ]]
 function ns.BuildAutoVendOptions(args)
-	Kit.Section(args, "AutoVend", 10, L["AUTO_VEND"], L["AUTO_VEND_DESCRIPTION"])
+	Kit.Section(args, "AutoVend", 10, L["AUTO_VEND"], L["OPTIONS_AUTO_VEND_DESCRIPTION"])
 
 	--[[
 	    The switch and its chat report share one line (Kit.ToggleRow). With no
@@ -102,11 +102,7 @@ function ns.BuildAutoVendOptions(args)
 	args.exampleAutoVend = Kit.Example(17, function()
 		return AutoVendOff() or GetReportMode() == "off"
 	end, function()
-		local summary = ns.ExampleLine(
-			format(L["SOLD_SUMMARY"], "9", "4", ns:FormatCurrency(EXAMPLE_SUMMARY_VALUE))
-				.. " "
-				.. L["AUTO_VEND_SHIFT_HINT"]
-		)
+		local summary = ns.ExampleLine(format(L["SOLD_SUMMARY"], "9", "4", ns:FormatCurrency(EXAMPLE_SUMMARY_VALUE)))
 		if GetReportMode() ~= "verbose" then
 			return summary
 		end

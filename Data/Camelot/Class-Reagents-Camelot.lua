@@ -46,7 +46,7 @@ ns.CLASS_REAGENTS = {
 How We Got the Data
 
 Last Validated
-	2026-12-22, wago.tools, WoW Forever 1.60.1.71542
+	2026-12-26, wago.tools, WoW Forever 1.60.1.71619
 
 Notes
 	- Items one class needs and every other class can throw away, listed under the class token UnitClass returns.
@@ -67,13 +67,13 @@ Wowhead
 	None.
 
 wago.tools
-	https://wago.tools/db2/SkillLineAbility?build=1.60.1.71542
-	https://wago.tools/db2/SkillRaceClassInfo?build=1.60.1.71542
-	https://wago.tools/db2/SpellReagents?build=1.60.1.71542
-	https://wago.tools/db2/SkillLine?build=1.60.1.71542
-	https://wago.tools/db2/ItemSparse?build=1.60.1.71542
-	https://wago.tools/db2/Item?build=1.60.1.71542
-	https://wago.tools/db2/SpellEffect?build=1.60.1.71542
+	https://wago.tools/db2/SkillLineAbility?build=1.60.1.71619
+	https://wago.tools/db2/SkillRaceClassInfo?build=1.60.1.71619
+	https://wago.tools/db2/SpellReagents?build=1.60.1.71619
+	https://wago.tools/db2/SkillLine?build=1.60.1.71619
+	https://wago.tools/db2/ItemSparse?build=1.60.1.71619
+	https://wago.tools/db2/Item?build=1.60.1.71619
+	https://wago.tools/db2/SpellEffect?build=1.60.1.71619
 
 QuestieDB
 	https://raw.githubusercontent.com/Questie/QuestieDB/master/data/Classic/classicItemDB.lua

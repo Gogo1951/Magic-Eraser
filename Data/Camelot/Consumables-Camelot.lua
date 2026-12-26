@@ -208,7 +208,7 @@ ns.ALLOWED_DELETE_CONSUMABLES = {
 How We Got the Data
 
 Last Validated
-	2026-12-22, wago.tools, WoW Forever 1.60.1.71542
+	2026-12-26, wago.tools, WoW Forever 1.60.1.71619
 
 Notes
 	- Food, water, food-and-water, and alcohol, one section each: items whose use only restores health or mana, or makes you drunk, so outgrowing one costs nothing. Test and placeholder items are left out.
@@ -226,6 +226,8 @@ Notes
 		- Both: Alterac Manna Biscuit is the best a vendor sells. Ketharas' Hyjal Stew restores more (5,514 health and mana), but no vendor is known to sell it.
 		- Vendors: QuestieDB v1.1.15 and EG Link (https://github.com/JIVESCORP/eg-link-output-wowf, data from Efficient Games, CC BY 4.0), vendors.json for every build up to 1.60.1.71542, both read 2026-12-21.
 	- Roasted Quail 287963 and Morning Glory Dew 287964, this client's soulbound copies of 8952 and 8766, hold 45 by hand like their twins: the game sets their required level to 1, which would make them junk at level 11.
+		- Recomputed 2026-12-26 on build 1.60.1.71619, which raised the health Essence Mango (now 3,186) and the battleground Field and Iron Rations restore. No mark moves: Alterac Manna Biscuit restores 5,514.
+	- Warm Apple Juice (285359) has an Item row but no ItemSparse row on this client, so its use level, 45, comes from QuestieDB's Forever items.
 	- Rows outside the query were added from wago.tools builds 1.60.1.70205 and 1.60.1.70291.
 	- Found in the wago.tools tables below: Item class 0 whose first use spell (ItemEffect, SpellEffect) only applies the eating or drinking aura (84 or 85), directly or through a spell it triggers, or makes you drunk (effect 100).
 		- Green Garden Tea (17405) is item class 15 (Miscellaneous) on this client, so the class 0 test misses it. It's an ordinary drink the Winter Veil vendors sell, added 2026-12-22.
@@ -297,13 +299,13 @@ Wowhead
 	None.
 
 wago.tools
-	https://wago.tools/db2/Item?build=1.60.1.71542
-	https://wago.tools/db2/ItemSparse?build=1.60.1.71542
-	https://wago.tools/db2/ItemEffect?build=1.60.1.71542
-	https://wago.tools/db2/ItemXItemEffect?build=1.60.1.71542
-	https://wago.tools/db2/SpellEffect?build=1.60.1.71542
-	https://wago.tools/db2/SpellMisc?build=1.60.1.71542
-	https://wago.tools/db2/SpellDuration?build=1.60.1.71542
+	https://wago.tools/db2/Item?build=1.60.1.71619
+	https://wago.tools/db2/ItemSparse?build=1.60.1.71619
+	https://wago.tools/db2/ItemEffect?build=1.60.1.71619
+	https://wago.tools/db2/ItemXItemEffect?build=1.60.1.71619
+	https://wago.tools/db2/SpellEffect?build=1.60.1.71619
+	https://wago.tools/db2/SpellMisc?build=1.60.1.71619
+	https://wago.tools/db2/SpellDuration?build=1.60.1.71619
 
 QuestieDB
 	https://raw.githubusercontent.com/Questie/QuestieDB/master/src/corrections/Forever/generated/foreverBaseItem.lua
