@@ -39,7 +39,26 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[12650] = { 105, 211 }, -- Attuned Dampener
 	[11955] = { 4513 }, -- Bag of Empty Ooze Containers
 	[12301] = { 2969 }, -- Bamboo Cage Key
-	[21986] = { 9015, 9018 }, -- Banner of Provocation
+	[21986] = {
+		84179,
+		84180,
+		84181,
+		84182,
+		84183,
+		84184,
+		84185,
+		84186,
+		84187,
+		84188,
+		84189,
+		84190,
+		84191,
+		84192,
+		84193,
+		84194,
+		97413,
+		97449,
+	}, -- Banner of Provocation
 	[15044] = { 6389, 6390 }, -- Barrel of Plagueland Termites
 	[6929] = { 1712 }, -- Bath'rah's Parchment
 	[12815] = { 5097, 5098 }, -- Beacon Torch
@@ -109,7 +128,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[22432] = { 9051 }, -- Devilsaur Barb
 	[4845] = { 717 }, -- Diamond Runestone
 	[4851] = { 781 }, -- Dirt-stained Map
-	[18746] = { 7668, 8258 }, -- Divination Scryer
+	[18746] = { 7668, 8258, 97169, 97185 }, -- Divination Scryer
 	[5456] = { 1016 }, -- Divining Scroll
 	[6626] = { 1513 }, -- Dogran's Pendant
 	[23184] = { 9332 }, -- Flame of Darnassus
@@ -125,7 +144,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[5068] = { 877 }, -- Dried Seeds
 	[3467] = { 498 }, -- Dull Iron Key
 	[7970] = { 2381 }, -- E.C.A.C.
-	[6635] = { 1517, 1520 }, -- Earth Sapta
+	[6635] = { 1517, 1520, 92467, 94374 }, -- Earth Sapta
 	[8432] = { 2609 }, -- Eau de Mixilpixil
 	[13289] = { 5282 }, -- Egan's Blaster
 	[10465] = { 3528 }, -- Egg of Hakkar
@@ -155,7 +174,26 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[11129] = { 3911, 7201 }, -- Essence of the Elements
 	[5867] = { 1195 }, -- Etched Phial
 	[5021] = { 849 }, -- Explosive Stick of Gann
-	[22115] = { 8999, 9000, 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010, 9011, 9012, 9013, 9014 }, -- Extra-Dimensional Ghost Revealer
+	[22115] = {
+		84195,
+		84196,
+		84197,
+		84198,
+		84199,
+		84200,
+		84201,
+		84202,
+		84203,
+		84204,
+		84205,
+		84206,
+		84207,
+		84208,
+		84209,
+		84210,
+		97414,
+		97450,
+	}, -- Extra-Dimensional Ghost Revealer
 	[4903] = { 832 }, -- Eye of Burning Shadow
 	[11108] = { 3844 }, -- Faded Photograph
 	[18626] = { 7603 }, -- Fel Fire
@@ -343,7 +381,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[16782] = { 6922 }, -- Strange Water Globe
 	[4506] = { 682 }, -- Stromgarde Badge
 	[5165] = { 905 }, -- Sunscale Feather
-	[6866] = { 1785, 1788 }, -- Symbol of Life
+	[6866] = { 1785, 1788, 94441 }, -- Symbol of Life
 	[7516] = { 1948 }, -- Tabetha's Instructions
 	[21751] = { 8536 }, -- Tactical Task Briefing III
 	[20946] = { 8536 }, -- Tactical Task Briefing III
@@ -367,7 +405,26 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[6916] = { 1646 }, -- Tome of Divinity
 	[6999] = { 1795 }, -- Tome of the Cabal
 	[6776] = { 1649 }, -- Tome of Valor
-	[22047] = { 8999, 9000, 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010, 9011, 9012, 9013, 9014 }, -- Top Piece of Lord Valthalak's Amulet
+	[22047] = {
+		84195,
+		84196,
+		84197,
+		84198,
+		84199,
+		84200,
+		84201,
+		84202,
+		84203,
+		84204,
+		84205,
+		84206,
+		84207,
+		84208,
+		84209,
+		84210,
+		97414,
+		97450,
+	}, -- Top Piece of Lord Valthalak's Amulet
 	[10515] = { 3463 }, -- Torch of Retribution
 	[11568] = { 4292 }, -- Torwa's Pouch
 	[5621] = { 933 }, -- Tourmaline Phial
@@ -388,7 +445,7 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[12339] = { 4743 }, -- Vaelan's Gift
 	[4904] = { 812 }, -- Venomtail Antidote
 	[8149] = { 2561 }, -- Voodoo Charm
-	[6074] = { 1380, 1381 }, -- War Horn Mouthpiece
+	[6074] = { 96222 }, -- War Horn Mouthpiece
 	[12563] = { 4903 }, -- Warlord Goretooth's Command
 	[12730] = { 4867 }, -- Warosh's Scroll
 	[5103] = { 885 }, -- Washte Pawne's Feather
@@ -418,11 +475,13 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[286214] = { 99131 }, -- Duskweed Petal
 	[286176] = { 99134 }, -- Executor's Motivator
 	[277936] = { 86576 }, -- Glittering Sunstone
+	[226856] = { 84137 }, -- Guided Buoyancy Accelerant
 	[274979] = { 96616 }, -- Hyjal Silphium
 	[268580] = { 92421 }, -- Intact Limbs
 	[279822] = { 98197 }, -- Khaz Modan Iron
 	[268520] = { 95124 }, -- Lamora's Key
 	[15851] = { 6125 }, -- Lunar Fungus
+	[247238] = { 91685 }, -- Mana-Siphoning Wand
 	[274077] = { 96337 }, -- Mason's Note
 	[281149] = { 96138 }, -- Memories of Valor
 	[278201] = { 97538 }, -- Mirkweed Pods
@@ -439,7 +498,26 @@ ns.ALLOWED_DELETE_QUEST_ITEMS = {
 	[263227] = { 93547 }, -- Thorn Seed
 	[266425] = { 94881 }, -- Twilight Charm
 	[267073] = { 94963 }, -- Twilight Finger Bone
-	[22338] = { 8999, 9000, 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010, 9011, 9012, 9013, 9014 }, -- Volcanic Ash
+	[22338] = {
+		84195,
+		84196,
+		84197,
+		84198,
+		84199,
+		84200,
+		84201,
+		84202,
+		84203,
+		84204,
+		84205,
+		84206,
+		84207,
+		84208,
+		84209,
+		84210,
+		97414,
+		97450,
+	}, -- Volcanic Ash
 	[271823] = { 95975 }, -- Wildflower
 	[258772] = { 93552 }, -- Windstone Cluster
 	[268997] = { 92147 }, -- Wormwing Pinfeather
@@ -490,6 +568,17 @@ Notes
 			- Bloodpetal Zapper (11320) is an old item, in section 01: 4148's reward, which still works afterward. Added on the maintainer's ruling.
 			- Left out: SI:7 Disguise Kit (269000), which a comment says the turn-in takes; Hollee's Note (281243), which its quest needs; Scribbled I.O.U. (249905), a gray that sells; and Bloody Map (271745), which no comment found calls safe.
 			- The search: Wowhead's item list filtered to items with comments, then each item's and its quest's comments, for "safe to delete", "can I delete this", "still in my bags", "stays in inventory", "destroy", "trash" and "useless". Wowhead started refusing pages after about twenty, so most of the roughly 540 commented Forever items are unread; the rest of this batch came from a web search limited to wowhead.com, which sees only some comments.
+			- Second sweep, also 2026-12-26, starting with items a quest hands out. It added two, each approved by the maintainer. Mana-Siphoning Wand (247238) is what 91685 Ley of the Land hands out to use on a rift; two comments call it safe to delete afterward, and no later quest uses it. The wand of the same name that 91569 Blue Gold takes (246680) is a different item and must not get this key. Guided Buoyancy Accelerant (226856) comes from 84135 Beach Bot and is used in 84137 Mechanical Romance; it expires by itself after about 16 days and Rix Xizzix sells more, so the row can also offer one the player bought, which is the maintainer's ruling.
+			- Left out by the second sweep: Embroidered Scabbard (274795), which a comment says the turn-in takes; Staff of the Mountain (267079), which players still want after its chain; and Case of Fallrook Varietal (279390) and Blood-Stained Letter (251522), which no comment calls left over.
+			- Wowhead refused the second sweep at its eighth item page. Items a quest hands out and still unread, in the order to try them: 278194, 278051, 273801, 268646, 216610, 271882, 257685, 258661, 281030, 275706, 270298, 280042, 279996, 238501, 279386, 254553, 212982, 254545, 275022, 281327, 273659, 287992, 206159, 279274, 286648, 280099 and 280430. The miscellaneous list wasn't opened.
+		- Checked 2026-12-26 for rows that fire a quest too early: every row here against the quests that follow its own, and every row in section 01 against the Forever quests that use its item. The rows in this section wait for the right quest, apart from Volcanic Ash. Five rows moved, because Forever replaces their old quests with new ones; Questie's quest blacklist names each replacement:
+			- Banner of Provocation (21986) waited for 9015 The Challenge or 9018 Anthion's Parting Words. 9018 is now 84189, which hands Horde Mages the banner again after 9015, so 9015 would have erased it as it was handed over. It waits for every class's Anthion's Parting Words, the quest right after 9015: 84179 to 84194, 97413 (Horde Paladin) and 97449 (Alliance Shaman).
+			- Extra-Dimensional Ghost Revealer (22115), Top Piece of Lord Valthalak's Amulet (22047) and Volcanic Ash (22338) still wait for every class's Saving the Best for Last, but 8999 to 9014 are now 84195 to 84210, plus 97414 (Horde Paladin) and 97450 (Alliance Shaman). On the old IDs, the rows could never fire.
+			- War Horn Mouthpiece (6074) waited for 1380 and 1381, the two Khan Hratha quests; both are now 96222 Khan Hratha.
+		- Added 2026-12-26 on the maintainer's word: Forever's new Paladins and Shamans get their own versions of three old quests, so these rows never fired for them. Each player can only do their own version, so the added IDs can't fire early for anyone else.
+			- Symbol of Life (6866): 94441, the last A Lesson in Divinity (Horde Paladin), not 94438, where it's used, or 94436, which offers a replacement.
+			- Earth Sapta (6635): 92467 (Horde) and 94374 (Alliance) Call of Earth, the quest that hands it out and has the player drink it, like 1517 and 1520.
+			- Divination Scryer (18746): 97185 Justice and Retribution (Horde Paladin) and 97169 The Darkreaver Menace (Alliance Shaman), the quests that use it in Scholomance. Neither is a quest that hands it out for a later one.
 		- Not added yet: about a hundred Forever items a quest hands out that no objective takes back. Server cores destroy a quest's start and provided items at turn-in, so each needs an in-game check that it's still in the bag after the turn-in. ForeverCore's world database (TDB 2026-10-14) covers too few Forever quests to answer that.
 	- EG Link: Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Facts only: objective counts and loot drop counts, unchanged. Source: https://github.com/JIVESCORP/eg-link-output-wowf/tree/main/data/wowf/1.60.1.71346 (quests.enUS.json and loot.json, plus quests.enUS.json from 1.60.1.71139 and 1.60.1.71309 and loot.json from every earlier build), read 2026-12-10, and both files from 1.60.1.71427 and 1.60.1.71542, read 2026-12-22.
 
@@ -702,4 +791,5 @@ QuestieDB
 	https://raw.githubusercontent.com/Questie/QuestieDB/master/src/corrections/Forever/generated/foreverBaseItem.lua
 	https://raw.githubusercontent.com/Questie/QuestieDB/master/src/corrections/Forever/generated/foreverBaseQuest.lua
 	https://raw.githubusercontent.com/Questie/QuestieDB/master/src/corrections/Forever/foreverQuestFixes.lua
+	https://raw.githubusercontent.com/Questie/Questie/master/Database/Corrections/QuestieQuestBlacklist.lua
 ]]
